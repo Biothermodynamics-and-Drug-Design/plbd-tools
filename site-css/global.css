@@ -1,0 +1,70 @@
+/* General styles  */
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f0f0f0;
+}
+
+.container {
+  max-width: 710px;
+}
+
+.text-card {
+  float: right;
+  margin: 2px;
+  padding: 8px;
+  border-style: solid;
+  border-color: #ccc;
+  border-radius: 5px;
+  border-width: 1px;
+  max-width: 700px;
+  background-color: white;
+}
+
+.text-card-float-left {
+  float: left;
+  width: 100%;
+  margin: 2px;
+  padding: 8px 5px 8px 25px;
+  border-style: solid;
+  border-color: #ccc;
+  border-radius: 5px;
+  border-width: 1px;
+  max-width: 700px;
+  background-color: white;
+}
+
+.card-image-right {
+  float: right;
+  padding: 1px 8px 1px 25px;
+  margin: 0px;
+  }
+
+.card-image-left {
+  float: left;
+  padding: 1px 25px 1px 8px;
+  margin: 0px;
+  }
+
+.logo-image {
+  max-width: 180px;
+  padding: 20px;
+}
+
+.cell-title {
+  min-width: 150px;
+  padding: 20px;
+}
+
+.contributions {
+  overflow-x: auto;
+  padding: 3px 8px 3px 8px;
+  margin: 2px;
+  border-style: solid;
+  border-color: #ccc;
+  border-radius: 5px;
+  border-width: 1px;
+  background-color: #ffffff;
+  font-size: 0.8em;  
+  opacity: 0.8;
+}

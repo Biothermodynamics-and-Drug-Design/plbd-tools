@@ -1,0 +1,128 @@
+<p>
+  <span class="help-header">Compound browser</span> <br/> 
+  - is an alternative Protein-Ligand Binding Database (PLBD) 'compound' table view. <br/>
+  It features a complete data entry set (not paged all table rows) but shows only important columns for tiny data table view.<br/>
+  The substructure search function employs the RDKit package. <br/>
+</p>
+<hr>
+<p>
+  <span class="help-header">Tooltips </span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/tooltips-graph.png" class="help-image-left">
+    Positioning the mouse cursor on the page element, the user can obtain a short description in the tooltip. <br/>    
+    <br/>
+  </div>  
+</p>
+<hr>
+<p>
+  <span class="help-header">Changes </span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/reload-button-active.png" class="help-image-left">
+    <span class="help-item">Reload from DB</span> button activates on the first change of <span class="help-item">Filters:</span> card or column sort button click. Click on <span class="help-item">Reload from DB</span> sends the request to PLBD and loads data with all changed parameters simultaneously.    
+    <br/>
+  </div>
+</p>
+<hr>
+<p>
+  <span class="help-header">Column instruments</span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/table-column-instr.png" class="help-image-left">
+    <span class="help-item">a</span> Row numbering column. 
+    <br/>
+    <span class="help-item">b</span> Mark / unmark all rows 
+    <br/>
+    <span class="help-item">c</span> Toggle row marks 
+    <br/>
+    <span class="help-item">d</span> Column sort elements. Sorting cycles between <span class="help-item">No sort / Ascending / Descending</span> . Numbers show the order in the sorting columns queue. All changes in column sorting will take effect after clicking <span class="help-item">Reload from DB</span> button.
+    <br/>
+    <span class="help-item">e</span> The <img src="/site-images/info.png"> button opens the transformed XML text in a separate browser tab with information on a particular data table column (field). <br/>
+    <span class="help-item">f</span> An example of the compound (corresponding data table row) marking. 
+    <br/>
+  </div>
+</p>
+<hr>
+<p>
+  <span class="help-header">Filters</span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/filters-card.png" class="help-image-left">
+    <span class="help-item">a</span> When necessary, a limited number of the data rows can be loaded from the database using URL parameters <i>rows</i> and <i>offset</i>. Quite enough rows with no offset are set to load all table data by default.     
+    <br/>
+    <span class="help-item">b</span> Case insensitive search by compound name fragment.     
+    <br/>
+    All changes in <span class="help-item">Filters:</span> card will take effect after clicking <span class="help-item">Reload from DB</span> button.
+    <br/>
+  </div>
+</p>
+<hr>
+<p>
+  <span class="help-header">Substructure search</span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/substr-search-card.png" class="help-image-left">
+    Substructure search runs from the SMARTS pattern by clicking the "Search" button <span class="help-item">c</span>. <br/>
+    SMARTS pattern can be edited directly in the edit line <span class="help-item">b</span> or provided by the <i>Chem composer widget (Kekule.js)</i>  <span class="help-item">a</span>. <br/>
+  </div>
+<p/>
+<hr>
+<p>
+  <span class="help-header">Substructure search results</span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/substr-search-results.png" class="help-image-left">
+    <span class="help-item">a</span> Number of hits. <br/> 
+    <span class="help-item">b</span> Link to new <i>Compound browser</i> tab with all hit compounds. <br/>
+    In the table, substructure search hits are marked green in the <i>Structure</i> column. 
+  </div>
+</p>
+<hr>
+<p>
+  <span class="help-header">Data loading</span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/load-data-card.png" class="help-image-left">
+    <span class="help-item">a</span>  Number of currently loaded data records (rows). <br/>
+    <span class="help-item">b</span>  Links for quick download of current data in various file formats. <br/>  
+  </div>
+</p>
+<hr>
+<p>
+  <span class="help-header">Selection links</span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/selection-links-card.png" class="help-image-left">
+    Selecting one or more rows (compounds) in the <span class="help-item">Nr</span> column calls appearing of a set of items in the <span class="help-item">Selection links:</span> card.   
+  </div>
+</p>
+<hr>
+<p>
+  <span class="help-header">Compound information</span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/cmpd-info-card.png" class="help-image-left">
+    Moving the mouse cursor through table rows dynamically draws a compound structural formula in the left-side card. 
+  </div>
+</p>
+<hr>
+<p>
+  <span class="help-header">Compound structural formulas</span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/struct-formulas.png" class="help-image-left">
+    Dynamic drawing of compound's structural formula uses SmilesDrawer external software. For alternative formula drawings, one can use a mouse click on the icons in the <span class="help-item">Structure</span> column: <br/>
+    <span class="help-item">a</span> Mouse-click on an <strong>"F"</strong> icon to change the left-side card image to the "original" formula drawing from the database `compound`.`formula_file` field. <br/>
+    <span class="help-item">b</span> Mouse-click on an <strong>"S"</strong> icon to change the left-side card image to the formula drawing using the PLBD_Tools RDKit server. <br/>
+    <span class="help-item">c</span> In the case of substructure search, the output drawing contains a color-marked structure fragment. <br/>
+    <span class="help-item">Ctrl - Mouse Click</span> on <span class="help-item">Structure</span> column icons causes original-size (formula_file) or enlarged (RDKit) structural formula drawings in the separate window at the bottom of the browser window. Use this trick to fix compound formulas and compare them with dynamically drawn formulas.   
+  </div>
+</p>
+<hr>
+<p>
+  <span class="help-header">API</span> <br/>
+  <div class="help-explain-text">
+    Example: <br/> 
+    <a href="https://tools.plbd.org/cb.html?compounds=[1800,1860]&substructure=NS(=O)(=O)[*]" target="_blank">
+      <img src="/site-help/images/url-parameters-cb.png"> 
+    </a>
+  </div>
+  <div class="help-explain-text">  
+    <strong>Compound browser</strong> base URL: https://tools.plbd.org/cb.html <br/>
+    Available parameters: <br/>
+    <span class="help-item">compounds</span> - list of the compound ID's in JavaScript array and Python set style <i><strong>[id1, id2, ...]</strong></i>. <br/>
+    <span class="help-item">substructure</span> - The SMARTS string without quotes <i><strong>SMARTS</strong></i>. <br/>
+  </div>
+</p>
+<hr>

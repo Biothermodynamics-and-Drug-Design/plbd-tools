@@ -1,0 +1,197 @@
+/* Table with frozen table header and left column */
+main {display: flex;}
+main > * {border: 1px solid;}
+html, body {
+      height:100%;
+}
+table {border-collapse: collapse;
+  font-family: helvetica;
+  font-size: 1em;
+  }
+td, th {border:  1px solid;
+  border-color: lightgrey;
+  padding: 3px;
+  min-width: 30px;
+  max-width: 900px;
+  background: rgb(255, 255, 255);
+  box-sizing: border-box;
+  text-align: left;
+}
+p, label {
+  font-family: helvetica;
+  font-size: 0.9em;
+  padding: 0px;
+  margin: 0;
+}
+
+.p-marked {
+  background: rgb(240, 245, 240);
+  border-color: cadetblue;
+  border-style: groove;
+  border-width: 1;
+}
+
+.leftcol {
+  width: 325px;
+  height:auto;
+  float:left;
+}
+
+.rightcol {
+  /* width:930px */
+  height:auto;
+  float:left;
+}
+
+.height_full {
+  height: 100%;
+}
+
+.height_m5 {
+  height: calc(100% - 5px);
+}
+
+.height_m8 {
+  height: calc(100% - 10px);
+}
+
+.table-container {
+  overflow: scroll;
+}
+
+.name-button-on {
+  background-color: rgb(200, 243, 200);
+  font: bold;
+}
+
+.name-button-off {
+  background-color:honeydew;
+  color:darkgrey;
+}
+
+.h-10 {
+  height: 10px;
+}
+
+.h-15 {
+  height: 15px;
+}
+
+.h-20 {
+  height: 20px;
+}
+
+.h-25 {
+  height: 25px;
+}
+
+.h-30 {
+  height: 30px;
+}
+
+.dropdown {
+  position: relative;
+  /* display: inline-block; */
+  margin-left: auto;
+  margin-right: 0;
+  z-index: 999;
+  transition: 500ms;
+}
+
+.dropdown-content {
+  display: none;
+  position: relative;
+  background-color: #f9f9f9;
+  min-width: 150px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  padding: 2px 2px;
+  z-index: 1;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+  transition: 500ms;
+}
+
+.progressBox {
+  width: 95%;
+  background-color: #ddd;
+}
+
+.progressBar {
+  width: 0%;
+  height: 25px;
+  background-color: #04AA6D;
+  text-align: center;
+  line-height: 25px;
+  color: white;
+}
+
+.collapsible {
+  background-color: rgb(155, 144, 144);
+  color: rgb(68, 194, 74);
+  cursor: pointer;
+  padding: 0px;
+  width: 345px;
+  border: none;
+  text-align: left;
+  outline: none;
+  font-size: 10px;
+}
+
+.active, .collapsible:hover {
+  background-color: rgb(211, 154, 154);
+}
+
+.collapsible-content {
+  padding: 0 0px;
+  display: none;
+  width: 340px;
+  overflow: hidden;
+  background-color: #f1f1f1;
+}
+
+thead th {
+  position: sticky;
+  inset-block-start: 0;
+  background: rgba(225, 255, 225, 0.95);
+}
+
+thead th:first-child {
+  left: 0;
+  z-index: 3;
+}
+
+tfoot {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+}
+
+tfoot td {
+  position: sticky;
+  inset-block-start: 0;
+  background: rgba(225, 255, 225, 0.95);
+}
+
+tfoot td:first-child {
+  z-index: 3;
+}
+
+tbody {
+  overflow: scroll;
+  min-height: 100%;
+  width: auto;
+}
+
+/* MAKE LEFT COLUMN FIXEZ */
+tr > :first-child {
+  position: -webkit-sticky;
+  position: sticky; 
+  background: rgba(224, 255, 224, 0.95);
+  left: 0; 
+}
+/* don't do this */
+tr > :first-child {
+  box-shadow: inset 0px 1px lightgrey;
+}

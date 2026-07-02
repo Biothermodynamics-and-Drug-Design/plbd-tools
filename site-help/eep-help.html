@@ -1,0 +1,135 @@
+<p>
+  
+</p>
+<p>
+  <span class="help-header">Enthalpy - entropy compensation plot</span> <br/> 
+  Different colors represent binding data to various CA isoforms. Most compounds are bound to CAs due to favorable enthalpies and entropy contributions. However, there were few that were bound by enthalpy-opposed and entropy-opposed thermodynamics. <br/>
+</p>
+<hr>
+<p>
+  <span class="help-header">Tooltips </span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/tooltips-graph.png" class="help-image-left">
+    Positioning the mouse cursor on the page element, the user can obtain a short description in the tooltip. <br/>    
+    <br/>
+  </div>  
+</p>
+<hr>
+<p>
+  <span class="help-header">Selecting parameters </span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/select-parameter-eep.png" class="help-image-left">
+    The user can choose between TSA and ITC experiments to calculate intrinsic ΔG and the temperature of the experiments.<br/>
+  </div>  
+</p>
+<hr>
+<p>
+  <span class="help-header">Selecting proteins </span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/select-proteins-tc.png" class="help-image-left">
+     For selecting exposable protein groups, use <span class="help-item">Clear all</span> and <span class="help-item">Set all</span> buttons or checkboxes for individuals.   
+    <br/>    
+    <br/>
+  </div>  
+</p>
+<hr>
+<p>
+  <span class="help-header">Set colors of data points </span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/setting-colors-tc.png" class="help-image-left">
+    Colors of data points can be set according to protein group or protein-ligand binding strength. <br/>
+  </div>  
+</p>
+<hr>
+<p>
+  <span class="help-header">Filters</span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/filter-cmpd-name-tc.png" class="help-image-left">
+    Case insensitive search by compound name fragment. After writing the string in the edit line, mouse-click on <span class="help-item">OK</span> button or press the <span class="help-item">Enter</span> key.      
+    <br/>
+  </div>
+</p>
+<hr>
+<p>
+  <span class="help-header">Loading data</span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/reload-db-tc.png" class="help-image-left">
+    Source data control elements. The tool uses <i>`all_method_kd_obs_stats_log10`</i> and <i>`all_method_kd_int_stats_log10`</i> database tables (views). <br/>
+    <span class="help-item">a</span>  Links for quick download from the server of the current data in various file formats. <br/>  
+    <span class="help-item">b</span>  Links for saving the data of the current data view in various file formats. <br/>  
+    <span class="help-item">c</span>  Button enables reloading of both database tables (views). <br/>
+    <span class="help-item">d</span>  Shows the number of loaded database table rows. <br/>
+    <br/>
+  </div>
+</p>
+<hr>
+<p>
+  <span class="help-header">Data point info</span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/data-point-info-tc.png" class="help-image-left">
+    Information about selected data point in the graph area appears in the left panel card. <br/>
+    Alongside the text, one can use the links: <br/>
+    <span class="help-item">a</span> link refers to a single record in the statistics table. <br/>
+    <span class="help-item">b</span> and <span class="help-item">c</span> refer to the <strong>compound</strong> record in the <i>`compound`</i> table and <i>Compound browser</i> tool, respectively. <br/> 
+    <span class="help-item">d</span> and <span class="help-item">e</span> refer to the experiment records in the corresponding methods tables. <br/>
+   </div>
+</p>
+<hr>
+<p>
+  <span class="help-header">Current graph data points info</span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/dp-ensemble-info-eep.png" class="help-image-left">
+    This left panel card shows short statistics for all visible data points. <br/>
+    Statistics dynamically change while different settings and filters are applied. <br/>
+   </div>
+</p>
+<hr>
+<p>
+  <span class="help-header">Graph card controls</span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/graph-controls-eep.png" class="help-image-left">
+    <span class="help-item">a</span> The "Fixed size" check box defines a graph window size. <i>Not fixed</i> graph window adopts in size to browser window size.<br/>
+    <span class="help-item">b</span> The "Show errors" check box switches on additional data point information. Thin black lines lie between minimal and maximal values. Thick green bars show the standard deviation. <br/> 
+    <span class="help-item">c</span> "Reset chart" button returns the zoomed graph window to its start appearance. <br/>
+    <span class="help-item">d</span> "Save SVG" button downloads or opens the current graph window view (not zoomed) depending on your browser settings. 
+   </div>
+</p>
+<hr>
+<p>
+  <span class="help-header">Graph card functionality</span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/show-errors-tc.png" class="help-image-left">
+    <span class="help-header">Zoom</span><br/>
+    Zoom a graph area using a mouse wheel. Pan by mouse click and move. <br/><br/>
+    <span class="help-header">Tooltips</span><br/>
+    Positioning the mouse cursor on the data point, the user can obtain names of protein group and compound used, temperature and values of thermodynamic parameters. <br/><br/>
+    <span class="help-item">a</span> A mouse click selects a single data point. Explicit information appears on the <span class="help-item">Data point info</span> card on the left side. <br/>
+    <span class="help-item">b</span> When the <span class="help-item">Show errors</span> check box is checked, thin black lines show a range of the values. <br/> 
+    <span class="help-item">c</span> Thick green bars show the standard deviation. <br/>
+   </div>
+</p>
+<hr>
+<p>
+  <span class="help-header">API</span> <br/>
+  <div class="help-explain-text">
+    Example: <br/>
+    <a href="https://tools.plbd.org/eep.html?compounds=[1783,1860,2284]" target="_blank">
+      <img src="/site-help/images/url-parameters-eep.png"> 
+    </a>
+  </div>
+  <div class="help-explain-text">  
+    <strong>Enthalpy-Entropy</strong> base URL: https://tools.plbd.org/tc.html <br/>
+    Available parameters: <br/>
+    <span class="help-item">compounds</span> - list of the compound ID's in JavaScript array and Python set style <i><strong>[id1, id2, ...]</strong></i>. <br/>
+  </div>
+</p>
+<hr>
+<p>
+  <span class="help-header">URL-defined compounds highlighting</span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/url-compounds-graph-tc.png" class="help-image-left">
+    Use the <span class="help-item">From URL</span> combo box to highlight data points with compounds passed through the <span class="help-item">compounds</span> URL parameter.<br/>
+    Uncheck the <span class="help-item">Only</span> check box to show all data points.<br/>
+   </div>
+</p>
+<hr>

@@ -1,0 +1,117 @@
+<p>
+  <span class="help-header">Isozyme Affinities</span> <br/> 
+  Loads the data from database tables and colors cells according to thermodynamic parameter values. <br/>
+  Red color means stronger binding, while blue color means weaker one.<br/>
+</p>
+<hr>
+<p>
+  <span class="help-header">Tooltips </span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/tooltips-graph.png" class="help-image-left">
+    Positioning the mouse cursor on the page element, the user can obtain a short description in the tooltip. <br/>    
+    <br/>
+  </div>  
+</p>
+<hr>
+<p>
+  <span class="help-header">Changes </span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/reload-button-active.png" class="help-image-left">
+    <span class="help-item">Reload from DB</span> button activates on the first change of <span class="help-item">Filters:</span> card or column sort button click. Click on <span class="help-item">Reload from DB</span> sends the request to PLBD and loads data with all changed parameters simultaneously.    
+    <br/>
+  </div>
+</p>
+<hr>
+<p>
+  <span class="help-header">Column instruments</span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/table-column-instr.png" class="help-image-left">
+    <span class="help-item">a</span> Row numbering column. 
+    <br/>
+    <span class="help-item">b</span> Mark / unmark all rows 
+    <br/>
+    <span class="help-item">c</span> Toggle row marks 
+    <br/>
+    <span class="help-item">d</span> Column sort elements. Sorting cycles between <span class="help-item">No sort / Ascending / Descending</span> . Numbers show the order in the sorting columns queue. All changes in column sorting will take effect after clicking <span class="help-item">Reload from DB</span> button.
+    <br/>
+    <span class="help-item">e</span> The <img src="/site-images/info.png"> button opens the transformed XML text in a separate browser tab with information on a particular data table column (field). <br/>
+    <span class="help-item">f</span> An example of the compound (corresponding data table row) marking. 
+    <br/>
+  </div>
+</p>
+<hr>
+<p>
+  <span class="help-header">Multi-row selecting</span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/multi-selection-ia.png" class="help-image-left">
+    <strong>PLBD tools</strong> are compound-oriented applications. Following this concept, multiple rows representing one compound are highlighted and selected simultaneously. In the <strong>Isozyme Affinities</strong>, the temperature of the experiment can vary. 
+    <br/>
+  </div>
+</p>
+<hr>
+<p>
+  <span class="help-header">Filters</span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/filters-card.png" class="help-image-left">
+    <span class="help-item">a</span> When necessary, a limited number of the data rows can be loaded from the database using URL parameters <i>rows</i> and <i>offset</i>. By default, quite enough rows with no offset are set to load all table data.     
+    <br/>
+    <span class="help-item">b</span> Case insensitive search by compound name fragment.     
+    <br/>
+    All changes in <span class="help-item">Filters:</span> card will take effect after clicking <span class="help-item">Reload from DB</span> button.
+    <br/>
+  </div>
+</p>
+<hr>
+<p>
+  <span class="help-header">Setting colors</span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/setting-colors.png" class="help-image-left">
+    In the <span class="help-item">Colors:</span> card user can set negative and positive ranges for coloration and the number of colors for both ranges. <br/> 
+    <span class="help-item">a</span> Number of colors in the range. The maximum number is 256.<br/>
+    <span class="help-item">b</span> The visualized thermodynamic parameter and units.<br/>
+    <span class="help-item">c</span> Lower limit value and corresponding color. Values below are colored in this marginal color. <br/>
+    <span class="help-item">d</span> Middle value. Data table cells with exactly this value are colored in a blue-white-red gradient: <img src="/site-help/images/mid-point-ia.png">   <br/>
+    <span class="help-item">e</span> Upper limit value and corresponding color. Values above are colored in this marginal color. <br/>
+  </div>
+<p/>
+<hr>
+<p>
+  <span class="help-header">Data loading</span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/load-data-card.png" class="help-image-left">
+    <span class="help-item">a</span>  Number of currently loaded data records (rows). <br/>
+    <span class="help-item">b</span>  Links for quick download of current data in various file formats. <br/>  
+  </div>
+</p>
+<hr>
+<p>
+  <span class="help-header">Selection links</span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/selection-links-card.png" class="help-image-left">
+    Selecting one or more rows (compounds) in the <span class="help-item">Nr</span> column calls appearing of a set of items in the <span class="help-item">Selection links:</span> card.   
+  </div>
+</p>
+<hr>
+<p>
+  <span class="help-header">Compound information</span> <br/>
+  <div class="help-explain-text">
+    <img src="/site-help/images/cmpd-info-card.png" class="help-image-left">
+    Moving the mouse cursor through table rows dynamically draws a compound structural formula in the left-side card. 
+  </div>
+</p>
+<hr>
+<p>
+  <span class="help-header">API</span> <br/>
+  <div class="help-explain-text">
+    Example: <br/>
+    <a href="https://tools.plbd.org/ia.html?compounds=[1795,1858]" target="_blank">
+      <img src="/site-help/images/url-parameters-ia.png"> 
+    </a>
+  </div>
+  <div class="help-explain-text">  
+    <strong>Isozyme Affinities</strong> base URL: https://tools.plbd.org/ia.html <br/>
+    Available parameters: <br/>
+    <span class="help-item">compounds</span> - list of the compound ID's in JavaScript array and Python set style <i><strong>[id1, id2, ...]</strong></i>. <br/>
+  </div>
+</p>
+<hr>
