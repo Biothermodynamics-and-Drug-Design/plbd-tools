@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="232"
+   height="72"
+   viewBox="0 0 61.383323 19.049999"
+   version="1.1"
+   id="svg8"
+   inkscape:version="1.4 (86a8ad7, 2024-10-11)"
+   sodipodi:docname="logo_plbd-tools_mc_1.svg"
+   inkscape:export-filename="logo_plbd-tools_mc_1.png"
+   inkscape:export-xdpi="96.456291"
+   inkscape:export-ydpi="96.456291"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <defs
+     id="defs2">
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath5971">
+      <path
+         style="fill:none;stroke:#000000;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         d="m 40.281749,11.474287 1.134089,-6.2063201 1.147426,-4.2822537 -13.531112,2.8228758 0.417608,14.716528 12.678598,3.775182 8.80319,-4.109269 1.069078,-6.932303 -0.952148,0.350791 -1.432555,-0.111601 z"
+         id="path5973"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath6144">
+      <path
+         style="fill:none;stroke:#000000;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         d="M 40.281749,11.474287 42.064615,1.7197916 25.730729,4.1010417 25.135416,17.660937 c 0,0 13.559896,12.898438 13.82448,12.832292 0.264583,-0.06615 12.964583,-12.898438 12.964583,-12.898438 l 0.926042,-5.291666 -3.122621,0.690378 0.15738,-1.499766 z"
+         id="path6146"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath10640">
+      <path
+         style="fill:none;stroke:#000000;stroke-width:0.264583px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+         d="m 40.281748,11.474287 11.591304,0.03357 0.289403,11.058694 -23.292538,1.73057 -5.144939,-13.984878 10.476966,-16.3234859 7.390002,3.320824 0.350791,4.3147323 0.07016,0.046772 0.04677,0.070158 z"
+         id="path10642"
+         inkscape:connector-curvature="0" />
+    </clipPath>
+    <clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath833">
+      <use
+         x="0"
+         y="0"
+         xlink:href="#g829"
+         id="use835"
+         width="100%"
+         height="100%" />
+    </clipPath>
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="3.9999998"
+     inkscape:cx="105.375"
+     inkscape:cy="55.375002"
+     inkscape:document-units="px"
+     inkscape:current-layer="layer1"
+     inkscape:document-rotation="0"
+     showgrid="false"
+     inkscape:window-width="1835"
+     inkscape:window-height="1177"
+     inkscape:window-x="79"
+     inkscape:window-y="-6"
+     inkscape:window-maximized="1"
+     inkscape:pagecheckerboard="0"
+     fit-margin-top="0"
+     fit-margin-left="0"
+     fit-margin-right="0"
+     fit-margin-bottom="0"
+     units="px"
+     inkscape:showpageshadow="2"
+     inkscape:deskcolor="#d1d1d1" />
+  <metadata
+     id="metadata5">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:groupmode="layer"
+     id="layer2"
+     inkscape:label="Layer 2"
+     transform="translate(-31.357273,-1.7131583)">
+    <circle
+       style="fill:#e3e3e3;fill-opacity:1;stroke:#9d9d9d;stroke-width:0.5;stroke-linecap:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       id="path9549"
+       r="9.1205721"
+       cy="11.224299"
+       cx="40.84359"
+       clip-path="url(#clipPath10640)"
+       transform="matrix(1.0138108,0,0,1.0138095,-0.55041237,-0.16617124)" />
+  </g>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(-31.357273,-1.7131583)">
+    <path
+       sodipodi:nodetypes="cczczczcscscsczcc"
+       inkscape:connector-curvature="0"
+       id="path4455"
+       d="m 34.049957,13.873177 4.662987,-0.02659 c 0.27225,0 0,4.210041 0.27225,4.210041 0.27225,0 0.27225,-4.210041 1.088999,-4.210041 0.272253,0 0,4.657917 0.272253,4.657917 0.272252,0 0.272252,-4.657917 1.089004,-4.657917 0.272252,0 0,4.478766 0.272252,4.478766 0.27225,0 0.27225,-4.478766 1.089001,-4.478766 0.27225,0 0,3.762162 0.27225,3.762162 0.217802,0 0.272253,-3.762162 1.089005,-3.762162 0.272255,0 0.143314,0.895752 0.272255,0.895752 0.217794,0 0,-0.895752 0.816748,-0.895752 0.272249,0 0.169562,0.447878 0.272249,0.447878 0.217803,0 0,-0.447878 0.816754,-0.447878 0.272252,0 0.163352,0.358301 0.272252,0.358301 0.108894,0 0.08956,-0.352405 0.816751,-0.358301 h 0.711613"
+       style="fill:none;stroke:#37ada1;stroke-width:0.413;stroke-linecap:round;stroke-linejoin:round;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96" />
+    <g
+       id="g831"
+       clip-path="url(#clipPath833)">
+      <g
+         inkscape:label="Clip"
+         id="g829">
+        <path
+           inkscape:connector-curvature="0"
+           inkscape:export-ydpi="96"
+           inkscape:export-xdpi="96"
+           sodipodi:nodetypes="ccccccccc"
+           id="path16"
+           style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:10.5833px;line-height:13.2291px;font-family:Verdana;-inkscape-font-specification:'Verdana Bold Italic';letter-spacing:0px;word-spacing:0px;fill:#3742ad;fill-opacity:1;stroke:none;stroke-width:0.4;stroke-miterlimit:4;stroke-dasharray:none"
+           d="m 67.916886,12.974545 -29.490836,-0.0037 1.981358,-10.7640195 0.773185,-0.021253 0.775014,0.1177206 -1.674892,9.1792759 32.037867,-0.249146 -0.382955,1.743823 z" />
+      </g>
+    </g>
+    <path
+       d="m 39.000272,7.4206616 q 0,1.3745887 -0.904815,2.2169118 -0.90072,0.8423236 -2.522017,0.8423236 h -0.597751 l -0.458548,2.506299 h -1.580355 l 1.408399,-7.6945967 h 2.190388 q 0.597751,0 1.039923,0.1033526 0.446266,0.1033525 0.769707,0.3565662 0.319346,0.2532137 0.487207,0.6614562 0.167862,0.4030749 0.167862,1.0076873 z m -1.678616,0.1912022 q 0,-0.4495836 -0.257933,-0.6666239 Q 36.805789,6.7281996 36.29811,6.7281996 h -0.634598 l -0.421701,2.3047615 h 0.564997 q 0.716483,0 1.113619,-0.3669015 0.401229,-0.3720691 0.401229,-1.0541958 z"
+       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:10.5833px;line-height:13.2291px;font-family:Verdana;-inkscape-font-specification:'Verdana Bold Italic';letter-spacing:0px;word-spacing:0px;fill:#3742ad;fill-opacity:1;stroke:none;stroke-width:0.235505"
+       id="path14"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"
+       inkscape:connector-curvature="0" />
+    <path
+       d="m 45.460965,6.4311576 q 0,0.4503492 -0.1997,0.7450612 -0.197036,0.2914013 -0.604422,0.4404141 l -0.0053,0.026488 q 0.322181,0.1158956 0.487267,0.3344489 0.167747,0.2185518 0.167747,0.6159174 0,0.7781754 -0.513893,1.2152774 -0.51123,0.4371024 -1.448485,0.4371024 H 41.626736 L 42.54269,5.3152226 h 1.445823 q 0.716255,0 1.094353,0.2947129 0.378096,0.2914019 0.378096,0.8212219 z m -1.08104,0.2019955 q 0,-0.2185518 -0.138457,-0.314582 -0.138458,-0.099335 -0.383423,-0.099335 h -0.460641 l -0.194373,1.0430857 h 0.465966 q 0.335494,0 0.52188,-0.1589463 0.189048,-0.1622586 0.189048,-0.4702162 z m -0.114489,1.9934516 q 0,-0.2715335 -0.165085,-0.3907444 Q 43.935267,8.1133466 43.581133,8.1133466 H 43.04594 l -0.228989,1.228522 h 0.516556 q 0.447325,0 0.689627,-0.182126 0.242302,-0.1821249 0.242302,-0.5331317 z"
+       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:10.5833px;line-height:13.2291px;font-family:Verdana;-inkscape-font-specification:'Verdana Bold Italic';letter-spacing:0px;word-spacing:0px;fill:#565555;fill-opacity:1;stroke:none;stroke-width:0.152031"
+       id="path18"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"
+       inkscape:connector-curvature="0" />
+    <path
+       d="m 50.051386,7.2391348 q 0,0.8377792 -0.354134,1.5464162 -0.354132,0.7086346 -0.907965,1.0861326 -0.335496,0.2251754 -0.70028,0.3013354 -0.364783,0.07285 -0.87335,0.07285 h -1.435173 l 0.915954,-4.9306422 h 1.283401 q 0.567145,0 0.913291,0.1092759 0.346145,0.1092759 0.559158,0.2947119 0.292892,0.2516659 0.444663,0.6291625 0.154435,0.3741874 0.154435,0.8907617 z m -1.070388,0.1158956 q 0,-0.3377611 -0.101176,-0.579492 -0.101176,-0.2450415 -0.308868,-0.3940543 -0.09585,-0.066228 -0.197037,-0.099335 -0.09852,-0.036431 -0.226326,-0.052976 -0.122478,-0.013267 -0.279579,-0.013267 -0.157097,0 -0.274254,0 h -0.03461 l -0.585785,3.1259435 h 0.0932 q 0.154433,0 0.330168,0 0.175736,0 0.284904,-0.01656 0.141122,-0.01656 0.252953,-0.05298 0.114489,-0.03642 0.25029,-0.122515 0.383423,-0.2450425 0.588448,-0.7318155 0.207686,-0.4867739 0.207686,-1.0629537 z"
+       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:10.5833px;line-height:13.2291px;font-family:Verdana;-inkscape-font-specification:'Verdana Bold Italic';letter-spacing:0px;word-spacing:0px;fill:#565555;fill-opacity:1;stroke:none;stroke-width:0.152031"
+       id="path20"
+       inkscape:export-xdpi="96"
+       inkscape:export-ydpi="96"
+       inkscape:connector-curvature="0" />
+    <text
+       xml:space="preserve"
+       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:6.87474px;line-height:1.25;font-family:Arial;-inkscape-font-specification:'Arial Bold Italic';letter-spacing:0px;word-spacing:0px;fill:#555555;fill-opacity:1;stroke:none;stroke-width:0.171868"
+       x="51.937489"
+       y="10.236306"
+       id="text839"><tspan
+         sodipodi:role="line"
+         id="tspan837"
+         x="51.937489"
+         y="10.236306"
+         style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-family:Arial;-inkscape-font-specification:'Arial Bold Italic';fill:#555555;fill-opacity:1;stroke-width:0.171868">-Tools</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:italic;font-variant:normal;font-weight:bold;font-stretch:normal;font-size:3.9863px;line-height:1.25;font-family:Arial;-inkscape-font-specification:'Arial, Bold Italic';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;letter-spacing:0px;word-spacing:0px;stroke-width:0.213555"
+       x="48.379032"
+       y="19.774689"
+       id="text15308"
+       inkscape:export-filename="logo_plbd-tools_mc_1.png"
+       inkscape:export-xdpi="96.252884"
+       inkscape:export-ydpi="96.252884"><tspan
+         sodipodi:role="line"
+         id="tspan1"
+         x="48.379032"
+         y="19.774689">Technique Comparison</tspan></text>
+  </g>
+</svg>
