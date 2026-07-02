@@ -1,0 +1,4188 @@
+[
+	{
+		"id" : 1,
+		"table" : "buffer",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 2,
+		"table" : "buffer",
+		"name" : "uuid",
+		"title" : "UUID",
+		"unit" : null
+	},
+	{
+		"id" : 3,
+		"table" : "buffer",
+		"name" : "label",
+		"title" : "Buffer label",
+		"unit" : null
+	},
+	{
+		"id" : 4,
+		"table" : "buffer",
+		"name" : "system",
+		"title" : "Chemical type",
+		"unit" : null
+	},
+	{
+		"id" : 5,
+		"table" : "buffer",
+		"name" : "ph",
+		"title" : "pH",
+		"unit" : null
+	},
+	{
+		"id" : 6,
+		"table" : "buffer",
+		"name" : "salt",
+		"title" : "Salt",
+		"unit" : null
+	},
+	{
+		"id" : 7,
+		"table" : "buffer",
+		"name" : "salt_concentration",
+		"title" : "Salt concentration",
+		"unit" : "mM"
+	},
+	{
+		"id" : 8,
+		"table" : "buffer",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 9,
+		"table" : "buffer",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 10,
+		"table" : "compound",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 11,
+		"table" : "compound",
+		"name" : "name",
+		"title" : "Name",
+		"unit" : null
+	},
+	{
+		"id" : 12,
+		"table" : "compound",
+		"name" : "label",
+		"title" : "Cmpd label",
+		"unit" : null
+	},
+	{
+		"id" : 13,
+		"table" : "compound",
+		"name" : "author_id",
+		"title" : "Author",
+		"unit" : null
+	},
+	{
+		"id" : 14,
+		"table" : "compound",
+		"name" : "formula",
+		"title" : "Formula",
+		"unit" : null
+	},
+	{
+		"id" : 15,
+		"table" : "compound",
+		"name" : "formula_file",
+		"title" : "Structure",
+		"unit" : null
+	},
+	{
+		"id" : 16,
+		"table" : "compound",
+		"name" : "iupac_name",
+		"title" : "IUPAC Name",
+		"unit" : null
+	},
+	{
+		"id" : 17,
+		"table" : "compound",
+		"name" : "generic_name",
+		"title" : "Generic name",
+		"unit" : null
+	},
+	{
+		"id" : 18,
+		"table" : "compound",
+		"name" : "mol_weight",
+		"title" : "Molecular weight",
+		"unit" : "g/mol"
+	},
+	{
+		"id" : 19,
+		"table" : "compound",
+		"name" : "r_group",
+		"title" : "R-group",
+		"unit" : null
+	},
+	{
+		"id" : 20,
+		"table" : "compound",
+		"name" : "substitutes",
+		"title" : "Substitutes",
+		"unit" : null
+	},
+	{
+		"id" : 21,
+		"table" : "compound",
+		"name" : "lead",
+		"title" : "Lead",
+		"unit" : null
+	},
+	{
+		"id" : 22,
+		"table" : "compound",
+		"name" : "smiles",
+		"title" : "SMILES",
+		"unit" : null
+	},
+	{
+		"id" : 23,
+		"table" : "compound",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 24,
+		"table" : "compound",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 25,
+		"table" : "protein",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 26,
+		"table" : "protein",
+		"name" : "name",
+		"title" : "Name",
+		"unit" : null
+	},
+	{
+		"id" : 27,
+		"table" : "protein",
+		"name" : "label",
+		"title" : "Protein label",
+		"unit" : null
+	},
+	{
+		"id" : 28,
+		"table" : "protein",
+		"name" : "primary_group_label",
+		"title" : "Primary group",
+		"unit" : null
+	},
+	{
+		"id" : 29,
+		"table" : "protein",
+		"name" : "organism",
+		"title" : "Origin organism",
+		"unit" : null
+	},
+	{
+		"id" : 30,
+		"table" : "protein",
+		"name" : "uniprot",
+		"title" : "UniProt",
+		"unit" : null
+	},
+	{
+		"id" : 31,
+		"table" : "protein",
+		"name" : "sequence",
+		"title" : "Sequence",
+		"unit" : null
+	},
+	{
+		"id" : 32,
+		"table" : "protein",
+		"name" : "molecular_weight",
+		"title" : "Mol. weight",
+		"unit" : "g/mol"
+	},
+	{
+		"id" : 33,
+		"table" : "protein",
+		"name" : "isoelectric_point",
+		"title" : "pI",
+		"unit" : null
+	},
+	{
+		"id" : 34,
+		"table" : "protein",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 35,
+		"table" : "protein",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 36,
+		"table" : "compound_batch",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 37,
+		"table" : "compound_batch",
+		"name" : "uuid",
+		"title" : "UUID",
+		"unit" : null
+	},
+	{
+		"id" : 38,
+		"table" : "compound_batch",
+		"name" : "compound_batch_label",
+		"title" : "Cmpd batch label",
+		"unit" : null
+	},
+	{
+		"id" : 39,
+		"table" : "compound_batch",
+		"name" : "name",
+		"title" : "Cmpd name",
+		"unit" : null
+	},
+	{
+		"id" : 40,
+		"table" : "compound_batch",
+		"name" : "author_id",
+		"title" : "Author",
+		"unit" : null
+	},
+	{
+		"id" : 41,
+		"table" : "compound_batch",
+		"name" : "date",
+		"title" : "Date",
+		"unit" : null
+	},
+	{
+		"id" : 42,
+		"table" : "compound_batch",
+		"name" : "synthesis_path",
+		"title" : "Synthesis path",
+		"unit" : null
+	},
+	{
+		"id" : 43,
+		"table" : "compound_batch",
+		"name" : "yield",
+		"title" : "Yield",
+		"unit" : "%"
+	},
+	{
+		"id" : 44,
+		"table" : "compound_batch",
+		"name" : "melting_point_start",
+		"title" : "<i>T</i><sub>m</sub> start",
+		"unit" : "°C"
+	},
+	{
+		"id" : 45,
+		"table" : "compound_batch",
+		"name" : "melting_point_end",
+		"title" : "<i>T</i><sub>m</sub> end",
+		"unit" : "°C"
+	},
+	{
+		"id" : 46,
+		"table" : "compound_batch",
+		"name" : "purification",
+		"title" : "Purification",
+		"unit" : null
+	},
+	{
+		"id" : 47,
+		"table" : "compound_batch",
+		"name" : "mass_spectra",
+		"title" : "Mass spectra",
+		"unit" : null
+	},
+	{
+		"id" : 48,
+		"table" : "compound_batch",
+		"name" : "nmr_1h",
+		"title" : "<sup>1</sup>H NMR",
+		"unit" : null
+	},
+	{
+		"id" : 49,
+		"table" : "compound_batch",
+		"name" : "nmr_13c",
+		"title" : "<sup>13</sup>C NMR",
+		"unit" : null
+	},
+	{
+		"id" : 50,
+		"table" : "compound_batch",
+		"name" : "ir_and_other_spectra",
+		"title" : "IR and other spectra",
+		"unit" : null
+	},
+	{
+		"id" : 51,
+		"table" : "compound_batch",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 52,
+		"table" : "compound_batch",
+		"name" : "compound_label",
+		"title" : "Cmpd label",
+		"unit" : null
+	},
+	{
+		"id" : 53,
+		"table" : "compound_batch",
+		"name" : "compound_id",
+		"title" : "Compound",
+		"unit" : null
+	},
+	{
+		"id" : 54,
+		"table" : "compound_batch",
+		"name" : "formula",
+		"title" : "Formula",
+		"unit" : null
+	},
+	{
+		"id" : 55,
+		"table" : "compound_batch",
+		"name" : "smiles",
+		"title" : "SMILES",
+		"unit" : null
+	},
+	{
+		"id" : 56,
+		"table" : "compound_batch",
+		"name" : "iupac_name",
+		"title" : "IUPAC Name",
+		"unit" : null
+	},
+	{
+		"id" : 57,
+		"table" : "compound_batch",
+		"name" : "generic_name",
+		"title" : "Generic name",
+		"unit" : null
+	},
+	{
+		"id" : 58,
+		"table" : "compound_batch",
+		"name" : "formula_file",
+		"title" : "Structure",
+		"unit" : null
+	},
+	{
+		"id" : 59,
+		"table" : "compound_batch",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 60,
+		"table" : "protein_batch",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 61,
+		"table" : "protein_batch",
+		"name" : "uuid",
+		"title" : "UUID",
+		"unit" : null
+	},
+	{
+		"id" : 62,
+		"table" : "protein_batch",
+		"name" : "plasmid",
+		"title" : "Plasmid",
+		"unit" : null
+	},
+	{
+		"id" : 63,
+		"table" : "protein_batch",
+		"name" : "purification_date",
+		"title" : "Purification date",
+		"unit" : null
+	},
+	{
+		"id" : 64,
+		"table" : "protein_batch",
+		"name" : "primary_group_label",
+		"title" : "Primary group",
+		"unit" : null
+	},
+	{
+		"id" : 65,
+		"table" : "protein_batch",
+		"name" : "protein_id",
+		"title" : "Protein",
+		"unit" : null
+	},
+	{
+		"id" : 66,
+		"table" : "protein_batch",
+		"name" : "author_id",
+		"title" : "Author",
+		"unit" : null
+	},
+	{
+		"id" : 67,
+		"table" : "protein_batch",
+		"name" : "protein_method_id",
+		"title" : "Method",
+		"unit" : null
+	},
+	{
+		"id" : 68,
+		"table" : "protein_batch",
+		"name" : "mw_ms",
+		"title" : "MW by MS",
+		"unit" : "g/mol"
+	},
+	{
+		"id" : 69,
+		"table" : "protein_batch",
+		"name" : "protein_batch_label",
+		"title" : "Protein batch label",
+		"unit" : null
+	},
+	{
+		"id" : 70,
+		"table" : "protein_batch",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 71,
+		"table" : "protein_batch",
+		"name" : "protein_label",
+		"title" : "Protein label",
+		"unit" : null
+	},
+	{
+		"id" : 72,
+		"table" : "protein_batch",
+		"name" : "name",
+		"title" : "Name",
+		"unit" : null
+	},
+	{
+		"id" : 73,
+		"table" : "protein_batch",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 74,
+		"table" : "device",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 75,
+		"table" : "device",
+		"name" : "device_type",
+		"title" : "Device type",
+		"unit" : null
+	},
+	{
+		"id" : 76,
+		"table" : "device",
+		"name" : "manufacturer",
+		"title" : "Manufacturer",
+		"unit" : null
+	},
+	{
+		"id" : 77,
+		"table" : "device",
+		"name" : "model",
+		"title" : "Model",
+		"unit" : null
+	},
+	{
+		"id" : 78,
+		"table" : "device",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 79,
+		"table" : "device",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 80,
+		"table" : "file",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 81,
+		"table" : "file",
+		"name" : "uuid",
+		"title" : "UUID",
+		"unit" : null
+	},
+	{
+		"id" : 82,
+		"table" : "file",
+		"name" : "uri",
+		"title" : "URL",
+		"unit" : null
+	},
+	{
+		"id" : 83,
+		"table" : "file",
+		"name" : "file_name",
+		"title" : "File name",
+		"unit" : null
+	},
+	{
+		"id" : 84,
+		"table" : "file",
+		"name" : "content",
+		"title" : "File content",
+		"unit" : null
+	},
+	{
+		"id" : 85,
+		"table" : "file",
+		"name" : "md5sum",
+		"title" : "MD5 sum",
+		"unit" : null
+	},
+	{
+		"id" : 86,
+		"table" : "file",
+		"name" : "sha256sum",
+		"title" : "SHA-256 sum",
+		"unit" : null
+	},
+	{
+		"id" : 87,
+		"table" : "file",
+		"name" : "mimetype",
+		"title" : "MIME",
+		"unit" : null
+	},
+	{
+		"id" : 88,
+		"table" : "file",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 89,
+		"table" : "file",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 90,
+		"table" : "itc_file",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 91,
+		"table" : "itc_file",
+		"name" : "file_id",
+		"title" : "File",
+		"unit" : null
+	},
+	{
+		"id" : 92,
+		"table" : "itc_file",
+		"name" : "experiment_itc_id",
+		"title" : "ITC experiment",
+		"unit" : null
+	},
+	{
+		"id" : 93,
+		"table" : "itc_file",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 94,
+		"table" : "itc_file",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 95,
+		"table" : "tsa_file",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 96,
+		"table" : "tsa_file",
+		"name" : "file_id",
+		"title" : "File",
+		"unit" : null
+	},
+	{
+		"id" : 97,
+		"table" : "tsa_file",
+		"name" : "experiment_tsa_id",
+		"title" : "FTSA experiment",
+		"unit" : null
+	},
+	{
+		"id" : 98,
+		"table" : "tsa_file",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 99,
+		"table" : "tsa_file",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 100,
+		"table" : "spr_file",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 101,
+		"table" : "spr_file",
+		"name" : "file_id",
+		"title" : "File",
+		"unit" : null
+	},
+	{
+		"id" : 102,
+		"table" : "spr_file",
+		"name" : "experiment_spr_id",
+		"title" : "SPR experiment",
+		"unit" : null
+	},
+	{
+		"id" : 103,
+		"table" : "spr_file",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 104,
+		"table" : "spr_file",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 105,
+		"table" : "sfa_file",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 106,
+		"table" : "sfa_file",
+		"name" : "file_id",
+		"title" : "File",
+		"unit" : null
+	},
+	{
+		"id" : 107,
+		"table" : "sfa_file",
+		"name" : "experiment_sfa_id",
+		"title" : "SFA experiment",
+		"unit" : null
+	},
+	{
+		"id" : 108,
+		"table" : "sfa_file",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 109,
+		"table" : "sfa_file",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 110,
+		"table" : "publication",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 111,
+		"table" : "publication",
+		"name" : "doi",
+		"title" : "DOI",
+		"unit" : null
+	},
+	{
+		"id" : 112,
+		"table" : "publication",
+		"name" : "title",
+		"title" : "Title",
+		"unit" : null
+	},
+	{
+		"id" : 113,
+		"table" : "publication",
+		"name" : "year",
+		"title" : "Year",
+		"unit" : null
+	},
+	{
+		"id" : 114,
+		"table" : "publication",
+		"name" : "publication_type",
+		"title" : "Publication type",
+		"unit" : null
+	},
+	{
+		"id" : 115,
+		"table" : "publication",
+		"name" : "publication_status",
+		"title" : "Publication status",
+		"unit" : null
+	},
+	{
+		"id" : 116,
+		"table" : "publication",
+		"name" : "label",
+		"title" : "Label",
+		"unit" : null
+	},
+	{
+		"id" : 117,
+		"table" : "publication",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 118,
+		"table" : "publication",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 119,
+		"table" : "tsa_publication",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 120,
+		"table" : "tsa_publication",
+		"name" : "publication_id",
+		"title" : "Publication",
+		"unit" : null
+	},
+	{
+		"id" : 121,
+		"table" : "tsa_publication",
+		"name" : "experiment_tsa_id",
+		"title" : "FTSA experiment",
+		"unit" : null
+	},
+	{
+		"id" : 122,
+		"table" : "tsa_publication",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 123,
+		"table" : "tsa_publication",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 124,
+		"table" : "crystal_structure",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 125,
+		"table" : "crystal_structure",
+		"name" : "uuid",
+		"title" : "UUID",
+		"unit" : null
+	},
+	{
+		"id" : 126,
+		"table" : "crystal_structure",
+		"name" : "name",
+		"title" : "Name",
+		"unit" : null
+	},
+	{
+		"id" : 127,
+		"table" : "crystal_structure",
+		"name" : "label",
+		"title" : "Label",
+		"unit" : null
+	},
+	{
+		"id" : 128,
+		"table" : "crystal_structure",
+		"name" : "pdb_id",
+		"title" : "PDB ID",
+		"unit" : null
+	},
+	{
+		"id" : 129,
+		"table" : "crystal_structure",
+		"name" : "author_id",
+		"title" : "Performed by",
+		"unit" : null
+	},
+	{
+		"id" : 130,
+		"table" : "crystal_structure",
+		"name" : "device_id",
+		"title" : "Device",
+		"unit" : null
+	},
+	{
+		"id" : 131,
+		"table" : "crystal_structure",
+		"name" : "compound_batch_id",
+		"title" : "Cmpd batch",
+		"unit" : null
+	},
+	{
+		"id" : 132,
+		"table" : "crystal_structure",
+		"name" : "protein_batch_id",
+		"title" : "Protein batch",
+		"unit" : null
+	},
+	{
+		"id" : 133,
+		"table" : "crystal_structure",
+		"name" : "resolution",
+		"title" : "Resolution",
+		"unit" : "Å"
+	},
+	{
+		"id" : 134,
+		"table" : "crystal_structure",
+		"name" : "r_cryst",
+		"title" : "R<sub>cryst</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 135,
+		"table" : "crystal_structure",
+		"name" : "r_free",
+		"title" : "R<sub>free</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 136,
+		"table" : "crystal_structure",
+		"name" : "completeness",
+		"title" : "Compl.",
+		"unit" : "%"
+	},
+	{
+		"id" : 137,
+		"table" : "crystal_structure",
+		"name" : "multiplicity",
+		"title" : "N<sub>meas</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 138,
+		"table" : "crystal_structure",
+		"name" : "reliability",
+		"title" : "Reliability",
+		"unit" : null
+	},
+	{
+		"id" : 139,
+		"table" : "crystal_structure",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 140,
+		"table" : "crystal_structure",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 141,
+		"table" : "structure_thermodynamics",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 142,
+		"table" : "structure_thermodynamics",
+		"name" : "uuid",
+		"title" : "UUID",
+		"unit" : null
+	},
+	{
+		"id" : 143,
+		"table" : "structure_thermodynamics",
+		"name" : "name",
+		"title" : "Name",
+		"unit" : null
+	},
+	{
+		"id" : 144,
+		"table" : "structure_thermodynamics",
+		"name" : "label",
+		"title" : "Label",
+		"unit" : null
+	},
+	{
+		"id" : 145,
+		"table" : "structure_thermodynamics",
+		"name" : "pdb_id",
+		"title" : "PDB ID",
+		"unit" : null
+	},
+	{
+		"id" : 146,
+		"table" : "structure_thermodynamics",
+		"name" : "compound_batch_id",
+		"title" : "Cmpd batch",
+		"unit" : null
+	},
+	{
+		"id" : 147,
+		"table" : "structure_thermodynamics",
+		"name" : "compound_id",
+		"title" : "Cmpd ID",
+		"unit" : null
+	},
+	{
+		"id" : 148,
+		"table" : "structure_thermodynamics",
+		"name" : "compound_name",
+		"title" : "Cmpd name",
+		"unit" : null
+	},
+	{
+		"id" : 149,
+		"table" : "structure_thermodynamics",
+		"name" : "protein_batch_id",
+		"title" : "Protein batch",
+		"unit" : null
+	},
+	{
+		"id" : 150,
+		"table" : "structure_thermodynamics",
+		"name" : "protein_id",
+		"title" : "Protein ID",
+		"unit" : null
+	},
+	{
+		"id" : 151,
+		"table" : "structure_thermodynamics",
+		"name" : "protein_name",
+		"title" : "Protein name",
+		"unit" : null
+	},
+	{
+		"id" : 152,
+		"table" : "structure_thermodynamics",
+		"name" : "protein_group",
+		"title" : "Protein group",
+		"unit" : null
+	},
+	{
+		"id" : 153,
+		"table" : "structure_thermodynamics",
+		"name" : "resolution",
+		"title" : "Resolution",
+		"unit" : "Å"
+	},
+	{
+		"id" : 154,
+		"table" : "structure_thermodynamics",
+		"name" : "t_tsa",
+		"title" : "<i>T</i><sub>TSA</sub>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 155,
+		"table" : "structure_thermodynamics",
+		"name" : "kd_obs",
+		"title" : "<i>K</i><sub>d,obs,TSA</sub>",
+		"unit" : "M"
+	},
+	{
+		"id" : 156,
+		"table" : "structure_thermodynamics",
+		"name" : "dbg_obs",
+		"title" : "Δ<i>G</i><sub>obs,TSA</sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 157,
+		"table" : "structure_thermodynamics",
+		"name" : "kd_int",
+		"title" : "<i>K</i><sub>d,int,TSA</sub>",
+		"unit" : "M"
+	},
+	{
+		"id" : 158,
+		"table" : "structure_thermodynamics",
+		"name" : "dbg_int",
+		"title" : "Δ<i>G</i><sub>int,TSA</sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 159,
+		"table" : "structure_thermodynamics",
+		"name" : "t_itc",
+		"title" : "<i>T</i><sub>ITC</sub>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 160,
+		"table" : "structure_thermodynamics",
+		"name" : "dbh_int",
+		"title" : "Δ<i>H</i><sub>int,ITC</sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 161,
+		"table" : "structure_thermodynamics",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 162,
+		"table" : "structure_thermodynamics",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 163,
+		"table" : "experiment_tsa",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 164,
+		"table" : "experiment_tsa",
+		"name" : "uuid",
+		"title" : "UUID",
+		"unit" : null
+	},
+	{
+		"id" : 165,
+		"table" : "experiment_tsa",
+		"name" : "label",
+		"title" : "Label",
+		"unit" : null
+	},
+	{
+		"id" : 166,
+		"table" : "experiment_tsa",
+		"name" : "compound_name",
+		"title" : "Cmpd name",
+		"unit" : null
+	},
+	{
+		"id" : 167,
+		"table" : "experiment_tsa",
+		"name" : "formula_file",
+		"title" : "Structure",
+		"unit" : null
+	},
+	{
+		"id" : 168,
+		"table" : "experiment_tsa",
+		"name" : "primary_group_label",
+		"title" : "Primary group",
+		"unit" : null
+	},
+	{
+		"id" : 169,
+		"table" : "experiment_tsa",
+		"name" : "kb_obs",
+		"title" : "<i>K</i><sub>b,obs</sub>",
+		"unit" : "M<sup>-1</sup>"
+	},
+	{
+		"id" : 170,
+		"table" : "experiment_tsa",
+		"name" : "date",
+		"title" : "Date Exp",
+		"unit" : null
+	},
+	{
+		"id" : 171,
+		"table" : "experiment_tsa",
+		"name" : "datestamp",
+		"title" : "Date DB",
+		"unit" : null
+	},
+	{
+		"id" : 172,
+		"table" : "experiment_tsa",
+		"name" : "author_id",
+		"title" : "Performed by",
+		"unit" : null
+	},
+	{
+		"id" : 173,
+		"table" : "experiment_tsa",
+		"name" : "device_id",
+		"title" : "Device",
+		"unit" : null
+	},
+	{
+		"id" : 174,
+		"table" : "experiment_tsa",
+		"name" : "compound_batch_id",
+		"title" : "Cmpd batch",
+		"unit" : null
+	},
+	{
+		"id" : 175,
+		"table" : "experiment_tsa",
+		"name" : "compound_max_concentration",
+		"title" : "Cmpd max conc",
+		"unit" : "μM"
+	},
+	{
+		"id" : 176,
+		"table" : "experiment_tsa",
+		"name" : "step_count",
+		"title" : "Cmpd step count",
+		"unit" : null
+	},
+	{
+		"id" : 177,
+		"table" : "experiment_tsa",
+		"name" : "dilution_factor",
+		"title" : "Dilution factor",
+		"unit" : null
+	},
+	{
+		"id" : 178,
+		"table" : "experiment_tsa",
+		"name" : "protein_batch_id",
+		"title" : "Protein batch",
+		"unit" : null
+	},
+	{
+		"id" : 179,
+		"table" : "experiment_tsa",
+		"name" : "protein_concentration",
+		"title" : "Protein conc",
+		"unit" : "μM"
+	},
+	{
+		"id" : 180,
+		"table" : "experiment_tsa",
+		"name" : "buffer_id",
+		"title" : "Buffer",
+		"unit" : null
+	},
+	{
+		"id" : 181,
+		"table" : "experiment_tsa",
+		"name" : "buffer_concentration",
+		"title" : "Buffer conc",
+		"unit" : "mM"
+	},
+	{
+		"id" : 182,
+		"table" : "experiment_tsa",
+		"name" : "ph",
+		"title" : "pH",
+		"unit" : null
+	},
+	{
+		"id" : 183,
+		"table" : "experiment_tsa",
+		"name" : "temperature",
+		"title" : "<i>T</i>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 184,
+		"table" : "experiment_tsa",
+		"name" : "dmso_concentration",
+		"title" : "DMSO",
+		"unit" : "% v/v"
+	},
+	{
+		"id" : 185,
+		"table" : "experiment_tsa",
+		"name" : "reliability",
+		"title" : "Reliability",
+		"unit" : null
+	},
+	{
+		"id" : 186,
+		"table" : "experiment_tsa",
+		"name" : "compound_id",
+		"title" : "Compound",
+		"unit" : null
+	},
+	{
+		"id" : 187,
+		"table" : "experiment_tsa",
+		"name" : "primary_publication_id",
+		"title" : "Primary publication",
+		"unit" : null
+	},
+	{
+		"id" : 188,
+		"table" : "experiment_tsa",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 189,
+		"table" : "experiment_tsa",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 190,
+		"table" : "experiment_itc",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 191,
+		"table" : "experiment_itc",
+		"name" : "uuid",
+		"title" : "UUID",
+		"unit" : null
+	},
+	{
+		"id" : 192,
+		"table" : "experiment_itc",
+		"name" : "label",
+		"title" : "Label",
+		"unit" : null
+	},
+	{
+		"id" : 193,
+		"table" : "experiment_itc",
+		"name" : "compound_name",
+		"title" : "Cmpd name",
+		"unit" : null
+	},
+	{
+		"id" : 194,
+		"table" : "experiment_itc",
+		"name" : "formula_file",
+		"title" : "Structure",
+		"unit" : null
+	},
+	{
+		"id" : 195,
+		"table" : "experiment_itc",
+		"name" : "primary_group_label",
+		"title" : "Primary group",
+		"unit" : null
+	},
+	{
+		"id" : 196,
+		"table" : "experiment_itc",
+		"name" : "kb_obs",
+		"title" : "<i>K</i><sub>b,obs</sub>",
+		"unit" : "M<sup>-1</sup>"
+	},
+	{
+		"id" : 197,
+		"table" : "experiment_itc",
+		"name" : "dbh_obs",
+		"title" : "Δ<i>H</i><sub>b,obs</sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 198,
+		"table" : "experiment_itc",
+		"name" : "date",
+		"title" : "Date Exp",
+		"unit" : null
+	},
+	{
+		"id" : 199,
+		"table" : "experiment_itc",
+		"name" : "datestamp",
+		"title" : "Date DB",
+		"unit" : null
+	},
+	{
+		"id" : 200,
+		"table" : "experiment_itc",
+		"name" : "author_id",
+		"title" : "Performed by",
+		"unit" : null
+	},
+	{
+		"id" : 201,
+		"table" : "experiment_itc",
+		"name" : "device_id",
+		"title" : "Device",
+		"unit" : null
+	},
+	{
+		"id" : 202,
+		"table" : "experiment_itc",
+		"name" : "compound_batch_id",
+		"title" : "Cmpd batch",
+		"unit" : null
+	},
+	{
+		"id" : 203,
+		"table" : "experiment_itc",
+		"name" : "ligand_concentration",
+		"title" : "Cmpd conc",
+		"unit" : "μM"
+	},
+	{
+		"id" : 204,
+		"table" : "experiment_itc",
+		"name" : "protein_batch_id",
+		"title" : "Protein batch",
+		"unit" : null
+	},
+	{
+		"id" : 205,
+		"table" : "experiment_itc",
+		"name" : "protein_concentration",
+		"title" : "Protein conc",
+		"unit" : "µM"
+	},
+	{
+		"id" : 206,
+		"table" : "experiment_itc",
+		"name" : "buffer_id",
+		"title" : "Buffer",
+		"unit" : null
+	},
+	{
+		"id" : 207,
+		"table" : "experiment_itc",
+		"name" : "buffer_concentration",
+		"title" : "Buffer conc",
+		"unit" : "mM"
+	},
+	{
+		"id" : 208,
+		"table" : "experiment_itc",
+		"name" : "ph",
+		"title" : "pH",
+		"unit" : null
+	},
+	{
+		"id" : 209,
+		"table" : "experiment_itc",
+		"name" : "temperature",
+		"title" : "<i>T</i>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 210,
+		"table" : "experiment_itc",
+		"name" : "n_factor",
+		"title" : "N factor",
+		"unit" : null
+	},
+	{
+		"id" : 211,
+		"table" : "experiment_itc",
+		"name" : "dmso_concentration",
+		"title" : "DMSO",
+		"unit" : "% v/v"
+	},
+	{
+		"id" : 212,
+		"table" : "experiment_itc",
+		"name" : "reliability",
+		"title" : "Reliability",
+		"unit" : null
+	},
+	{
+		"id" : 213,
+		"table" : "experiment_itc",
+		"name" : "compound_id",
+		"title" : "Compound",
+		"unit" : null
+	},
+	{
+		"id" : 214,
+		"table" : "experiment_itc",
+		"name" : "primary_publication_id",
+		"title" : "Primary publication",
+		"unit" : null
+	},
+	{
+		"id" : 215,
+		"table" : "experiment_itc",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 216,
+		"table" : "experiment_itc",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 217,
+		"table" : "experiment_spr",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 218,
+		"table" : "experiment_spr",
+		"name" : "uuid",
+		"title" : "UUID",
+		"unit" : null
+	},
+	{
+		"id" : 219,
+		"table" : "experiment_spr",
+		"name" : "label",
+		"title" : "Label",
+		"unit" : null
+	},
+	{
+		"id" : 220,
+		"table" : "experiment_spr",
+		"name" : "compound_name",
+		"title" : "Cmpd name",
+		"unit" : null
+	},
+	{
+		"id" : 221,
+		"table" : "experiment_spr",
+		"name" : "formula_file",
+		"title" : "Structure",
+		"unit" : null
+	},
+	{
+		"id" : 222,
+		"table" : "experiment_spr",
+		"name" : "primary_group_label",
+		"title" : "Primary group",
+		"unit" : null
+	},
+	{
+		"id" : 223,
+		"table" : "experiment_spr",
+		"name" : "k_a_obs",
+		"title" : "k<sub>a,obs</sub>",
+		"unit" : "M<sup>-1</sup>s<sup>-1</sup>"
+	},
+	{
+		"id" : 224,
+		"table" : "experiment_spr",
+		"name" : "k_d_obs",
+		"title" : "k<sub>d,obs</sub>",
+		"unit" : "s<sup>-1</sup>"
+	},
+	{
+		"id" : 225,
+		"table" : "experiment_spr",
+		"name" : "k_ed_obs",
+		"title" : "<i>K</i><sub>D,obs</sub>",
+		"unit" : "M"
+	},
+	{
+		"id" : 226,
+		"table" : "experiment_spr",
+		"name" : "k_a_int",
+		"title" : "k<sub>a,int</sub> , pub",
+		"unit" : "M<sup>-1</sup>s<sup>-1</sup>"
+	},
+	{
+		"id" : 227,
+		"table" : "experiment_spr",
+		"name" : "k_d_int",
+		"title" : "k<sub>d,int</sub> , pub",
+		"unit" : "s<sup>-1</sup>"
+	},
+	{
+		"id" : 228,
+		"table" : "experiment_spr",
+		"name" : "k_ed_int",
+		"title" : "<i>K</i><sub>D,int</sub> , pub",
+		"unit" : "M"
+	},
+	{
+		"id" : 229,
+		"table" : "experiment_spr",
+		"name" : "date",
+		"title" : "Date Exp",
+		"unit" : null
+	},
+	{
+		"id" : 230,
+		"table" : "experiment_spr",
+		"name" : "datestamp",
+		"title" : "Date DB",
+		"unit" : null
+	},
+	{
+		"id" : 231,
+		"table" : "experiment_spr",
+		"name" : "author_id",
+		"title" : "Performed by",
+		"unit" : null
+	},
+	{
+		"id" : 232,
+		"table" : "experiment_spr",
+		"name" : "device_id",
+		"title" : "Device",
+		"unit" : null
+	},
+	{
+		"id" : 233,
+		"table" : "experiment_spr",
+		"name" : "compound_batch_id",
+		"title" : "Cmpd batch",
+		"unit" : null
+	},
+	{
+		"id" : 234,
+		"table" : "experiment_spr",
+		"name" : "compound_max_concentration",
+		"title" : "Cmpd max conc",
+		"unit" : "μM"
+	},
+	{
+		"id" : 235,
+		"table" : "experiment_spr",
+		"name" : "step_count",
+		"title" : "Cmpd step count",
+		"unit" : null
+	},
+	{
+		"id" : 236,
+		"table" : "experiment_spr",
+		"name" : "compound_min_concentration",
+		"title" : "Cmpd min conc",
+		"unit" : "μM"
+	},
+	{
+		"id" : 237,
+		"table" : "experiment_spr",
+		"name" : "protein_batch_id",
+		"title" : "Protein batch",
+		"unit" : null
+	},
+	{
+		"id" : 238,
+		"table" : "experiment_spr",
+		"name" : "buffer_id",
+		"title" : "Buffer",
+		"unit" : null
+	},
+	{
+		"id" : 239,
+		"table" : "experiment_spr",
+		"name" : "buffer_concentration",
+		"title" : "Buffer conc",
+		"unit" : "mM"
+	},
+	{
+		"id" : 240,
+		"table" : "experiment_spr",
+		"name" : "ph",
+		"title" : "pH",
+		"unit" : null
+	},
+	{
+		"id" : 241,
+		"table" : "experiment_spr",
+		"name" : "temperature",
+		"title" : "<i>T</i>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 242,
+		"table" : "experiment_spr",
+		"name" : "dmso_concentration",
+		"title" : "DMSO",
+		"unit" : "% v/v"
+	},
+	{
+		"id" : 243,
+		"table" : "experiment_spr",
+		"name" : "reliability",
+		"title" : "Reliability",
+		"unit" : null
+	},
+	{
+		"id" : 244,
+		"table" : "experiment_spr",
+		"name" : "compound_id",
+		"title" : "Compound",
+		"unit" : null
+	},
+	{
+		"id" : 245,
+		"table" : "experiment_spr",
+		"name" : "primary_publication_id",
+		"title" : "Primary publication",
+		"unit" : null
+	},
+	{
+		"id" : 246,
+		"table" : "experiment_spr",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 247,
+		"table" : "experiment_spr",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 248,
+		"table" : "experiment_sfa",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 249,
+		"table" : "experiment_sfa",
+		"name" : "uuid",
+		"title" : "UUID",
+		"unit" : null
+	},
+	{
+		"id" : 250,
+		"table" : "experiment_sfa",
+		"name" : "label",
+		"title" : "Label",
+		"unit" : null
+	},
+	{
+		"id" : 251,
+		"table" : "experiment_sfa",
+		"name" : "compound_name",
+		"title" : "Cmpd name",
+		"unit" : null
+	},
+	{
+		"id" : 252,
+		"table" : "experiment_sfa",
+		"name" : "formula_file",
+		"title" : "Structure",
+		"unit" : null
+	},
+	{
+		"id" : 253,
+		"table" : "experiment_sfa",
+		"name" : "primary_group_label",
+		"title" : "Primary group",
+		"unit" : null
+	},
+	{
+		"id" : 254,
+		"table" : "experiment_sfa",
+		"name" : "ic50",
+		"title" : "IC50",
+		"unit" : "nM"
+	},
+	{
+		"id" : 255,
+		"table" : "experiment_sfa",
+		"name" : "km",
+		"title" : "<i>K</i><sub>M</sub>",
+		"unit" : "mM"
+	},
+	{
+		"id" : 256,
+		"table" : "experiment_sfa",
+		"name" : "ki",
+		"title" : "<i>K</i><sub>i</sub>",
+		"unit" : "nM"
+	},
+	{
+		"id" : 257,
+		"table" : "experiment_sfa",
+		"name" : "date",
+		"title" : "Date Exp",
+		"unit" : null
+	},
+	{
+		"id" : 258,
+		"table" : "experiment_sfa",
+		"name" : "datestamp",
+		"title" : "Date DB",
+		"unit" : null
+	},
+	{
+		"id" : 259,
+		"table" : "experiment_sfa",
+		"name" : "author_id",
+		"title" : "Performed by",
+		"unit" : null
+	},
+	{
+		"id" : 260,
+		"table" : "experiment_sfa",
+		"name" : "device_id",
+		"title" : "Device",
+		"unit" : null
+	},
+	{
+		"id" : 261,
+		"table" : "experiment_sfa",
+		"name" : "compound_batch_id",
+		"title" : "Cmpd batch",
+		"unit" : null
+	},
+	{
+		"id" : 262,
+		"table" : "experiment_sfa",
+		"name" : "compound_max_concentration",
+		"title" : "Cmpd max conc",
+		"unit" : "μM"
+	},
+	{
+		"id" : 263,
+		"table" : "experiment_sfa",
+		"name" : "step_count",
+		"title" : "Cmpd step count",
+		"unit" : null
+	},
+	{
+		"id" : 264,
+		"table" : "experiment_sfa",
+		"name" : "dilution_factor",
+		"title" : "Dilution factor",
+		"unit" : null
+	},
+	{
+		"id" : 265,
+		"table" : "experiment_sfa",
+		"name" : "protein_batch_id",
+		"title" : "Protein batch",
+		"unit" : null
+	},
+	{
+		"id" : 266,
+		"table" : "experiment_sfa",
+		"name" : "protein_concentration",
+		"title" : "Protein conc",
+		"unit" : "nM"
+	},
+	{
+		"id" : 267,
+		"table" : "experiment_sfa",
+		"name" : "buffer_id",
+		"title" : "Buffer",
+		"unit" : null
+	},
+	{
+		"id" : 268,
+		"table" : "experiment_sfa",
+		"name" : "buffer_concentration",
+		"title" : "Buffer conc",
+		"unit" : "mM"
+	},
+	{
+		"id" : 269,
+		"table" : "experiment_sfa",
+		"name" : "ph",
+		"title" : "pH",
+		"unit" : null
+	},
+	{
+		"id" : 270,
+		"table" : "experiment_sfa",
+		"name" : "temperature",
+		"title" : "<i>T</i>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 271,
+		"table" : "experiment_sfa",
+		"name" : "dmso_concentration",
+		"title" : "DMSO",
+		"unit" : "% v/v"
+	},
+	{
+		"id" : 272,
+		"table" : "experiment_sfa",
+		"name" : "co2_concentration",
+		"title" : "[CO<sub>2</sub>]",
+		"unit" : "mM"
+	},
+	{
+		"id" : 273,
+		"table" : "experiment_sfa",
+		"name" : "reliability",
+		"title" : "Reliability",
+		"unit" : null
+	},
+	{
+		"id" : 274,
+		"table" : "experiment_sfa",
+		"name" : "compound_id",
+		"title" : "Compound",
+		"unit" : null
+	},
+	{
+		"id" : 275,
+		"table" : "experiment_sfa",
+		"name" : "primary_publication_id",
+		"title" : "Primary publication",
+		"unit" : null
+	},
+	{
+		"id" : 276,
+		"table" : "experiment_sfa",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 277,
+		"table" : "experiment_sfa",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 278,
+		"table" : "best_buffer_protonation",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 279,
+		"table" : "best_buffer_protonation",
+		"name" : "temperature",
+		"title" : "<i>T</i>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 280,
+		"table" : "best_buffer_protonation",
+		"name" : "pka",
+		"title" : "pK<sub>a</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 281,
+		"table" : "best_buffer_protonation",
+		"name" : "dah",
+		"title" : "Δ<i>H</i><sub>a</sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 282,
+		"table" : "best_buffer_protonation",
+		"name" : "buffer_id",
+		"title" : "Buffer",
+		"unit" : null
+	},
+	{
+		"id" : 283,
+		"table" : "best_buffer_protonation",
+		"name" : "reliability",
+		"title" : "Q<sub>exp</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 284,
+		"table" : "best_buffer_protonation",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 285,
+		"table" : "best_buffer_protonation",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 286,
+		"table" : "best_compound_protonation_dah",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 287,
+		"table" : "best_compound_protonation_dah",
+		"name" : "ids",
+		"title" : "IDs",
+		"unit" : null
+	},
+	{
+		"id" : 288,
+		"table" : "best_compound_protonation_dah",
+		"name" : "compound_label",
+		"title" : "Cmpd label",
+		"unit" : null
+	},
+	{
+		"id" : 289,
+		"table" : "best_compound_protonation_dah",
+		"name" : "name",
+		"title" : "Name",
+		"unit" : null
+	},
+	{
+		"id" : 290,
+		"table" : "best_compound_protonation_dah",
+		"name" : "formula_file",
+		"title" : "Structure",
+		"unit" : null
+	},
+	{
+		"id" : 291,
+		"table" : "best_compound_protonation_dah",
+		"name" : "temperature",
+		"title" : "<i>T</i>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 292,
+		"table" : "best_compound_protonation_dah",
+		"name" : "dah",
+		"title" : "Δ<i>H</i><sub>a</sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 293,
+		"table" : "best_compound_protonation_dah",
+		"name" : "sigdah",
+		"title" : "σ<sub>Δ<i>H</i><sub>a</sub></sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 294,
+		"table" : "best_compound_protonation_dah",
+		"name" : "n",
+		"title" : "N",
+		"unit" : null
+	},
+	{
+		"id" : 295,
+		"table" : "best_compound_protonation_dah",
+		"name" : "author_ids",
+		"title" : "Performed by IDs",
+		"unit" : null
+	},
+	{
+		"id" : 296,
+		"table" : "best_compound_protonation_dah",
+		"name" : "dah_sources",
+		"title" : "Δ<i>H</i><sub>a</sub> sources",
+		"unit" : null
+	},
+	{
+		"id" : 297,
+		"table" : "best_compound_protonation_dah",
+		"name" : "reliability",
+		"title" : "Q<sub>exp</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 298,
+		"table" : "best_compound_protonation_dah",
+		"name" : "compound_id",
+		"title" : "Compound",
+		"unit" : null
+	},
+	{
+		"id" : 299,
+		"table" : "best_compound_protonation_dah",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 300,
+		"table" : "best_compound_protonation_dah",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 301,
+		"table" : "best_compound_protonation_pka",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 302,
+		"table" : "best_compound_protonation_pka",
+		"name" : "ids",
+		"title" : "IDs",
+		"unit" : null
+	},
+	{
+		"id" : 303,
+		"table" : "best_compound_protonation_pka",
+		"name" : "compound_label",
+		"title" : "Cmpd label",
+		"unit" : null
+	},
+	{
+		"id" : 304,
+		"table" : "best_compound_protonation_pka",
+		"name" : "name",
+		"title" : "Name",
+		"unit" : null
+	},
+	{
+		"id" : 305,
+		"table" : "best_compound_protonation_pka",
+		"name" : "formula_file",
+		"title" : "Structure",
+		"unit" : null
+	},
+	{
+		"id" : 306,
+		"table" : "best_compound_protonation_pka",
+		"name" : "temperature",
+		"title" : "<i>T</i>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 307,
+		"table" : "best_compound_protonation_pka",
+		"name" : "pka",
+		"title" : "pK<sub>a</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 308,
+		"table" : "best_compound_protonation_pka",
+		"name" : "sigpka",
+		"title" : "σ<sub>pK<sub>a</sub></sub>",
+		"unit" : null
+	},
+	{
+		"id" : 309,
+		"table" : "best_compound_protonation_pka",
+		"name" : "n",
+		"title" : "N",
+		"unit" : null
+	},
+	{
+		"id" : 310,
+		"table" : "best_compound_protonation_pka",
+		"name" : "author_ids",
+		"title" : "Performed by IDs",
+		"unit" : null
+	},
+	{
+		"id" : 311,
+		"table" : "best_compound_protonation_pka",
+		"name" : "pka_sources",
+		"title" : "pK<sub>a</sub> sources",
+		"unit" : null
+	},
+	{
+		"id" : 312,
+		"table" : "best_compound_protonation_pka",
+		"name" : "reliability",
+		"title" : "Q<sub>exp</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 313,
+		"table" : "best_compound_protonation_pka",
+		"name" : "compound_id",
+		"title" : "Compound",
+		"unit" : null
+	},
+	{
+		"id" : 314,
+		"table" : "best_compound_protonation_pka",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 315,
+		"table" : "best_compound_protonation_pka",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 316,
+		"table" : "best_protein_protonation_dah",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 317,
+		"table" : "best_protein_protonation_dah",
+		"name" : "ids",
+		"title" : "IDs",
+		"unit" : null
+	},
+	{
+		"id" : 318,
+		"table" : "best_protein_protonation_dah",
+		"name" : "protein_label",
+		"title" : "Protein label",
+		"unit" : null
+	},
+	{
+		"id" : 319,
+		"table" : "best_protein_protonation_dah",
+		"name" : "protein_name",
+		"title" : "Name",
+		"unit" : null
+	},
+	{
+		"id" : 320,
+		"table" : "best_protein_protonation_dah",
+		"name" : "primary_group_label",
+		"title" : "Primary group",
+		"unit" : null
+	},
+	{
+		"id" : 321,
+		"table" : "best_protein_protonation_dah",
+		"name" : "temperature",
+		"title" : "<i>T</i>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 322,
+		"table" : "best_protein_protonation_dah",
+		"name" : "dah_zn",
+		"title" : "Δ<i>H</i><sub>a,Zn</sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 323,
+		"table" : "best_protein_protonation_dah",
+		"name" : "sigdah_zn",
+		"title" : "σ<sub>Δ<i>H</i><sub>a,Zn</sub></sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 324,
+		"table" : "best_protein_protonation_dah",
+		"name" : "n",
+		"title" : "N",
+		"unit" : null
+	},
+	{
+		"id" : 325,
+		"table" : "best_protein_protonation_dah",
+		"name" : "author_ids",
+		"title" : "Performed by IDs",
+		"unit" : null
+	},
+	{
+		"id" : 326,
+		"table" : "best_protein_protonation_dah",
+		"name" : "dah_source",
+		"title" : "Δ<i>H</i><sub>a</sub> sources",
+		"unit" : null
+	},
+	{
+		"id" : 327,
+		"table" : "best_protein_protonation_dah",
+		"name" : "reliability",
+		"title" : "Q<sub>exp</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 328,
+		"table" : "best_protein_protonation_dah",
+		"name" : "protein_id",
+		"title" : "Protein",
+		"unit" : null
+	},
+	{
+		"id" : 329,
+		"table" : "best_protein_protonation_dah",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 330,
+		"table" : "best_protein_protonation_dah",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 331,
+		"table" : "best_protein_protonation_pka",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 332,
+		"table" : "best_protein_protonation_pka",
+		"name" : "ids",
+		"title" : "IDs",
+		"unit" : null
+	},
+	{
+		"id" : 333,
+		"table" : "best_protein_protonation_pka",
+		"name" : "protein_label",
+		"title" : "Protein label",
+		"unit" : null
+	},
+	{
+		"id" : 334,
+		"table" : "best_protein_protonation_pka",
+		"name" : "protein_name",
+		"title" : "Name",
+		"unit" : null
+	},
+	{
+		"id" : 335,
+		"table" : "best_protein_protonation_pka",
+		"name" : "primary_group_label",
+		"title" : "Primary group",
+		"unit" : null
+	},
+	{
+		"id" : 336,
+		"table" : "best_protein_protonation_pka",
+		"name" : "temperature",
+		"title" : "<i>T</i>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 337,
+		"table" : "best_protein_protonation_pka",
+		"name" : "pka_zn",
+		"title" : "pK<sub>a,Zn</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 338,
+		"table" : "best_protein_protonation_pka",
+		"name" : "sigpka_zn",
+		"title" : "σ<sub>pK<sub>a,Zn</sub></sub>",
+		"unit" : null
+	},
+	{
+		"id" : 339,
+		"table" : "best_protein_protonation_pka",
+		"name" : "n",
+		"title" : "N",
+		"unit" : null
+	},
+	{
+		"id" : 340,
+		"table" : "best_protein_protonation_pka",
+		"name" : "author_ids",
+		"title" : "Performed by IDs",
+		"unit" : null
+	},
+	{
+		"id" : 341,
+		"table" : "best_protein_protonation_pka",
+		"name" : "pka_source",
+		"title" : "pK<sub>a</sub> source",
+		"unit" : null
+	},
+	{
+		"id" : 342,
+		"table" : "best_protein_protonation_pka",
+		"name" : "reliability",
+		"title" : "Q<sub>exp</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 343,
+		"table" : "best_protein_protonation_pka",
+		"name" : "protein_id",
+		"title" : "Protein",
+		"unit" : null
+	},
+	{
+		"id" : 344,
+		"table" : "best_protein_protonation_pka",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 345,
+		"table" : "best_protein_protonation_pka",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 346,
+		"table" : "intrinsic_parameters",
+		"name" : "id",
+		"title" : "IDs",
+		"unit" : null
+	},
+	{
+		"id" : 347,
+		"table" : "intrinsic_parameters",
+		"name" : "compound_id",
+		"title" : "Compound",
+		"unit" : null
+	},
+	{
+		"id" : 348,
+		"table" : "intrinsic_parameters",
+		"name" : "formula_file",
+		"title" : "Structure",
+		"unit" : null
+	},
+	{
+		"id" : 349,
+		"table" : "intrinsic_parameters",
+		"name" : "protein_id",
+		"title" : "Protein",
+		"unit" : null
+	},
+	{
+		"id" : 350,
+		"table" : "intrinsic_parameters",
+		"name" : "primary_group_label",
+		"title" : "Primary group",
+		"unit" : null
+	},
+	{
+		"id" : 351,
+		"table" : "intrinsic_parameters",
+		"name" : "kb_int",
+		"title" : "<i>K</i><sub>b,int</sub>",
+		"unit" : "M<sup>-1</sup>"
+	},
+	{
+		"id" : 352,
+		"table" : "intrinsic_parameters",
+		"name" : "dbg_int",
+		"title" : "Δ<i>G</i><sub>b,int</sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 353,
+		"table" : "intrinsic_parameters",
+		"name" : "sigdbg_int",
+		"title" : "σ<sub>Δ<i>G</i><sub>b,int</sub></sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 354,
+		"table" : "intrinsic_parameters",
+		"name" : "dbh_int",
+		"title" : "Δ<i>H</i><sub>b,int</sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 355,
+		"table" : "intrinsic_parameters",
+		"name" : "sigdbh_int",
+		"title" : "σ<sub>Δ<i>H</i><sub>b,int</sub></sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 356,
+		"table" : "intrinsic_parameters",
+		"name" : "best_intrinsic_tsa_ids",
+		"title" : "FTSA source",
+		"unit" : null
+	},
+	{
+		"id" : 357,
+		"table" : "intrinsic_parameters",
+		"name" : "best_intrinsic_itc_ids",
+		"title" : "ITC source",
+		"unit" : null
+	},
+	{
+		"id" : 358,
+		"table" : "intrinsic_parameters",
+		"name" : "temperature",
+		"title" : "<i>T</i>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 359,
+		"table" : "intrinsic_parameters",
+		"name" : "min_q",
+		"title" : "Q<sub>ITC<sub>param.</sub></sub>",
+		"unit" : null
+	},
+	{
+		"id" : 360,
+		"table" : "intrinsic_parameters",
+		"name" : "reliability",
+		"title" : "Q<sub>ITC</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 361,
+		"table" : "intrinsic_parameters",
+		"name" : "n",
+		"title" : "N<sub>ITC</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 362,
+		"table" : "intrinsic_parameters",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 363,
+		"table" : "kb_int_tsa_all_cas",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 364,
+		"table" : "kb_int_tsa_all_cas",
+		"name" : "name",
+		"title" : "Cmpd name",
+		"unit" : null
+	},
+	{
+		"id" : 365,
+		"table" : "kb_int_tsa_all_cas",
+		"name" : "formula_file",
+		"title" : "Structure",
+		"unit" : null
+	},
+	{
+		"id" : 366,
+		"table" : "kb_int_tsa_all_cas",
+		"name" : "temperature",
+		"title" : "<i>T</i>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 367,
+		"table" : "kb_int_tsa_all_cas",
+		"name" : "ca01",
+		"title" : "CA I",
+		"unit" : "M<sup>-1</sup>"
+	},
+	{
+		"id" : 368,
+		"table" : "kb_int_tsa_all_cas",
+		"name" : "ca02",
+		"title" : "CA II",
+		"unit" : "M<sup>-1</sup>"
+	},
+	{
+		"id" : 369,
+		"table" : "kb_int_tsa_all_cas",
+		"name" : "ca03",
+		"title" : "CA III",
+		"unit" : "M<sup>-1</sup>"
+	},
+	{
+		"id" : 370,
+		"table" : "kb_int_tsa_all_cas",
+		"name" : "ca04",
+		"title" : "CA IV",
+		"unit" : "M<sup>-1</sup>"
+	},
+	{
+		"id" : 371,
+		"table" : "kb_int_tsa_all_cas",
+		"name" : "ca05a",
+		"title" : "CA VA",
+		"unit" : "M<sup>-1</sup>"
+	},
+	{
+		"id" : 372,
+		"table" : "kb_int_tsa_all_cas",
+		"name" : "ca05b",
+		"title" : "CA VB",
+		"unit" : "M<sup>-1</sup>"
+	},
+	{
+		"id" : 373,
+		"table" : "kb_int_tsa_all_cas",
+		"name" : "ca06",
+		"title" : "CA VI",
+		"unit" : "M<sup>-1</sup>"
+	},
+	{
+		"id" : 374,
+		"table" : "kb_int_tsa_all_cas",
+		"name" : "ca07",
+		"title" : "CA VII",
+		"unit" : "M<sup>-1</sup>"
+	},
+	{
+		"id" : 375,
+		"table" : "kb_int_tsa_all_cas",
+		"name" : "ca09",
+		"title" : "CA IX",
+		"unit" : "M<sup>-1</sup>"
+	},
+	{
+		"id" : 376,
+		"table" : "kb_int_tsa_all_cas",
+		"name" : "ca12",
+		"title" : "CA XII",
+		"unit" : "M<sup>-1</sup>"
+	},
+	{
+		"id" : 377,
+		"table" : "kb_int_tsa_all_cas",
+		"name" : "ca13",
+		"title" : "CA XIII",
+		"unit" : "M<sup>-1</sup>"
+	},
+	{
+		"id" : 378,
+		"table" : "kb_int_tsa_all_cas",
+		"name" : "ca14",
+		"title" : "CA XIV",
+		"unit" : "M<sup>-1</sup>"
+	},
+	{
+		"id" : 379,
+		"table" : "kb_int_tsa_all_cas",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 380,
+		"table" : "kb_int_tsa_all_cas",
+		"name" : "compound_id",
+		"title" : "Cmpd ID",
+		"unit" : null
+	},
+	{
+		"id" : 381,
+		"table" : "kb_int_tsa_all_cas",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 382,
+		"table" : "kd_obs_tsa_all_cas",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 383,
+		"table" : "kd_obs_tsa_all_cas",
+		"name" : "name",
+		"title" : "Cmpd name",
+		"unit" : null
+	},
+	{
+		"id" : 384,
+		"table" : "kd_obs_tsa_all_cas",
+		"name" : "formula_file",
+		"title" : "Structure",
+		"unit" : null
+	},
+	{
+		"id" : 385,
+		"table" : "kd_obs_tsa_all_cas",
+		"name" : "temperature",
+		"title" : "<i>T</i>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 386,
+		"table" : "kd_obs_tsa_all_cas",
+		"name" : "ca01",
+		"title" : "CA I",
+		"unit" : "M"
+	},
+	{
+		"id" : 387,
+		"table" : "kd_obs_tsa_all_cas",
+		"name" : "ca02",
+		"title" : "CA II",
+		"unit" : "M"
+	},
+	{
+		"id" : 388,
+		"table" : "kd_obs_tsa_all_cas",
+		"name" : "ca03",
+		"title" : "CA III",
+		"unit" : "M"
+	},
+	{
+		"id" : 389,
+		"table" : "kd_obs_tsa_all_cas",
+		"name" : "ca04",
+		"title" : "CA IV",
+		"unit" : "M"
+	},
+	{
+		"id" : 390,
+		"table" : "kd_obs_tsa_all_cas",
+		"name" : "ca05a",
+		"title" : "CA VA",
+		"unit" : "M"
+	},
+	{
+		"id" : 391,
+		"table" : "kd_obs_tsa_all_cas",
+		"name" : "ca05b",
+		"title" : "CA VB",
+		"unit" : "M"
+	},
+	{
+		"id" : 392,
+		"table" : "kd_obs_tsa_all_cas",
+		"name" : "ca06",
+		"title" : "CA VI",
+		"unit" : "M"
+	},
+	{
+		"id" : 393,
+		"table" : "kd_obs_tsa_all_cas",
+		"name" : "ca07",
+		"title" : "CA VII",
+		"unit" : "M"
+	},
+	{
+		"id" : 394,
+		"table" : "kd_obs_tsa_all_cas",
+		"name" : "ca09",
+		"title" : "CA IX",
+		"unit" : "M"
+	},
+	{
+		"id" : 395,
+		"table" : "kd_obs_tsa_all_cas",
+		"name" : "ca12",
+		"title" : "CA XII",
+		"unit" : "M"
+	},
+	{
+		"id" : 396,
+		"table" : "kd_obs_tsa_all_cas",
+		"name" : "ca13",
+		"title" : "CA XIII",
+		"unit" : "M"
+	},
+	{
+		"id" : 397,
+		"table" : "kd_obs_tsa_all_cas",
+		"name" : "ca14",
+		"title" : "CA XIV",
+		"unit" : "M"
+	},
+	{
+		"id" : 398,
+		"table" : "kd_obs_tsa_all_cas",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 399,
+		"table" : "kd_obs_tsa_all_cas",
+		"name" : "compound_id",
+		"title" : "Cmpd ID",
+		"unit" : null
+	},
+	{
+		"id" : 400,
+		"table" : "kd_obs_tsa_all_cas",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 401,
+		"table" : "kd_int_tsa_all_cas",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 402,
+		"table" : "kd_int_tsa_all_cas",
+		"name" : "name",
+		"title" : "Cmpd name",
+		"unit" : null
+	},
+	{
+		"id" : 403,
+		"table" : "kd_int_tsa_all_cas",
+		"name" : "formula_file",
+		"title" : "Structure",
+		"unit" : null
+	},
+	{
+		"id" : 404,
+		"table" : "kd_int_tsa_all_cas",
+		"name" : "temperature",
+		"title" : "<i>T</i>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 405,
+		"table" : "kd_int_tsa_all_cas",
+		"name" : "ca01",
+		"title" : "CA I",
+		"unit" : "M"
+	},
+	{
+		"id" : 406,
+		"table" : "kd_int_tsa_all_cas",
+		"name" : "ca02",
+		"title" : "CA II",
+		"unit" : "M"
+	},
+	{
+		"id" : 407,
+		"table" : "kd_int_tsa_all_cas",
+		"name" : "ca03",
+		"title" : "CA III",
+		"unit" : "M"
+	},
+	{
+		"id" : 408,
+		"table" : "kd_int_tsa_all_cas",
+		"name" : "ca04",
+		"title" : "CA IV",
+		"unit" : "M"
+	},
+	{
+		"id" : 409,
+		"table" : "kd_int_tsa_all_cas",
+		"name" : "ca05a",
+		"title" : "CA VA",
+		"unit" : "M"
+	},
+	{
+		"id" : 410,
+		"table" : "kd_int_tsa_all_cas",
+		"name" : "ca05b",
+		"title" : "CA VB",
+		"unit" : "M"
+	},
+	{
+		"id" : 411,
+		"table" : "kd_int_tsa_all_cas",
+		"name" : "ca06",
+		"title" : "CA VI",
+		"unit" : "M"
+	},
+	{
+		"id" : 412,
+		"table" : "kd_int_tsa_all_cas",
+		"name" : "ca07",
+		"title" : "CA VII",
+		"unit" : "M"
+	},
+	{
+		"id" : 413,
+		"table" : "kd_int_tsa_all_cas",
+		"name" : "ca09",
+		"title" : "CA IX",
+		"unit" : "M"
+	},
+	{
+		"id" : 414,
+		"table" : "kd_int_tsa_all_cas",
+		"name" : "ca12",
+		"title" : "CA XII",
+		"unit" : "M"
+	},
+	{
+		"id" : 415,
+		"table" : "kd_int_tsa_all_cas",
+		"name" : "ca13",
+		"title" : "CA XIII",
+		"unit" : "M"
+	},
+	{
+		"id" : 416,
+		"table" : "kd_int_tsa_all_cas",
+		"name" : "ca14",
+		"title" : "CA XIV",
+		"unit" : "M"
+	},
+	{
+		"id" : 417,
+		"table" : "kd_int_tsa_all_cas",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 418,
+		"table" : "kd_int_tsa_all_cas",
+		"name" : "compound_id",
+		"title" : "Cmpd ID",
+		"unit" : null
+	},
+	{
+		"id" : 419,
+		"table" : "kd_int_tsa_all_cas",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 420,
+		"table" : "dbg_obs_tsa_all_cas",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 421,
+		"table" : "dbg_obs_tsa_all_cas",
+		"name" : "name",
+		"title" : "Cmpd name",
+		"unit" : null
+	},
+	{
+		"id" : 422,
+		"table" : "dbg_obs_tsa_all_cas",
+		"name" : "formula_file",
+		"title" : "Structure",
+		"unit" : null
+	},
+	{
+		"id" : 423,
+		"table" : "dbg_obs_tsa_all_cas",
+		"name" : "temperature",
+		"title" : "<i>T</i>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 424,
+		"table" : "dbg_obs_tsa_all_cas",
+		"name" : "ca01",
+		"title" : "CA I",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 425,
+		"table" : "dbg_obs_tsa_all_cas",
+		"name" : "ca02",
+		"title" : "CA II",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 426,
+		"table" : "dbg_obs_tsa_all_cas",
+		"name" : "ca03",
+		"title" : "CA III",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 427,
+		"table" : "dbg_obs_tsa_all_cas",
+		"name" : "ca04",
+		"title" : "CA IV",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 428,
+		"table" : "dbg_obs_tsa_all_cas",
+		"name" : "ca05a",
+		"title" : "CA VA",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 429,
+		"table" : "dbg_obs_tsa_all_cas",
+		"name" : "ca05b",
+		"title" : "CA VB",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 430,
+		"table" : "dbg_obs_tsa_all_cas",
+		"name" : "ca06",
+		"title" : "CA VI",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 431,
+		"table" : "dbg_obs_tsa_all_cas",
+		"name" : "ca07",
+		"title" : "CA VII",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 432,
+		"table" : "dbg_obs_tsa_all_cas",
+		"name" : "ca09",
+		"title" : "CA IX",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 433,
+		"table" : "dbg_obs_tsa_all_cas",
+		"name" : "ca12",
+		"title" : "CA XII",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 434,
+		"table" : "dbg_obs_tsa_all_cas",
+		"name" : "ca13",
+		"title" : "CA XIII",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 435,
+		"table" : "dbg_obs_tsa_all_cas",
+		"name" : "ca14",
+		"title" : "CA XIV",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 436,
+		"table" : "dbg_obs_tsa_all_cas",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 437,
+		"table" : "dbg_obs_tsa_all_cas",
+		"name" : "compound_id",
+		"title" : "Cmpd ID",
+		"unit" : null
+	},
+	{
+		"id" : 438,
+		"table" : "dbg_obs_tsa_all_cas",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 439,
+		"table" : "dbg_int_tsa_all_cas",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 440,
+		"table" : "dbg_int_tsa_all_cas",
+		"name" : "name",
+		"title" : "Cmpd name",
+		"unit" : null
+	},
+	{
+		"id" : 441,
+		"table" : "dbg_int_tsa_all_cas",
+		"name" : "formula_file",
+		"title" : "Structure",
+		"unit" : null
+	},
+	{
+		"id" : 442,
+		"table" : "dbg_int_tsa_all_cas",
+		"name" : "temperature",
+		"title" : "<i>T</i>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 443,
+		"table" : "dbg_int_tsa_all_cas",
+		"name" : "ca01",
+		"title" : "CA I",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 444,
+		"table" : "dbg_int_tsa_all_cas",
+		"name" : "ca02",
+		"title" : "CA II",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 445,
+		"table" : "dbg_int_tsa_all_cas",
+		"name" : "ca03",
+		"title" : "CA III",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 446,
+		"table" : "dbg_int_tsa_all_cas",
+		"name" : "ca04",
+		"title" : "CA IV",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 447,
+		"table" : "dbg_int_tsa_all_cas",
+		"name" : "ca05a",
+		"title" : "CA VA",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 448,
+		"table" : "dbg_int_tsa_all_cas",
+		"name" : "ca05b",
+		"title" : "CA VB",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 449,
+		"table" : "dbg_int_tsa_all_cas",
+		"name" : "ca06",
+		"title" : "CA VI",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 450,
+		"table" : "dbg_int_tsa_all_cas",
+		"name" : "ca07",
+		"title" : "CA VII",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 451,
+		"table" : "dbg_int_tsa_all_cas",
+		"name" : "ca09",
+		"title" : "CA IX",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 452,
+		"table" : "dbg_int_tsa_all_cas",
+		"name" : "ca12",
+		"title" : "CA XII",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 453,
+		"table" : "dbg_int_tsa_all_cas",
+		"name" : "ca13",
+		"title" : "CA XIII",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 454,
+		"table" : "dbg_int_tsa_all_cas",
+		"name" : "ca14",
+		"title" : "CA XIV",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 455,
+		"table" : "dbg_int_tsa_all_cas",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 456,
+		"table" : "dbg_int_tsa_all_cas",
+		"name" : "compound_id",
+		"title" : "Cmpd ID",
+		"unit" : null
+	},
+	{
+		"id" : 457,
+		"table" : "dbg_int_tsa_all_cas",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 458,
+		"table" : "dbh_int_itc_all_cas",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 459,
+		"table" : "dbh_int_itc_all_cas",
+		"name" : "name",
+		"title" : "Cmpd name",
+		"unit" : null
+	},
+	{
+		"id" : 460,
+		"table" : "dbh_int_itc_all_cas",
+		"name" : "formula_file",
+		"title" : "Structure",
+		"unit" : null
+	},
+	{
+		"id" : 461,
+		"table" : "dbh_int_itc_all_cas",
+		"name" : "temperature",
+		"title" : "<i>T</i>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 462,
+		"table" : "dbh_int_itc_all_cas",
+		"name" : "ca01",
+		"title" : "CA I",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 463,
+		"table" : "dbh_int_itc_all_cas",
+		"name" : "ca02",
+		"title" : "CA II",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 464,
+		"table" : "dbh_int_itc_all_cas",
+		"name" : "ca03",
+		"title" : "CA III",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 465,
+		"table" : "dbh_int_itc_all_cas",
+		"name" : "ca04",
+		"title" : "CA IV",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 466,
+		"table" : "dbh_int_itc_all_cas",
+		"name" : "ca05a",
+		"title" : "CA VA",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 467,
+		"table" : "dbh_int_itc_all_cas",
+		"name" : "ca05b",
+		"title" : "CA VB",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 468,
+		"table" : "dbh_int_itc_all_cas",
+		"name" : "ca06",
+		"title" : "CA VI",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 469,
+		"table" : "dbh_int_itc_all_cas",
+		"name" : "ca07",
+		"title" : "CA VII",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 470,
+		"table" : "dbh_int_itc_all_cas",
+		"name" : "ca09",
+		"title" : "CA IX",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 471,
+		"table" : "dbh_int_itc_all_cas",
+		"name" : "ca12",
+		"title" : "CA XII",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 472,
+		"table" : "dbh_int_itc_all_cas",
+		"name" : "ca13",
+		"title" : "CA XIII",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 473,
+		"table" : "dbh_int_itc_all_cas",
+		"name" : "ca14",
+		"title" : "CA XIV",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 474,
+		"table" : "dbh_int_itc_all_cas",
+		"name" : "notes",
+		"title" : "Notes",
+		"unit" : null
+	},
+	{
+		"id" : 475,
+		"table" : "dbh_int_itc_all_cas",
+		"name" : "compound_id",
+		"title" : "Cmpd ID",
+		"unit" : null
+	},
+	{
+		"id" : 476,
+		"table" : "dbh_int_itc_all_cas",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 477,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 478,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "compound_id",
+		"title" : "Compound ID",
+		"unit" : null
+	},
+	{
+		"id" : 479,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "name",
+		"title" : "Compound name",
+		"unit" : null
+	},
+	{
+		"id" : 480,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "formula_file",
+		"title" : "Structure",
+		"unit" : null
+	},
+	{
+		"id" : 481,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "smiles",
+		"title" : "SMILES",
+		"unit" : null
+	},
+	{
+		"id" : 482,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "protein_labels",
+		"title" : "Protein labels",
+		"unit" : null
+	},
+	{
+		"id" : 483,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "protein_names",
+		"title" : "Protein names",
+		"unit" : null
+	},
+	{
+		"id" : 484,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "protein_group",
+		"title" : "Protein group",
+		"unit" : null
+	},
+	{
+		"id" : 485,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "temperatures",
+		"title" : "<i>T</i><sub>all</sub>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 486,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "temperature_avg",
+		"title" : "<i>T</i><sub>avg</sub>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 487,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "ids_tsa",
+		"title" : "IDs TSA",
+		"unit" : null
+	},
+	{
+		"id" : 488,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "log10_kd_obs_tsa",
+		"title" : "log<sub>10</sub>(<i>K</i><sub>d,obs,TSA</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 489,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "n_tsa",
+		"title" : "N<sub>TSA</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 490,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "log10_min_kd_obs_tsa",
+		"title" : "log<sub>10</sub>(min<sub>TSA</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 491,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "log10_max_kd_obs_tsa",
+		"title" : "log<sub>10</sub>(max<sub>TSA)</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 492,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "log10_sig_kd_obs_tsa",
+		"title" : "log<sub>10</sub>(σ<sub>TSA</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 493,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "cmpd_max_conc_tsa",
+		"title" : "Cmpd max conc TSA",
+		"unit" : "μM"
+	},
+	{
+		"id" : 494,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "ids_itc",
+		"title" : "IDs ITC",
+		"unit" : null
+	},
+	{
+		"id" : 495,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "log10_kd_obs_itc",
+		"title" : "log<sub>10</sub>(<i>K</i><sub>d,obs,ITC</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 496,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "n_itc",
+		"title" : "N<sub>ITC</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 497,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "log10_min_kd_obs_itc",
+		"title" : "log<sub>10</sub>(min<sub>ITC</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 498,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "log10_max_kd_obs_itc",
+		"title" : "log<sub>10</sub>(max<sub>ITC</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 499,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "log10_sig_kd_obs_itc",
+		"title" : "log<sub>10</sub>(σ<sub>ITC</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 500,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "ids_sfa",
+		"title" : "IDs SFA",
+		"unit" : null
+	},
+	{
+		"id" : 501,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "log10_ic50_sfa",
+		"title" : "log<sub>10</sub>(IC50<sub>obs,SFA</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 502,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "n_sfa",
+		"title" : "N<sub>SFA</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 503,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "log10_min_ic50_sfa",
+		"title" : "log<sub>10</sub>(min<sub>SFA</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 504,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "log10_max_ic50_sfa",
+		"title" : "log<sub>10</sub>(max<sub>SFA</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 505,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "log10_sig_ic50_sfa",
+		"title" : "log<sub>10</sub>(σ<sub>SFA</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 506,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "cmpd_max_conc_sfa",
+		"title" : "Cmpd max conc SFA",
+		"unit" : "μM"
+	},
+	{
+		"id" : 507,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "ids_spr",
+		"title" : "IDs SPR",
+		"unit" : null
+	},
+	{
+		"id" : 508,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "log10_k_ed_obs_spr",
+		"title" : "log<sub>10</sub>(<i>K</i><sub>ed,obs,SPR</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 509,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "n_spr",
+		"title" : "N<sub>SPR</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 510,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "log10_min_k_ed_obs_spr",
+		"title" : "log<sub>10</sub>(min<sub>SPR</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 511,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "log10_max_k_ed_obs_spr",
+		"title" : "log<sub>10</sub>(max<sub>SPR</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 512,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "log10_sig_k_ed_obs_spr",
+		"title" : "log<sub>10</sub>(σ<sub>SPR</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 513,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "cmpd_max_conc_spr",
+		"title" : "Cmpd max conc SPR",
+		"unit" : "μM"
+	},
+	{
+		"id" : 514,
+		"table" : "all_method_kd_obs_stats_log10",
+		"name" : "revision_id",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 515,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 516,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "compound_id",
+		"title" : "Compound ID",
+		"unit" : null
+	},
+	{
+		"id" : 517,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "name",
+		"title" : "Compound name",
+		"unit" : null
+	},
+	{
+		"id" : 518,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "formula_file",
+		"title" : "Structure",
+		"unit" : null
+	},
+	{
+		"id" : 519,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "smiles",
+		"title" : "SMILES",
+		"unit" : null
+	},
+	{
+		"id" : 520,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "protein_labels",
+		"title" : "Protein labels",
+		"unit" : null
+	},
+	{
+		"id" : 521,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "protein_names",
+		"title" : "Protein names",
+		"unit" : null
+	},
+	{
+		"id" : 522,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "protein_group",
+		"title" : "Protein group",
+		"unit" : null
+	},
+	{
+		"id" : 523,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "temperatures",
+		"title" : "<i>T</i><sub>all</sub>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 524,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "temperature_avg",
+		"title" : "<i>T</i><sub>avg</sub>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 525,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "ids_tsa",
+		"title" : "IDs TSA",
+		"unit" : null
+	},
+	{
+		"id" : 526,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "log10_kd_int_tsa",
+		"title" : "log<sub>10</sub>(<i>K</i><sub>d,int,TSA</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 527,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "n_tsa",
+		"title" : "N<sub>TSA</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 528,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "log10_min_kd_int_tsa",
+		"title" : "log<sub>10</sub>(min<sub>TSA</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 529,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "log10_max_kd_int_tsa",
+		"title" : "log<sub>10</sub>(max<sub>TSA)</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 530,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "log10_sig_kd_int_tsa",
+		"title" : "log<sub>10</sub>(σ<sub>TSA</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 531,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "cmpd_max_conc_tsa",
+		"title" : "Cmpd max conc TSA",
+		"unit" : "μM"
+	},
+	{
+		"id" : 532,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "ids_itc",
+		"title" : "IDs ITC",
+		"unit" : null
+	},
+	{
+		"id" : 533,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "log10_kd_int_itc",
+		"title" : "log<sub>10</sub>(<i>K</i><sub>d,int,ITC</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 534,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "n_itc",
+		"title" : "N<sub>ITC</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 535,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "log10_min_kd_int_itc",
+		"title" : "log<sub>10</sub>(min<sub>ITC</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 536,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "log10_max_kd_int_itc",
+		"title" : "log<sub>10</sub>(max<sub>ITC</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 537,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "log10_sig_kd_int_itc",
+		"title" : "log<sub>10</sub>(σ<sub>ITC</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 538,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "ids_sfa",
+		"title" : "IDs SFA",
+		"unit" : null
+	},
+	{
+		"id" : 539,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "log10_kd_int_sfa",
+		"title" : "log<sub>10</sub>(<i>K</i><sub>d,int,SFA</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 540,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "n_sfa",
+		"title" : "N<sub>SFA</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 541,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "log10_min_kd_int_sfa",
+		"title" : "log<sub>10</sub>(min<sub>SFA</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 542,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "log10_max_kd_int_sfa",
+		"title" : "log<sub>10</sub>(max<sub>SFA</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 543,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "log10_sig_kd_int_sfa",
+		"title" : "log<sub>10</sub>(σ<sub>SFA</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 544,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "cmpd_max_conc_sfa",
+		"title" : "Cmpd max conc SFA",
+		"unit" : "μM"
+	},
+	{
+		"id" : 545,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "ids_spr",
+		"title" : "IDs SPR",
+		"unit" : null
+	},
+	{
+		"id" : 546,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "log10_kd_int_spr",
+		"title" : "log<sub>10</sub>(<i>K</i><sub>d,int,SPR</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 547,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "n_spr",
+		"title" : "N<sub>SPR</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 548,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "log10_min_kd_int_spr",
+		"title" : "log<sub>10</sub>(min<sub>SPR</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 549,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "log10_max_kd_int_spr",
+		"title" : "log<sub>10</sub>(max<sub>SPR</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 550,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "log10_sig_kd_int_spr",
+		"title" : "log<sub>10</sub>(σ<sub>SPR</sub>)",
+		"unit" : null
+	},
+	{
+		"id" : 551,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "cmpd_max_conc_spr",
+		"title" : "Cmpd max conc SPR",
+		"unit" : "μM"
+	},
+	{
+		"id" : 552,
+		"table" : "all_method_kd_int_stats_log10",
+		"name" : "revision_id",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 553,
+		"table" : "enthalpy_int_stats",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 554,
+		"table" : "enthalpy_int_stats",
+		"name" : "compound_id",
+		"title" : "Compound ID",
+		"unit" : null
+	},
+	{
+		"id" : 555,
+		"table" : "enthalpy_int_stats",
+		"name" : "name",
+		"title" : "Compound name",
+		"unit" : null
+	},
+	{
+		"id" : 556,
+		"table" : "enthalpy_int_stats",
+		"name" : "formula_file",
+		"title" : "Structure",
+		"unit" : null
+	},
+	{
+		"id" : 557,
+		"table" : "enthalpy_int_stats",
+		"name" : "smiles",
+		"title" : "SMILES",
+		"unit" : null
+	},
+	{
+		"id" : 558,
+		"table" : "enthalpy_int_stats",
+		"name" : "protein_labels",
+		"title" : "Protein labels",
+		"unit" : null
+	},
+	{
+		"id" : 559,
+		"table" : "enthalpy_int_stats",
+		"name" : "protein_names",
+		"title" : "Protein names",
+		"unit" : null
+	},
+	{
+		"id" : 560,
+		"table" : "enthalpy_int_stats",
+		"name" : "protein_group",
+		"title" : "Protein group",
+		"unit" : null
+	},
+	{
+		"id" : 561,
+		"table" : "enthalpy_int_stats",
+		"name" : "temperature",
+		"title" : "<i>T</i>",
+		"unit" : "°C"
+	},
+	{
+		"id" : 562,
+		"table" : "enthalpy_int_stats",
+		"name" : "ids_tsa",
+		"title" : "IDs TSA",
+		"unit" : null
+	},
+	{
+		"id" : 563,
+		"table" : "enthalpy_int_stats",
+		"name" : "n_tsa",
+		"title" : "N<sub>TSA</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 564,
+		"table" : "enthalpy_int_stats",
+		"name" : "dbg_int_tsa",
+		"title" : "Δ<i>G</i><sub>int,TSA</sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 565,
+		"table" : "enthalpy_int_stats",
+		"name" : "min_dbg_int_tsa",
+		"title" : "min<sub>Δ<i>G</i><sub>int,TSA</sub></sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 566,
+		"table" : "enthalpy_int_stats",
+		"name" : "max_dbg_int_tsa",
+		"title" : "max<sub>Δ<i>G</i><sub>int,TSA</sub></sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 567,
+		"table" : "enthalpy_int_stats",
+		"name" : "sig_dbg_int_tsa",
+		"title" : "σ<sub>Δ<i>G</i><sub>int,TSA</sub></sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 568,
+		"table" : "enthalpy_int_stats",
+		"name" : "ids_itc",
+		"title" : "IDs ITC",
+		"unit" : null
+	},
+	{
+		"id" : 569,
+		"table" : "enthalpy_int_stats",
+		"name" : "n_itc",
+		"title" : "N<sub>ITC</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 570,
+		"table" : "enthalpy_int_stats",
+		"name" : "dbg_int_itc",
+		"title" : "Δ<i>G</i><sub>int,ITC</sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 571,
+		"table" : "enthalpy_int_stats",
+		"name" : "min_dbg_int_itc",
+		"title" : "min<sub>Δ<i>G</i><sub>int,ITC</sub></sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 572,
+		"table" : "enthalpy_int_stats",
+		"name" : "max_dbg_int_itc",
+		"title" : "max<sub>Δ<i>G</i><sub>int,ITC</sub></sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 573,
+		"table" : "enthalpy_int_stats",
+		"name" : "sig_dbg_int_itc",
+		"title" : "σ<sub>Δ<i>G</i><sub>int,ITC</sub></sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 574,
+		"table" : "enthalpy_int_stats",
+		"name" : "dbh_int_itc",
+		"title" : "Δ<i>H</i><sub>int,ITC</sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 575,
+		"table" : "enthalpy_int_stats",
+		"name" : "min_dbh_int_itc",
+		"title" : "min<sub>Δ<i>H</i><sub>int,ITC</sub></sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 576,
+		"table" : "enthalpy_int_stats",
+		"name" : "max_dbh_int_itc",
+		"title" : "max<sub>Δ<i>H</i><sub>int,ITC</sub></sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 577,
+		"table" : "enthalpy_int_stats",
+		"name" : "sig_dbh_int_itc",
+		"title" : "σ<sub>Δ<i>H</i><sub>int,ITC</sub></sub>",
+		"unit" : "kJ/mol"
+	},
+	{
+		"id" : 578,
+		"table" : "enthalpy_int_stats",
+		"name" : "revision_id",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 579,
+		"table" : "version",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 580,
+		"table" : "version",
+		"name" : "uuid",
+		"title" : "UUID",
+		"unit" : null
+	},
+	{
+		"id" : 581,
+		"table" : "version",
+		"name" : "timestamp",
+		"title" : "Timestamp",
+		"unit" : null
+	},
+	{
+		"id" : 582,
+		"table" : "version",
+		"name" : "schema_version",
+		"title" : "Schema version",
+		"unit" : null
+	},
+	{
+		"id" : 583,
+		"table" : "version",
+		"name" : "changelog",
+		"title" : "Change Log",
+		"unit" : null
+	},
+	{
+		"id" : 584,
+		"table" : "version",
+		"name" : "revision",
+		"title" : "DB Revision",
+		"unit" : null
+	},
+	{
+		"id" : 585,
+		"table" : "revision",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 586,
+		"table" : "revision",
+		"name" : "uuid",
+		"title" : "UUID",
+		"unit" : null
+	},
+	{
+		"id" : 587,
+		"table" : "revision",
+		"name" : "timestamp",
+		"title" : "Timestamp",
+		"unit" : null
+	},
+	{
+		"id" : 588,
+		"table" : "revision",
+		"name" : "remote_user",
+		"title" : "Remote user",
+		"unit" : null
+	},
+	{
+		"id" : 589,
+		"table" : "revision",
+		"name" : "log_message",
+		"title" : "Log",
+		"unit" : null
+	},
+	{
+		"id" : 590,
+		"table" : "key_tables_stats",
+		"name" : "id",
+		"title" : "ID",
+		"unit" : null
+	},
+	{
+		"id" : 591,
+		"table" : "key_tables_stats",
+		"name" : "compounds",
+		"title" : "Compounds",
+		"unit" : null
+	},
+	{
+		"id" : 592,
+		"table" : "key_tables_stats",
+		"name" : "exp_tsa",
+		"title" : "N<sub>TSA</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 593,
+		"table" : "key_tables_stats",
+		"name" : "exp_itc",
+		"title" : "N<sub>ITC</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 594,
+		"table" : "key_tables_stats",
+		"name" : "exp_sfa",
+		"title" : "N<sub>SFA</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 595,
+		"table" : "key_tables_stats",
+		"name" : "exp_spr",
+		"title" : "N<sub>SPR</sub>",
+		"unit" : null
+	},
+	{
+		"id" : 596,
+		"table" : "key_tables_stats",
+		"name" : "x_structures",
+		"title" : "Crystal structures",
+		"unit" : null
+	},
+	{
+		"id" : 597,
+		"table" : "key_tables_stats",
+		"name" : "last_revision",
+		"title" : "Last revision",
+		"unit" : null
+	},
+	{
+		"id" : 598,
+		"table" : "key_tables_stats",
+		"name" : "last_time",
+		"title" : "Last time",
+		"unit" : null
+	}
+]
