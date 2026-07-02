@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>PLBD -- Compound Browser</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="PLBD Compound Browser">
+    <meta name="author" content="Darius Lingė">
+    <link rel="icon" type="image/x-icon" href="site-images/plbd_favicon.ico">
+    <link href="/site-css/table_vis.css" rel="stylesheet">
+    <link rel="stylesheet" type="text/css" href="../site-css/kekule.css" />
+
+    <!--  Compound Browser 
+          to browse chemical compounds used in experiments
+          Tool developed by Darius Lingė 
+          2024-2025  -->
+    <script type="text/javascript" src="/site-js/plbd-tools-common.js"></script>    <!-- Common functions -->
+    <script type="text/javascript" src="site-js/settings-cb-db.js"></script>        <!-- Settings of the database and other issues -->
+    <script type="text/javascript" src="/site-titles/protein_groups.js"></script>   <!-- Labels and names of the protein groups-->
+
+    <!--  SmilesDrawer:   https://pubs.acs.org/doi/10.1021/acs.jcim.7b00425 
+          MIT License:   https://github.com/reymond-group/smilesDrawer/blob/master/LICENSE.md  -->
+    <script type="text/javascript" src="/site-js/smiles-drawer.js"></script>        <!-- SmilesDrawer -->
+
+    <!--  Kekule.js:   https://pubs.acs.org/doi/abs/10.1021/acs.jcim.6b00167 
+          MIT License:   https://github.com/partridgejiang/Kekule.js/blob/master/LICENSE  -->
+    <script type="text/javascript" src="/site-js/kekule.min.js"></script>           <!-- Kekule.js -->
+
+    <!--  RDKit:   https://www.rdkit.org/
+          BSD 3-Clause License:   https://github.com/rdkit/rdkit/blob/master/license.txt  -->
+
+    <script>
+
+      let columns = [];
+      let columnsSort = [];                                                 // List of columns marked for sorting
+      let titlesJson;                                                       // Titles of columns
+      let rowsSelection = [];                                               // Rows (compounds) list with selection status 
+      let compoundURLList = [];                                             // List of compounds IDs from URL
+      let rowsCBAllChecked = false;                                         // Checking all rows
+      let compoundURLLimit = 2000 + 1;                                      // Limit for URL parameter length
+      let dataDownloadFormatList = ["html", "csv", "ods", "xlsx", "json"];  // Possible data formats for download
+
+      let options = {                                                       // Options for SmilesDrawer
+        width: 272,
+          height: 200,
+          bondThickness: 0.6,
+          bondLength: 15,
+          shortBondLength: 0.85,
+          bondSpacing: 0.18 * 15,
+          atomVisualization: 'default',
+          isomeric: true,
+          debug: false,
+          terminalCarbons: false,
+          explicitHydrogens: false,
+          overlapSensitivity: 0.42,
+          overlapResolutionIterations: 1,
+          compactDrawing: true,
+          fontSizeLarge: 4,
+          fontSizeSmall: 3,
+          padding: 22.0,
+          experimental: false,
+          themes: {
+            dark: {
+                C: '#fff',
+                O: '#e74c3c',
+                N: '#3498db',
+                F: '#27ae60',
+                CL: '#16a085',
+                BR: '#d35400',
+                I: '#8e44ad',
+                P: '#d35400',
+                S: '#f1c40f',
+                B: '#e67e22',
+                SI: '#e67e22',
+                H: '#fff',
+                BACKGROUND: '#141414'
+            },
+            light: {
+                C: '#222',
+                O: '#e74c3c',
+                N: '#3498db',
+                F: '#27ae60',
+                CL: '#16a085',
+                BR: '#d35400',
+                I: '#8e44ad',
+                P: '#d35400',
+                S: '#f1c40f',
+                B: '#e67e22',
+                SI: '#e67e22',
+                H: '#222',
+                BACKGROUND: '#fff'
+            }
+          }
+        };
+      let smilesDrawer = new SmilesDrawer.Drawer(options);                  // Initiate SmilesDrawer
+
+      let substructureString = "NS(=O)(=O)[*]";                                     // Start string for substructure search
+      let automSearchSubstr = false;                                        // Switch for init search of the substructure 
+      let smilesTableList = [];                                             // List of all table compound IDs with corresponding SMILES
+      let foundedSubstructures = [];                                        // List of founded compounds with search pattern
+      let chemEditorVisible = false;                                        // Switch for chemical formula editor visibility
+      let composer;                                                         // Declaring chemical formula editor
+
+      let colors_up = ["rgb(255,191,191)", "rgb(255,128,128)", "rgb(255,64,64)", "rgb(255,0,0)"];       // Color set for positive ranges (red)
+      let colors_down = ["rgb(191,191,255)", "rgb(128,128,255)", "rgb(64,64,255)", "rgb(0,0,255)"];     // Color set for negative ranges (blue)
+
+      let saveImage;                                                        // Global container for saving images                                                
+
+      function clearContainsText() {                                        // Clear filter by name fragment edit line
+        let textField = document.getElementById("contains");
+        if (textField.value) {
+          textField.value = "";
+          activateBtn();
+        };
+      }
+
+      function setChemEditor() {                                            // Set chemical editor properties
+        composer = new Kekule.Editor.Composer(document.getElementById('ChemEditor'));
+        composer.setDimension('500px', '350px');
+        composer.setCommonToolButtons(['newDoc', 'undo', 'redo','copy', 'cut', 'paste', 'reset', 'objInspector', 'config']);
+        composer.setChemToolButtons(['manipulate', 'erase', 'bond', 'atom', 'ring', 'charge']);
+      }
+
+      function showChemEditor() {                                           // Unhide chemical formula editor
+        let editorCard = document.getElementById("chem-editor-card");
+        if (chemEditorVisible) {
+          editorCard.style.display = "none";
+          chemEditorVisible = false;
+        }
+        else {
+          editorCard.style.display = "block";
+          editorCard.style.zIndex = 999;
+          chemEditorVisible = true
+        }
+        
+      }  
+
+      function setSubSmilesEditLine(smilesString) {                         // Set substructure string edit line
+        let subStrEl = document.getElementById("sub-smiles");
+        subStrEl.value = smilesString;
+      }
+
+      function getSubFromDrawer() {                                         // Get SMARTS pattern string from chemical formula editor
+        let molecule = composer.getChemObj(); 
+        let smiles = Kekule.IO.saveFormatData(molecule, 'smi');
+        setSubSmilesEditLine(smiles);
+      }
+
+      function searchFragment() {                                           // Search compounds by appearance of the pattern
+        hideEditor();
+        foundedSubstructures = [];      
+        let result;         // PUT response
+        let subString = document.getElementById("sub-smiles").value;
+        substructureString = subString;
+        let postObject = {
+          "query" : "substructure_search",
+          "substructure_string" : subString,
+          "format" : "svg", 
+          "width" : 270,
+          "height" : 250,
+          "compounds" : smilesTableList
+        };
+        let postData = JSON.stringify(postObject);
+        let fetchParameters = {
+              method: "POST",
+              body: JSON.stringify(postData),
+              headers: {
+                "Content-type": "application/json; charset=UTF-8"
+              }
+            };
+        showLoading();    
+        fetch(url_rdkit, fetchParameters)
+          .then((res) => { return res.text(); })
+            .then((response) => { 
+              let respObj = JSON.parse(response);
+              let count = respObj.count;
+              for (let i = 0; i < count; i++) {
+                let sID = respObj.compounds[i].id;
+                let sSvg = respObj.compounds[i].svg;
+                let sName = respObj.compounds[i].name;
+                if (sSvg.includes("svg")) {
+                  let svgObj = {
+                    id: sID,
+                    name: sName,
+                    svg: sSvg 
+                  };
+                  foundedSubstructures.push(svgObj);
+                }  
+              }
+            })
+              .then(() => {
+                markSubstrHits();
+                showSubstrSearchInfo();
+                hideFormula();
+              })
+      }
+
+      function showSubstrSearchInfo() {                                     // Show information about substructure search hits  
+        let infoElement = document.getElementById("substr-search-info");
+        let hitNumber = foundedSubstructures.length;
+        let infoHTML = "";
+        let selList = [];
+        for (let i = 0; i < hitNumber; i++) {
+          selList.push(foundedSubstructures[i].id); 
+        }      
+        let linkHitsOnly = createToolsLink(url_tools_cb, selList, "Link for hits only", substructureString);
+        if (hitNumber > 0) {
+          infoHTML += "<strong>Hits: </strong>";  
+          infoHTML += hitNumber;
+          infoHTML += "&nbsp;&nbsp;";
+          infoHTML += linkHitsOnly.innerHTML;
+        }
+        else {
+          infoHTML += "<p><strong>No hits</strong></p>";  
+        }    
+        infoElement.innerHTML = infoHTML;
+        infoElement.setAttribute("title", "Substructure search results")
+      }
+
+      function markSubstrHits() {                                           // Mark substructure search results
+        let allIcons = document.getElementsByName("substr-icon");
+        allIcons.forEach(entry => {
+          entry.setAttribute("src", "/site-images/icon_substr_30x16.png");
+          entry.setAttribute("title", "Search structure fragment in left panel");
+        })
+        for (let i = 0; i < foundedSubstructures.length; i++) {
+          let hitID = foundedSubstructures[i].id;
+          let hitElement = document.getElementById("substr-" + hitID);
+          hitElement.setAttribute("src", "/site-images/icon_substr_hit_30x16.png");
+          hitElement.setAttribute("title", "Click to show highlighted searched fragment, \nCtrl + Click for larger image");
+        }
+      }
+
+      function hideEditor() {                                               // Hide chemical formula editor window
+        let editorCard = document.getElementById("chem-editor-card");
+        editorCard.style.display = "none";
+        chemEditorVisible = false;
+      }
+
+      function init() {                                                     // Initial actions
+        getURLParameters();
+        selectRow(0);
+        linksDownloadData();
+        setLogoLinks();
+        setChemEditor();
+        setSubSmilesEditLine(substructureString);
+      }
+
+      function getURLParameters() {                                         // Check parameters from URL 
+        let queryString = window.location.search;                   // Fill global array - list of compounds from URL
+        let urlParams = new URLSearchParams(queryString); 
+        let cmpnds = urlParams.get("compounds");
+        let subStrPar = urlParams.get("substructure");
+        if (subStrPar) {
+          substructureString = subStrPar;
+          setSubSmilesEditLine(subStrPar);
+          automSearchSubstr = true;
+        }
+        else {
+          automSearchSubstr = false;
+        }; 
+        compoundURLList = JSON.parse(cmpnds);
+        if (compoundURLList) { document.getElementById("filters").setAttribute("class", "element-hidden"); }
+      }  
+
+      function removeTags(str) {                                            // Remove HTML tags from string
+        if ((str === null) || (str === '')) { return false; }
+        else { str = str.toString(); }
+        return str.replace(/(<([^>]+)>)/ig, '');
+      }
+
+      function showLoading() {                                              // Show text and animated GIF
+        let cText = document.getElementById("cmpd-info-text");
+        let par = document.createElement("p");
+        par.innerHTML = "Loading...";    
+        cText.appendChild(par);
+        let imgEl = new Image();
+        imgEl.src = "/site-images/bnzsfa2.gif";
+        cText.appendChild(imgEl);
+      }
+      
+      function showCmpdInfo(cmpd_id) {                                      // Download from database particular compound info
+        let cmpdUrl = "db/main/compound/" + cmpd_id + "?format=json&depth=0";
+        let infoText = "";
+        fetch(cmpdUrl)
+          .then((res) => { return res.text(); })
+            .then((response) => { return JSON.parse(response); })
+              .then((json) => { 
+                Object.entries(json.data[0].attributes).forEach(entry => {
+                  infoText += entry[0];
+                  infoText += " :  ";
+                  switch (entry[0]) {
+                    case "formula_file": 
+                      infoText += "https://plbd.org";
+                      infoText += entry[1].links.self;  
+                      break;
+                    case "revision":
+                      infoText += entry[1].id; 
+                      break;  
+                    default:
+                      infoText += entry[1];  
+                  }
+                  
+                  infoText += "\n";
+                });
+                window.alert("Compound info:\n\n" + infoText);
+              })      
+      }
+
+      function getFormulaImage(link, text, event) {                         // Load chemical formula image from database and display it in the compound info card
+        let svgElement = document.getElementById("form-svg");
+        svgElement.innerHTML = "";
+        let canvas = document.getElementById("Formula");
+        const context = canvas.getContext('2d');
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.setAttribute("height", "2");
+        let closeEl = document.createElement("img");
+        closeEl.setAttribute("src", "/site-images/icon_close_16x16.png");
+        closeEl.setAttribute("class", "dropdown-close");
+        closeEl.setAttribute("onclick", "closeBigImgElement()");
+        let textElement = document.getElementById("cmpd-info-text");
+        textElement.innerHTML = "<strong>" + text + "</strong>";      
+        if (event.ctrlKey) {                                                // Ctrl + Mouse click
+          let bigImgEl = document.getElementById("info-large-image");
+          bigImgEl.innerHTML = "";    
+          let imageHeight = window.innerHeight - 20;    
+          bigImgEl.style.maxHeight = String(imageHeight) + "px";
+          let imageWidth = window.innerWidth - 50;    
+          bigImgEl.style.maxWidth = String(imageWidth) + "px";
+          let nameElement = document.createElement("div");
+          nameElement.setAttribute("class", "dropdown-name");
+          let textElement = document.createElement("a");
+          textElement.setAttribute("class", "dropdown-name");
+          textElement.setAttribute("href", link);
+          textElement.setAttribute("target", "_blank");
+          textElement.setAttribute("download", text);
+          textElement.style.textDecoration = "none";
+          textElement.innerHTML = text;
+          nameElement.appendChild(textElement);
+          bigImgEl.appendChild(nameElement);
+          let imageElement = document.createElement("img");
+          imageElement.setAttribute("src", link);
+          imageElement.style.maxHeight = String(imageHeight) + "px";
+          imageElement.style.maxWidth = String(imageWidth) + "px";
+          bigImgEl.appendChild(imageElement);
+          bigImgEl.style.display = "block";
+          bigImgEl.appendChild(closeEl);
+          let height = bigImgEl.offsetHeight;
+          setTableBottomSpacer(height +  "px");
+        }
+        else {                                                              // Mouse click
+          let imageElementLeftCard = document.getElementById("form-image");
+          imageElementLeftCard.setAttribute("src", link);
+          imageElementLeftCard.setAttribute("style", "max-width: 270px; height: auto;");
+        };
+      }
+
+      function showSmilesDrawerFormula(smilesString, eId, ciText, rName) {  // Show chemical formula when mouse goes on row
+        let ffElement = document.getElementById("form-image");
+        ffElement.removeAttribute("src");
+        let svgElement = document.getElementById("form-svg");
+        svgElement.innerHTML = "";
+        if (rName != "undefined") {
+          let row = document.getElementsByName(rName);
+          if (rName != "null") {
+            row.forEach(function(item) {
+              item.setAttribute("class", "row-marked");
+            })        
+          }
+          SmilesDrawer.parse(smilesString, function(tree) {
+            smilesDrawer.draw(tree, "Formula", "light", false);
+          });
+          let cText = document.getElementById("cmpd-info-text");
+          cText.innerHTML = "<strong>" + ciText + "</strong>";        
+        }
+      }
+
+      function setTableBottomSpacer(height) {                               // Set table footer spacer properties
+        let spacerElement = document.getElementById("table-bottom-spacer");
+        spacerElement.style.height = height;
+      } 
+
+      function showSubstrFormula(cmpdID, event) {                           // Set substructure search fragment
+        let subHit = false;
+        let bigImgEl = document.getElementById("info-large-image");
+        bigImgEl.setAttribute("title", "Compound name and formula drawed by RDKit");
+        let closeEl = document.createElement("img");
+        closeEl.setAttribute("src", "/site-images/icon_close_16x16.png");
+        closeEl.setAttribute("class", "dropdown-close");
+        closeEl.setAttribute("onclick", "closeBigImgElement()");        
+        for (let i = 0; i < foundedSubstructures.length; i++) {           // Searching for substructure search hits
+          if (foundedSubstructures[i].id === cmpdID) {                    // if found substructure search hit
+            hideFormula();
+            subHit = true;
+            if (event.ctrlKey) {                                            // Ctrl + Mouse Click
+              let postSmiles = [];
+              for (let j = 0; j < smilesTableList.length; j++) {
+                if (foundedSubstructures[i].id === smilesTableList[j].id) { 
+                  let smilesStr = smilesTableList[j];
+                  postSmiles.push(smilesStr);
+                }
+              };
+              let postObject = {
+                "query" : "substructure_search",
+                "substructure_string" : substructureString,
+                "format" : "svg", 
+                "width" : window.innerWidth - 50,
+                "height" : 400,
+                "compounds" : postSmiles
+              };
+              let postData = JSON.stringify(postObject);
+              let fetchParameters = {
+                method: "POST",
+                body: JSON.stringify(postData),
+                headers: {
+                  "Content-type": "application/json; charset=UTF-8"
+                }
+              };
+              let url_svg = "/rdkit";
+              fetch(url_svg, fetchParameters)
+                .then((res) => { 
+                  bigImgEl.innerHTML = "";
+                  return res.text(); 
+                })
+                .then((response) => { 
+                      let respObj = {};
+                      try {
+                        respObj = JSON.parse(response);
+                        respObj.error = "";
+                      }
+                      catch {
+                        respObj.error = "Wrong JSON object";
+                      }
+                      return respObj;                      
+                    })
+                      .then ((respObj) => { 
+                        if (respObj.error === "") {
+                          saveImage = respObj.compounds[0].svg;
+                          let textElement = document.createElement("div");
+                          textElement.setAttribute("class", "dropdown-name");
+                          textElement.setAttribute("onclick", "saveFile(\"" + foundedSubstructures[i].name + "\", \"svg\")");
+                          textElement.setAttribute("title", "Click to download image file");
+                          textElement.style.cursor = "pointer";
+                          textElement.innerHTML = foundedSubstructures[i].name;
+                          bigImgEl.appendChild(textElement);
+                          let svgElm = document.createElement("div");
+                          svgElm.innerHTML = respObj.compounds[0].svg;
+                          bigImgEl.appendChild(svgElm);
+                          bigImgEl.appendChild(closeEl);                          
+                          bigImgEl.style.display = "block"; 
+                        }
+                        else {
+                          bigImgEl.style.display = "none"; 
+                          console.log(respObj.error);
+                        }
+                      })
+                        .then (() => {
+                            let height = bigImgEl.offsetHeight;
+                            setTableBottomSpacer(height +  "px");
+                          });
+            }
+            else {                                                          // Mouse Click    
+              let canvas = document.getElementById("Formula");
+              const context = canvas.getContext('2d');
+              context.clearRect(0, 0, canvas.width, canvas.height);
+              canvas.setAttribute("height", "2");
+              let ffElement = document.getElementById("form-image");
+              ffElement.removeAttribute("src");          
+              let svgText = foundedSubstructures[i].svg;
+              let svgElement = document.getElementById("form-svg");
+              svgElement.setAttribute("style", "max-width: 270px; height: auto;");
+              svgElement.innerHTML = svgText;
+              let text = foundedSubstructures[i].name;
+              let textElement = document.getElementById("cmpd-info-text");
+              textElement.innerHTML = "<strong>" + text + "</strong>";      // let ssIconElement = document.getElementById("substr-" + cmpdID);                    
+            };
+          }
+        }
+        if (!subHit) {                                                    // if not found substructure search hit
+          for (let i = 0; i < smilesTableList.length; i++) {  
+            if (smilesTableList[i].id === cmpdID) {
+              hideFormula();
+              if (event.ctrlKey) {                                            // Ctrl + Mouse Click
+                let postSmiles = [];
+                let smilesStr = smilesTableList[i];
+                postSmiles.push(smilesStr);
+                let postObject = {
+                  "query" : "get_svg",
+                  "substructure_string" : substructureString,
+                  "format" : "svg", 
+                  "width" : window.innerWidth - 50,
+                  "height" : 400,
+                  "compounds" : postSmiles
+                };
+                let postData = JSON.stringify(postObject);
+                let fetchParameters = {
+                  method: "POST",
+                  body: JSON.stringify(postData),
+                  headers: {
+                    "Content-type": "application/json; charset=UTF-8"
+                  }
+                };
+                let url_svg = "/rdkit";
+                fetch(url_svg, fetchParameters)
+                  .then((res) => { 
+                    bigImgEl.innerHTML = "";
+                    return res.text(); 
+                  })
+                    .then((response) => { 
+                      let respObj = {};
+                      try {
+                        respObj = JSON.parse(response);
+                        respObj.error = "";
+                      }
+                      catch {
+                        respObj.error = "Wrong JSON object";
+                      }
+                      return respObj;                      
+                    })
+                      .then ((respObj) => { 
+                        if (respObj.error === "") {
+                          saveImage = respObj.compounds[0].svg;
+                          let textElement = document.createElement("div");
+                          textElement.setAttribute("class", "dropdown-name");
+                          textElement.setAttribute("onclick", "saveFile(\"" + smilesTableList[i].name + "\", \"svg\")");
+                          textElement.setAttribute("title", "Click to download image file");
+                          textElement.style.cursor = "pointer";
+                          textElement.innerHTML = smilesTableList[i].name;
+                          bigImgEl.appendChild(textElement);
+                          let svgElm = document.createElement("div");
+                          svgElm.innerHTML = respObj.compounds[0].svg;
+                          bigImgEl.appendChild(svgElm);
+                          bigImgEl.appendChild(closeEl);                          
+                          bigImgEl.style.display = "block"; 
+                          
+                        }
+                        else {
+                          bigImgEl.style.display = "none"; 
+                          console.log(respObj.error);
+                        }
+                      })
+                        .then (() => {
+                          let height = bigImgEl.offsetHeight;
+                          setTableBottomSpacer(height +  "px");
+                        });
+              }
+              else {                                                          // Mouse Click    
+                let canvas = document.getElementById("Formula");
+                const context = canvas.getContext('2d');
+                context.clearRect(0, 0, canvas.width, canvas.height);
+                canvas.setAttribute("height", "2");
+                let ffElement = document.getElementById("form-image");
+                ffElement.removeAttribute("src");        
+                let svgText = "";
+                let postSmiles = [];
+                let smilesStr = smilesTableList[i];
+                postSmiles.push(smilesStr);
+                let postObject = {
+                  "query" : "get_svg",
+                  "substructure_string" : "",
+                  "format" : "svg", 
+                  "width" : 270,
+                  "height" : 250,
+                  "compounds" : postSmiles
+                };
+                let postData = JSON.stringify(postObject);
+                let fetchParameters = {
+                  method: "POST",
+                  body: JSON.stringify(postData),
+                  headers: {
+                    "Content-type": "application/json; charset=UTF-8"
+                  }
+                };
+                let url_svg = "/rdkit";
+                fetch(url_svg, fetchParameters)
+                  .then((res) => { return res.text(); })
+                    .then((response) => { 
+                      let respObj = JSON.parse(response);
+                      if (!response.includes("svg")) { console.log(response); }
+                      svgText = respObj.compounds[0].svg;
+                      let svgElement = document.getElementById("form-svg");
+                      svgElement.setAttribute("style", "max-width: 270px; height: auto;");
+                      svgElement.innerHTML = svgText;
+                    })
+                let text = smilesTableList[i].name;
+                let textElement = document.getElementById("cmpd-info-text");
+                textElement.innerHTML = "<strong>" + text + "</strong>";      // let ssIconElement = document.getElementById("substr-" + cmpdID);                    
+              };
+            }
+          }
+        }
+      }
+
+      function closeBigImgElement() {                                       // Close big structure formula element
+        let bigImgEl = document.getElementById("info-large-image");
+        bigImgEl.innerHTML = "";
+        bigImgEl.style.display = "none";
+        setTableBottomSpacer("0px");
+      }
+
+      function hideFormula(eId, rName) {                                    // Hide formula when mouse goes outside the row
+        let row = document.getElementsByName(rName);
+        row.forEach(function(item) {
+          item.removeAttribute("class");
+        })       
+        let canvas = document.getElementById("Formula");
+        const context = canvas.getContext('2d');
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.setAttribute("height", "2");
+        let svgEl = document.getElementById("form-svg");
+        svgEl.innerHTML = "";
+        let cText = document.getElementById("cmpd-info-text");
+        cText.innerHTML = "<strong>&nbsp</strong>";
+        let bigImgEl = document.getElementById("info-large-image");
+        // bigImgEl.style.display = "none";
+      }
+
+      function url_par_construct(dataFormatString) {                        // Construct URL parameters string
+        let nameContains = document.getElementById("contains").value;
+        let rowNumber = document.getElementById("rows").value;
+        let rowOffset = document.getElementById("offset").value;
+        let parameters = "?format=";
+        parameters += dataFormatString;
+        parameters += "&offset="; 
+        parameters += rowOffset; 
+        parameters += "&rows="; 
+        parameters += rowNumber;
+        if (columnsSort.length > 0)  {                                          // `order` parameter (sorting)  
+          let srt = "&order=";
+          columnsSort.forEach(entry => {
+              srt += table;
+              srt += ".";
+              srt += entry.name;
+            if (entry.sort === "asc") {
+              srt += ":a,";
+            }
+            else {
+              srt += ":d,";
+            }
+          });
+          srt = srt.slice(0,-1);
+          parameters += srt;
+        }
+        if (nameContains) {                                                     // "`name` CONTAINS" filter
+          let fltr =  "&filter=(name CONTAINS \"";
+          fltr += nameContains; 
+          fltr += "\")";
+          parameters += fltr;
+        }
+        if (compoundURLList) {                                                  // "id =" filter
+          let fltr =  "&filter=(";
+          for (let i = 0; i < compoundURLList.length; i++) {
+            if (i > 0) {
+              fltr += " OR ";
+            }
+            fltr += "( id = \"";
+            fltr += compoundURLList[i];
+            fltr += "\")";
+          }
+          fltr += ")";
+          parameters += fltr;
+        }
+        return parameters;
+      }
+
+      function load_columns(tableName) {                                    // Load columns names from database
+        fetch(url_col_titles)
+          .then((res) => { return res.text(); })
+            .then((response) => {
+              titlesJson = JSON.parse(response);
+              columns = [];
+              for (let i = 0; i < titlesJson.length; i++) {
+                if (titlesJson[i].table === table) {
+                  let column = {
+                    id: titlesJson[i].id,
+                    name: titlesJson[i].name,
+                    title: titlesJson[i].title,
+                    unit: titlesJson[i].unit,
+                    show: 1,
+                  };
+                  // initial exclude of some columns
+                  if (initOffColumns.includes(column.name)) {
+                    column.show = 0;
+                  };
+                  columns.push(column);
+                }
+              } 
+            });
+      }
+      
+      function getFieldValueFromJSON(source, fieldName) {                   // Get database table (view) field value from JSON array element in both object or raw cases          
+        let fieldValue = null;
+        let item = source.attributes[fieldName];
+        let outObject = {}; 
+        if (item != null) {
+          if (typeof item === "object") {
+            fieldValue = item.attributes["id"];
+            outObject = item.attributes;
+          }
+          else {
+            fieldValue = item;
+          }        
+        }
+        outObject.value = fieldValue;
+        return outObject;
+      } 
+
+      function getCellBackgroundColor (value, unit) {                       // Colorizing thermodynamic parameter value
+        let color;
+        let colorStepNumber = 4;
+        if (unit === "M") {
+          let lnum = Math.log10(value / 1.0e-8);
+          let tomin = -4;
+          let tomax = 4;
+          let idx; 
+          if (lnum > 0) {
+            idx = Math.floor(colorStepNumber * lnum / tomax);
+            if (idx < colorStepNumber) { color = colors_down[idx]; }
+            else {color = colors_down[colorStepNumber - 1]};
+          }
+          else if (lnum === 0) {
+            color = "linear-gradient(60deg, rgba(221,221,255,1) 0%, rgba(255,255,255,1) 50%, rgba(255,221,221,1) 100%);"
+          }                      
+          else {
+            idx = Math.floor(colorStepNumber * lnum / tomin);
+            if (idx < colorStepNumber) { color = colors_up[idx]; }
+            else {color = colors_up[colorStepNumber - 1]};
+          }
+        }
+        else if (unit === "kJ/mol") {
+          let lnum = (value + 47.50);
+          let tomin = -23.75;
+          let tomax = 23.75;
+          let idx; 
+          if (lnum > 0) {
+            idx = Math.floor(colorStepNumber * lnum / tomax);
+            if (idx < colorStepNumber) { color = colors_down[idx]; }
+            else {color = colors_down[colorStepNumber - 1]};
+          }
+          else if (lnum === 0) {
+            color = "linear-gradient(60deg, rgba(221,221,255,1) 0%, rgba(255,255,255,1) 50%, rgba(255,221,221,1) 100%);"
+          }                      
+          else {
+            idx = Math.floor(colorStepNumber * lnum / tomin);
+            if (idx < colorStepNumber) { color = colors_up[idx]; }
+            else {color = colors_up[colorStepNumber - 1]};
+          }
+        }
+        else {
+          color = "rgb(225, 225, 225)";
+        };
+        return color;
+      }
+
+      function loadJSONToTable(dataObject) {                                // Construct table from database JSON object
+        let tableJ = document.getElementById("cmpd_table");
+        let matchesCount = 0;
+        tableJ.innerHTML = "";
+        rowsSelection = [];
+        smilesTableList = [];
+        let infoSpan = document.getElementById("load-info");
+        let loaded;      
+        if (dataObject.hasOwnProperty("data") && (dataObject.metadata.data_returned) > 0) {
+          loaded = dataObject.data.length;          
+          for (let j = 0; j < dataObject.data.length; j++) {
+            let cID = getFieldValueFromJSON(dataObject.data[j], "id").value;
+            let cName = getFieldValueFromJSON(dataObject.data[j], "name").value;
+            let gName = getFieldValueFromJSON(dataObject.data[j], "generic_name").value;
+            let sms = getFieldValueFromJSON(dataObject.data[j], "smiles").value;
+            let molW = getFieldValueFromJSON(dataObject.data[j], "mol_weight").value;
+            let smsId = "smiles-" + cID;
+            let ffId = "formula-file-" + cID;     
+            if (!compoundURLList || compoundURLList.includes(cID)) { 
+              let tr = tableJ.insertRow();  
+              let rName = cName;
+              let tRowID = dataObject.data[j].attributes["id"];
+              let smsObject = { 
+                id: cID,
+                name: cName,
+                generic_name: gName,
+                smiles: sms,
+                mol_weight: molW
+              }
+              smilesTableList.push(smsObject);
+              let rowSelObj = {
+                rowid: dataObject.data[j].attributes["id"],
+                cmpndid: cID,
+                selected: 0
+              };
+              rowsSelection.push(rowSelObj);
+              tr.setAttribute("name", rName);
+              tr.setAttribute("onmouseover", "showSmilesDrawerFormula(\"" + sms + "\", \"" + smsId +"\", \"" + cName + "\", \"" + rName + "\")");
+              tr.setAttribute("onmouseout", "hideFormula(\"" + smsId + "\", \"" + rName + "\")");
+              if (true) {
+                let rNr = document.createElement("td");
+                rNr.setAttribute("title", "Number of the row");
+                rNr.setAttribute("class", "td-right");
+                if (cID) {
+                  let cntrlID = "sel-row-" + tRowID;
+                  let setCntrl = document.createElement("input");
+                  setCntrl.setAttribute("id", cntrlID);
+                  setCntrl.setAttribute("type", "checkbox");
+                  setCntrl.setAttribute("class", "set-row");
+                  setCntrl.setAttribute("onclick", "selectRow(\"" + tRowID + "\")");
+                  setCntrl.setAttribute("title", "Select compound [" + cName + "]");
+                  let labelCntrl = document.createElement("label");
+                  labelCntrl.setAttribute("for", cntrlID);
+                  labelCntrl.innerHTML = j + 1;
+                  rNr.appendChild(setCntrl);
+                  rNr.appendChild(labelCntrl);
+                }
+                else {
+                  rNr.innerHTML = j + 1;
+                };  
+                tr.appendChild(rNr);
+              }
+              for (let i = 0; i < columns.length; i++) {
+                if (columns[i].show === 1) {
+                  let td = tr.insertCell();   
+                  let name = columns[i].name;  
+                  let title = columns[i].title;   
+                  let spacer = document.createElement("span");   
+                  spacer.innerHTML = "&nbsp&nbsp";   
+                  switch(name) {
+                    case "name":
+                      let nameEl = document.createElement("span");
+                      nameEl.setAttribute("title", getFieldValueFromJSON(dataObject.data[j], "name").value);
+                      nameEl.innerHTML = getFieldValueFromJSON(dataObject.data[j], "name").value;
+                      td.appendChild(nameEl);
+                      break;
+                    case "label":
+                      let xsLabel = getFieldValueFromJSON(dataObject.data[j], "label").value;
+                      let labelLink = document.createElement("a");
+                      labelLink.setAttribute("href", url_const + database + "/" + table + "/" + xsLabel);
+                      labelLink.setAttribute("target", "_blank");
+                      labelLink.setAttribute("title", "Open compund record in the RestfulDB API");
+                      labelLink.innerHTML = xsLabel;
+                      td.appendChild(labelLink);                  
+                      break;
+                    case "author_id": 
+                      let authorNS = getFieldValueFromJSON(dataObject.data[j], "author_id").value;
+                      let authorLink = document.createElement("a");
+                      if (getFieldValueFromJSON(dataObject.data[j], "author_id").name) {
+                        authorNS = getFieldValueFromJSON(dataObject.data[j], "author_id").name;
+                        authorNS += " ";
+                        authorNS += getFieldValueFromJSON(dataObject.data[j], "author_id").surname;
+                        authorLink.setAttribute("href", url_author_table + "/" + getFieldValueFromJSON(dataObject.data[j],"author_id").value);
+                        authorLink.setAttribute("target", "_blank");
+                        authorLink.innerHTML = authorNS;
+                        td.appendChild(authorLink);
+                        td.setAttribute("class", "td-le-80");
+                        td.setAttribute("title", authorNS);
+                      }
+                      else { 
+                        td.setAttribute("class", "td-le-40"); 
+                        td.innerHTML = authorNS;  
+                      };
+                      break;  
+                    case "formula":
+                    case "smiles":
+                    case "iupac_name":
+                    case "generic_name":   
+                      td.setAttribute("title", getFieldValueFromJSON(dataObject.data[j], name).value);
+                      td.innerHTML = getFieldValueFromJSON(dataObject.data[j], name).value;
+                      td.setAttribute("class", "td-le-80");
+                      break;
+                    case "r_group":
+                    case "substitutes":
+                    case "lead":
+                      td.innerHTML = getFieldValueFromJSON(dataObject.data[j], name).value;
+                      td.setAttribute("title", getFieldValueFromJSON(dataObject.data[j], name).value);
+                      td.setAttribute("class", "td-le-50");
+                      break;
+                    case "formula_file":
+                      if (dataObject.data[j].attributes.formula_file) {
+                        let formulaIcon = document.createElement("img");
+                        let flink = url_const + database + "/compound/" + cID + "/formula_file";
+                        let ntext = dataObject.data[j].attributes.name;
+                        formulaIcon.setAttribute("id", ffId);
+                        formulaIcon.setAttribute("class", "pointer");
+                        formulaIcon.setAttribute("src", "/site-images/icon_formula_30x16.png");
+                        formulaIcon.setAttribute("onclick", "getFormulaImage(\"" + flink + "\",\"" + ntext + "\", event)");
+                        formulaIcon.setAttribute("title", "Click to show formula image from the database, \nCtrl + Click for enlarged image");
+                        td.appendChild(formulaIcon);
+                      }
+                      else {
+                        let formulaIcon = document.createElement("img");
+                        let ntext = dataObject.data[j].attributes.name;
+                        formulaIcon.setAttribute("id", ffId);
+                        formulaIcon.setAttribute("src", "/site-images/icon_no_formula_30x16.png");
+                        formulaIcon.setAttribute("title", "No formula image in the database");
+                        td.appendChild(formulaIcon);
+                      };
+                      if (true) {
+                        let substructureIcon = document.createElement("img");
+                        substructureIcon.setAttribute("id", "substr-" + cID);
+                        substructureIcon.setAttribute("class", "pointer");
+                        substructureIcon.setAttribute("name", "substr-icon");
+                        substructureIcon.setAttribute("src", "/site-images/icon_substr_30x16.png");
+                        substructureIcon.setAttribute("onmousedown", "showSubstrFormula(" + cID + ", event)");
+                        substructureIcon.setAttribute("title", "Click to show RDKit drawed structure, \nCtrl + Click for larger image");
+                        td.appendChild(substructureIcon);
+                      }
+                      else {
+                      };                    
+                      td.setAttribute("class", "td-le-50");
+                      break;
+                    case "mol_weight":
+                      if (molW) {
+                        td.innerHTML = molW.toFixed(0);
+                        td.setAttribute("title", getFieldValueFromJSON(dataObject.data[j], name).value);
+                      }
+                      break;  
+                    case "public":
+                      td.innerHTML = getFieldValueFromJSON(dataObject.data[j], name).value;
+                      td.setAttribute("class", "td-le-30");
+                      break;  
+                    case "revision":
+                    case "revision_id":  
+                      link = document.createElement("a");
+                      let revID = getFieldValueFromJSON(dataObject.data[j], name).value;
+                      link.setAttribute("href", url_const + database + "/revision/" + revID);
+                      link.setAttribute("target", "_blank");
+                      link.innerHTML = revID;
+                      td.appendChild(link);
+                      td.setAttribute("title", "Open revision record in the database");
+                      break;                      
+                    default: 
+                      td.innerHTML = getFieldValueFromJSON(dataObject.data[j], name).value;
+                      td.setAttribute("class", "td-le-50");
+                  }
+                }
+              }
+              document.getElementById("btn-reload").setAttribute("class", "button-normal");
+            }  
+          }
+          infoSpan.innerHTML = "Loaded:  " + loaded;
+          infoSpan.setAttribute("style", "font-family: helvetica; font-size: 12px;");
+        }
+        else {
+          infoSpan.innerHTML = "No matches found";
+          infoSpan.setAttribute("style", "font-family: helvetica; font-size: 12px; font-weight: bold; color: red;");       
+        }
+
+        // Table header
+        // 
+        let header = tableJ.createTHead();
+        let thr = header.insertRow();
+        let rNrH = document.createElement("th");
+        rNrH.setAttribute("title", "Number of the row");
+        rNrH.innerHTML = "Nr";
+        let divCB = document.createElement("div");
+        let cbAll =document.createElement("img");
+        cbAll.setAttribute("src", "/site-images/cball.png");
+        cbAll.setAttribute("title", "Set/Unset all row check boxes");
+        cbAll.setAttribute("onclick", "rowsCheckAll()");
+        let cbToggle =document.createElement("img");
+        cbToggle.setAttribute("src", "/site-images/cbtog.png");
+        cbToggle.setAttribute("title", "Toggle row checking");
+        cbToggle.setAttribute("onclick", "rowsCheckToggle()");
+        divCB.appendChild(cbAll);
+        divCB.appendChild(cbToggle);
+        rNrH.appendChild(divCB);
+        thr.appendChild(rNrH);
+        for (let i = 0; i < columns.length; i++) {
+          if (columns[i].show === 1) {
+            let name = columns[i].name;
+            let hc_id = "hc-" + name;
+            let headerCell = document.createElement("TH");
+            let columnTitle = columns[i].title; 
+            if (columns[i].unit) { columnTitle += " , "; columnTitle += columns[i].unit; };
+            headerCell.innerHTML = columnTitle;
+            headerCell.setAttribute("title", removeTags(columnTitle) + ", SQL name:  " + name);
+            switch (name) {
+              case "name":
+                headerCell.setAttribute("class", "td-le-80");
+                break;
+              case "author_id":
+                headerCell.setAttribute("class", "td-le-40");
+                break;
+              case "formula_file":  
+                headerCell.setAttribute("class", "td-le-70");
+                break;  
+              case "mol_weight":  
+                headerCell.setAttribute("class", "td-le-40");
+                break;  
+              case "revision":        
+                headerCell.setAttribute("class", "td-le-60");
+                break;  
+              case "public":
+                headerCell.setAttribute("class", "td-le-30");
+                break; 
+              case "revision":
+              case "revision_id":  
+                headerCell.setAttribute("class", "td-le-50");
+                break;               
+              default:
+                headerCell.setAttribute("class", "td-le-50");;  
+            } 
+            thr.appendChild(headerCell);    
+            let columnFunctions = document.createElement("div");     
+            columnFunctions.setAttribute("class", "horiz-justify");     
+            switch (name) {
+              case "formula_file":
+                break;
+              default:  
+                let sortGroup = document.createElement("div");
+                let sortImg = document.createElement("img");
+                let sortImage = "/site-images/srtno.png";
+                if (columnsSort.length > 0) {
+                  columnsSort.forEach(entry => {
+                    if (entry.name === name) {
+                      if (entry.sort === "asc") {sortImage = "/site-images/srtup.png";}
+                      else if (entry.sort === "desc") {sortImage = "/site-images/srtdn.png";}
+                      else {};
+                    }  
+                  });
+                } 
+                sortImg.setAttribute("id", "csi-" + name);
+                sortImg.setAttribute("src", sortImage);
+                sortImg.setAttribute("onclick", "sortByColumn(\"" + name + "\")");
+                sortImg.setAttribute("title", "Cycle sort modes by clicking image");
+                sortGroup.appendChild(sortImg);
+                let sortNr = document.createElement("span");
+                sortNr.setAttribute("id", "snr-" + name);
+                sortNr.setAttribute("class", "sort-number");
+                if (columnsSort.length > 0) {
+                  for (let i = 0; i < columnsSort.length; i++) {
+                    if (columnsSort[i].name === name) {
+                      sortNr.innerHTML = i + 1;
+                    }
+                  }
+                }
+                sortGroup.appendChild(sortNr);
+                columnFunctions.appendChild(sortGroup);
+            }    
+            let infoImg = document.createElement("img");
+            infoImg.setAttribute("src", "/site-images/info.png");
+            let infoLink = document.createElement("a"); 
+            let infoURL = url_table_description + "?table=" + table + "&field=" + name;
+            infoLink.setAttribute("href", infoURL);
+            infoLink.setAttribute("target", "_blank");
+            infoLink.setAttribute("title", "`" + name + "` column description in XML document");
+            infoLink.appendChild(infoImg);
+            columnFunctions.appendChild(infoLink);          
+            headerCell.appendChild(columnFunctions); 
+          }; 
+        }
+
+        // Table footer used as spacer
+        let footer = document.createElement("tfoot");
+        let spacer = document.createElement("div");
+        spacer.setAttribute("id", "table-bottom-spacer");
+        footer.appendChild(spacer);
+        tableJ.appendChild(footer);
+      }
+
+      function OpenJsonUrl() {                                              // Open database URL and return parsed JSON object
+        load_columns(table);
+        let url_par = url_par_construct("json");
+        showLoading();
+        fetch(url_const + database + "/" + table + url_par)
+          .then((res) => { return res.text(); })
+            .then((response) => { 
+              return JSON.parse(response);   
+            })
+              .then((json) => { 
+                loadJSONToTable(json);
+                document.getElementById("cmpd-info-text").innerHTML = "";
+              })
+                .then(() => {selectRow(0);})
+                  .then(() => { if (automSearchSubstr) { searchFragment() }; })      
+      }
+
+      function linksDownloadData() {                                        // Links for visible data downloads in various formats
+        let linksElement = document.getElementById("curr-data-links");
+        linksElement.innerHTML = "<strong>Load data:&nbsp;</strong>";
+        linksElement.setAttribute("title", "Download viewed table data \nin file formats or \nseparate RestfulDB tab (html)")
+        dataDownloadFormatList.forEach( item => {
+          let linkContainer = document.createElement("span");
+          let linkDD = document.createElement("a");
+          let url = url_const + database + "/" + table + url_par_construct(item); 
+          let titleString;
+          switch (item) {
+            case "html":
+              linkDD.setAttribute("title", "Download current data view in RestfulDB tab");
+              linkDD.innerHTML = "HTML";
+              break;
+            default:
+              linkDD.setAttribute("title", "Download current data view in " + item + " format");
+              linkDD.innerHTML = item;
+          }
+          linkDD.setAttribute("href", url);
+          linkDD.setAttribute("target", "_blank");
+          linkContainer.innerHTML = "&nbsp;&nbsp;";
+          linkContainer.appendChild(linkDD);
+          linksElement.appendChild(linkContainer);
+        });
+      }
+
+      function activateBtn() {                                              // Activate "Reload from DB" button
+        linksDownloadData();
+        document.getElementById("btn-reload").setAttribute("class", "button-active");
+      }
+
+      function rowsCheckAll() {                                             // Check or uncheck all check boxes next to row number  
+        if (rowsCBAllChecked) {
+          for (let i = 0; i < rowsSelection.length; i++) { 
+            rowsSelection[i].selected = 0; 
+            let selCB = document.getElementById("sel-row-" + rowsSelection[i].rowid);
+            if (selCB) { selCB.checked = false; };
+          };
+          rowsCBAllChecked = false;
+        }
+        else {
+          for (let i = 0; i < rowsSelection.length; i++) { 
+            rowsSelection[i].selected = 1; 
+            let selCB = document.getElementById("sel-row-" + rowsSelection[i].rowid);
+            if (selCB) { selCB.checked = true; };
+          };
+          rowsCBAllChecked = true;
+        };
+        selectRow(0);
+      }
+
+      function rowsCheckToggle() {                                          // Toggle check boxes next to row number
+        for (let i = 0; i < rowsSelection.length; i++) {
+          let selCB = document.getElementById("sel-row-" + rowsSelection[i].rowid);
+          if (selCB) {
+            if (rowsSelection[i].selected == 1) {
+              rowsSelection[i].selected = 0;
+              selCB.checked = false;
+            }
+            else {
+              rowsSelection[i].selected = 1;
+              selCB.checked = true;
+            };
+          };
+        };
+        selectRow(0);
+      }
+
+      function sortByColumn(sortColumn) {                                   // Click on sort image  
+        let sortImageElement = document.getElementById("csi-" + sortColumn);
+        let currStatus = "nosort";
+        let isSortItem = "no";
+        columnsSort.forEach(entry =>{
+          if (entry.name === sortColumn) {
+            currStatus = entry.sort;
+            isSortItem = "yes";
+          }
+        });
+        let setStatus;
+        let setImageSrc;
+        let sortNr = document.getElementById("snr-" + sortColumn);
+        switch (currStatus) {
+          case "nosort": 
+            setStatus = "asc";
+            setImageSrc = "/site-images/srtup.png";
+            break;
+          case "asc": 
+            setStatus = "desc";
+            setImageSrc = "/site-images/srtdn.png";
+            break;
+          case "desc": 
+            setStatus = "nosort";
+            setImageSrc = "/site-images/srtno.png";
+            sortNr.innerHTML = "";
+            break;
+        }
+        if (isSortItem === "no") {
+          let newSortItem = {
+            name: sortColumn,
+            sort: "asc"
+          };
+          columnsSort.push(newSortItem);
+        }
+        else {
+          columnsSort.forEach(entry => {
+            if (entry.name === sortColumn) {
+              entry.sort = setStatus;
+            }
+          });        
+        }
+        for (let i = 0; i < columnsSort.length; i++) {
+          if (columnsSort[i].sort === "nosort") {
+            columnsSort.splice(i, 1);
+          };
+        }
+        sortImageElement.setAttribute("src", setImageSrc);
+        for (let i = 0; i < columnsSort.length; i++) {
+          sortNr = document.getElementById("snr-" + columnsSort[i].name);
+          sortNr.innerHTML = i + 1;
+        }
+        activateBtn();
+      }
+
+      function selectRow(rowID) {                                           // Row selection procedure
+        let sCmpndID;
+        let sSelected;
+        for (let i = 0; i < rowsSelection.length; i++) {
+          if (rowID == rowsSelection[i].rowid) { 
+            sCmpndID = rowsSelection[i].cmpndid; 
+            sSelected = rowsSelection[i].selected; 
+          };
+        }
+        for (let i = 0; i < rowsSelection.length; i++) {
+          let iCmpndID = rowsSelection[i].cmpndid;    
+          let iSel = rowsSelection[i].selected;   
+          if (sCmpndID == iCmpndID) {
+            let selCB = document.getElementById("sel-row-" + rowsSelection[i].rowid);
+            if (selCB) {
+              if (iSel == 0) { 
+                rowsSelection[i].selected = 1; 
+                selCB.checked = true;
+              }
+              else { 
+                rowsSelection[i].selected = 0; 
+                selCB.checked = false;
+              };            
+            }
+          }
+        }
+        let selList = [];
+        for (let i = 0; i < rowsSelection.length; i++) {
+          let cmpid = rowsSelection[i].cmpndid;
+          if (cmpid) {
+            if (rowsSelection[i].selected == 1) { 
+                if (selList.indexOf(cmpid) < 0) { 
+                  selList.push(cmpid); 
+                } 
+            };
+          }
+        }
+        let links = document.getElementById("out-links");
+        links.innerHTML = "";
+        if (selList.length > 0) {
+          links.appendChild(createDBLink(url_compound_table, selList));
+          links.appendChild(createToolsLink(url_tools_cb, selList, "Tools: Compound browser"));
+          links.appendChild(createToolsLink(url_tools_ia, selList, "Tools: Isozyme Affinities"));
+          if (typeof url_tools_xs !== 'undefined') { links.appendChild(createToolsLink(url_tools_xs, selList, "Tools: Crystal structures")); };
+          if (typeof url_tools_st !== 'undefined') { links.appendChild(createToolsLink(url_tools_st, selList, "Tools: Structure-thermodynamics")); };
+          links.appendChild(createToolsLink(url_tools_tc, selList, "Tools: Technique Comparison"));
+          links.appendChild(createToolsLink(url_tools_eep, selList, "Tools: Enthalpy-entropy Plot"));
+          links.appendChild(createToolsLink(url_tools_eet, selList, "Tools: Enthalpy-entropy Table"));
+        }
+        else {
+          links.innerHTML = "<p>Select compounds on <strong>`Nr`</strong> column</p>";
+        };
+      }
+    
+      function createDBLink(baseURL, cmpdIDArray) {                         // Create link for PLBD database throw RestfulDB interface
+        let linkElement = document.createElement("p");
+        linkElement.innerHTML = "";
+        if (cmpdIDArray.length > 0) {
+          if (cmpdIDArray.length < compoundURLLimit) {
+            let link = document.createElement("a");
+            let image = document.createElement("img");
+            let linkText = document.createElement("span");
+            let url = new URL(baseURL);
+            let filterString = "";
+            filterString += "("
+            for (let i = 0; i < cmpdIDArray.length; i++) {
+              if (i > 0) { filterString += "OR" };
+              filterString += "(id=";
+              filterString += cmpdIDArray[i];
+              filterString += ")";
+            }
+            filterString += ")";
+            url.searchParams.set("filter", filterString);
+            link.setAttribute("href", url);
+            link.setAttribute("target", "_blank");
+            link.setAttribute("title", "List compounds in the database table");
+            image.setAttribute("src", "/site-images/icon_db_table_16x16.png");
+            image.setAttribute("class", "link-text");
+            linkText.setAttribute("class", "link-text");
+            linkText.innerHTML += "PLBD: `compound` table";
+            link.appendChild(image);
+            link.appendChild(linkText);
+            linkElement.appendChild(link);          
+          }
+          else {
+            linkElement.innerHTML = "Please check less than " + compoundURLLimit + " compounds";
+          };
+        }
+        else { linkElement.innerHTML = ""; };
+        return linkElement;  
+      }
+
+      function createToolsLink(baseURL, cmpdIDArray, toolTitle, subStruct) {  // Create link for PLBD-Tools app
+        let linkElement = document.createElement("p");
+        if (cmpdIDArray.length > 0) {
+          if (cmpdIDArray.length < compoundURLLimit) {
+            let link = document.createElement("a");
+            let image = document.createElement("img");
+            let linkText = document.createElement("span");
+            let url = new URL(baseURL);
+            let paramString = JSON.stringify(cmpdIDArray);
+            linkElement.innerHTML = "";
+            url.searchParams.set("compounds", paramString);
+            if (subStruct) { url.searchParams.set("substructure", document.getElementById("sub-smiles").value); }
+            link.setAttribute("href", url);
+            link.setAttribute("target", "_blank");
+            link.setAttribute("title", "List compounds in the PLBD-tools application");
+            image.setAttribute("src", "/site-images/icon_graph_16x16.png");
+            image.setAttribute("class", "link-text");
+            linkText.setAttribute("class", "link-text");
+            linkText.innerHTML += toolTitle;
+            link.appendChild(image);
+            link.appendChild(linkText);
+            linkElement.appendChild(link);
+          }
+          else {
+            linkElement.innerHTML = "";
+            // linkElement.innerHTML = "Please check less than " + compoundURLLimit + " compounds";
+          };          
+        }
+        else { 
+          linkElement.innerHTML = ""; 
+        };
+        return linkElement;  
+      }
+      
+      function setLogoLinks() {                                             // Links in "PLBD-Tools" logo image
+        document.getElementById("link-plbd").setAttribute("href", url_plbd);
+        document.getElementById("link-plbd-tools").setAttribute("href", url_plbd_tools);
+      }
+
+      function saveFile(name, extension) {                          // Save formula image file
+        try {
+            let isFileSaverSupported = !!new Blob();
+        } catch (e) {
+            alert("blob not supported");
+        }
+        let blob = new Blob([saveImage], {type: "image/svg+xml"});
+        let fileName = name + "." + extension;
+        saveAs(blob, fileName);
+      }
+
+    </script>
+  </head>
+
+  <body>
+    <div class="leftcol">
+      <div title="Compound browser">
+        <img src="site-images/logo_plbd-tools_cb_1.png" usemap="#workmap">
+        <map name="workmap">
+          <area id="link-plbd" shape="rect" coords="0,0,72,72" alt="plbd.org" target="_blank" title="Go to the main PLBD page">
+          <area id="link-plbd-tools" shape="rect" coords="72,0,210,72" alt="tools.plbd.org" target="_blank" title="Go to the PLBD-Tools index page">
+        </map>
+      </div>
+      <div id="filters" class="left-card" title="Limited set of filters to load">
+        <p>
+          <strong>Filters:</strong>
+        </p>
+        <p>
+          <span title="Number of rows to load. Use default big number to load all available records.">Rows:</span>
+          <input type="text" id="rows" title="Number of rows to load. Use default big number to load all available records." style="width: 35px;" onkeyup="activateBtn()">
+          <span title="Offset">Offset:</span>
+          <input type="text" id="offset" title="Offset" style="width: 35px;" onkeyup="activateBtn()">
+        </p>
+        <p>
+          <span title="Filter compounds by name fragment">Name contains:</span>
+          <input type="text" id="contains" title="Type the name fragment" style="width: 60px;" onkeyup="activateBtn()">
+          <button id="btn-clear-contains" class="clear-button" onclick="clearContainsText()" title="Clear">X</button>
+        </p>
+      </div>
+      <div id="substructure" class="left-card" title="Search compounds by substructure. Click on icon to open formula drawer.">
+        <div>        
+          <p>
+            <strong>Substructure search:&nbsp;</strong>
+          </p>
+        </div>
+        <div>
+          <p>
+            <button class="action-button" onclick="showChemEditor()" title="Click to open chemical formula editor" style="padding: 0px;">
+              <img src="/site-images/icon_ch_formula_30x16.png">
+            </button>
+            <input type="text" id="sub-smiles" title="Write substructure SMARTS pattern" style="width: 160px;">
+            <button class="action-button" onclick="searchFragment()" title="Search compounds by pattern in the line below">
+              Search
+            </button>
+          </p>
+        </div>
+        <div class="dropdown">
+          <div id="chem-editor-card" class="dropdown-content">
+              <button id="save-fragment" class="substr-button" onclick="getSubFromDrawer()" title="Put drawed fragment as SMARTS pattern to the edit line">Save<br>patt.</button>
+              <div id="ChemEditor" class="chem-editor"></div>
+              <img src="/site-images/icon_close_16x16.png" class="dropdown-close" onclick="hideEditor()">
+          </div>
+          <div>
+            <p id="substr-search-info"></p>
+          </div>
+        </div>  
+      </div>
+      <div id="reload-db" class="left-card">
+        <p id="curr-data-links"></p>
+        <div>
+          <button id="btn-reload" onclick="OpenJsonUrl()" title="Load data from database with new parameters">
+            <strong>Reload from DB</strong>
+          </button>      
+          <span id="load-info" title="Number of the loaded rows"></span>              
+        </div>
+      </div>
+      <div id="out-links-card" class="left-card" title="Show selected compounds in the database and other tools">
+        <p>
+          <strong>Selection links:</strong>
+        </p>
+        <div id="out-links">
+        </div>
+      </div>  
+      <div id="cmpd-info-container" class="left-card" title="Compound name and formula drawed from SMILES.">
+        <p id="cmpd-info-text"></p>
+        <canvas id="Formula" width="240" height="10"></canvas>
+        <img id="form-image">
+        <div id="form-svg"></div>
+        <div class="dropdown">
+          <div id="info-large-image" class="dropdown-content"></div>
+        </div>  
+      </div>
+      <div id="contributions" class="left-card contributions">
+        <p>
+          Tool developed by Darius Lingė &nbsp;&nbsp; <a href="/LICENSE" target="_blank">MIT License</a><br/>
+          Uses&nbsp;&nbsp;
+          <a href="http://dx.doi.org/10.1021/acs.jcim.7b00425" target="_blank">SmilesDrawer</a>&nbsp;&nbsp;
+          <a href="https://pubs.acs.org/doi/abs/10.1021/acs.jcim.6b00167" target="_blank">Kekule.js</a>&nbsp;&nbsp;
+          <a href="https://www.rdkit.org/" target="_blank">RDKit</a>&nbsp;&nbsp;
+        </p>
+      </div>
+    </div>
+    <div class="rightcol table-container height_m5">
+      <table id="cmpd_table"></table>
+    </div>
+    <img src="/site-images/icon_help_24x24.png" class="help-button" onclick="showHelp('/site-help/cb-help.html')" title="Open tool help">
+    <div id="help-page" class="help-content"></div>
+    <!-- Initial script -->
+    <script> 
+      // document.getElementById("contains").value = "";
+      document.getElementById("rows").value = 5000;
+      document.getElementById("offset").value = 0;
+      init();
+      OpenJsonUrl();
+    </script>
+  </body>
+</html>
+

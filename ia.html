@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>PLBD -- Isozyme Affinities</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="PLBD Compound affinities for CA isozymes by various techniques">
+    <meta name="author" content="Darius Lingė">
+    <link rel="icon" type="image/x-icon" href="site-images/plbd_favicon.ico">
+    <link href="site-css/table_vis.css" rel="stylesheet">
+
+    <!--  Isozyme Affinities
+          Tool developed by Darius Lingė 
+          2023-2025  -->
+    <script type="text/javascript" src="/site-js/plbd-tools-common.js"></script>    <!-- Common functions -->
+    <script type="text/javascript" src="site-js/settings-ia-db.js"></script>     <!-- Settings of the database issues -->
+    
+    <!--  SmilesDrawer:   https://pubs.acs.org/doi/10.1021/acs.jcim.7b00425 
+          MIT License:   https://github.com/reymond-group/smilesDrawer/blob/master/LICENSE.md  -->
+    <script type="text/javascript" src="/site-js/smiles-drawer.js"></script> 
+    
+    <script>
+
+      const initOffColumns = ["id", "formula_file", "notes"];
+          
+      let compoundURLLimit = 2000 + 1;
+      let compoundURLList = [];
+      let table;
+      let table_function;
+      let columns = [];
+      let columnsSort = [];
+      let titlesJson; 
+      let rowsSelection = [];
+      let rowsCBAllChecked = false;
+      let dataDownloadFormatList = ["html", "csv", "ods", "xlsx", "json"];
+
+      const ColorSteps = (() => {                                           // Color gradients
+        /**
+         * Convert any color string to an [r,g,b,a] array.
+         * @author Arjan Haverkamp (arjan-at-avoid-dot-org)
+         * @param {string} color Any color. F.e.: 'red', '#f0f', '#ff00ff', 'rgb(x,y,x)', 'rgba(r,g,b,a)', 'hsl(180, 50%, 50%)'
+         * @returns {array} [r,g,b,a] array. Caution: returns [0,0,0,0] for invalid color.
+         * @see https://gist.github.com/av01d/8f068dd43447b475dec4aad0a6107288
+         */
+        const colorValues = color => {
+          const div = document.createElement('div');
+          div.style.backgroundColor = color;
+          document.head.appendChild(div);
+          let rgba = getComputedStyle(div).getPropertyValue('background-color');
+          div.remove();
+          if (rgba.indexOf('rgba') === -1) {
+            rgba += ',1'; // convert 'rgb(R,G,B)' to 'rgb(R,G,B)A' which looks awful but will pass the regxep below
+          }
+          return rgba.match(/[\.\d]+/g).map(a => {
+            return +a
+          });
+        }
+        /**
+         * Get color steps (gradient) between two colors.
+         * @author Arjan Haverkamp (arjan-at-avoid-dot-org)
+         * @param {string} colorStart Any color. F.e.: 'red', '#f0f', '#ff00ff', 'rgb(x,y,x)', 'rgba(r,g,b,a)', 'hsl(180, 50%, 50%)'
+         * @param {string} colorEnd Any color
+         * @param {int} steps Number of color steps to return
+         * @returns {array} Array of 'rgb(r,g,b)' or 'rgba(r,g,b,a)' arrays
+         */
+        const getColorSteps = (colorStart, colorEnd, steps) => {
+          const start = colorValues(colorStart),
+            end = colorValues(colorEnd),
+            opacityStep = (end[3] * 100 - start[3] * 100) / steps,
+            colors = [];
+          let alpha = 0, opacity = start[3] * 100;
+          for (let i = 0; i < steps; i++) {
+            alpha += 1.0 / steps;
+            opacity += opacityStep;
+            let c = [
+              Math.round(end[0] * alpha + (1 - alpha) * start[0]),
+              Math.round(end[1] * alpha + (1 - alpha) * start[1]),
+              Math.round(end[2] * alpha + (1 - alpha) * start[2])
+            ];
+            colors.push(
+              opacity == 100 ? `rgb(${c[0]},${c[1]},${c[2]})` : `rgba(${c[0]},${c[1]},${c[2]},${opacity/100})`
+            );
+          }
+          return colors;
+        }
+        return {
+          colorValues,
+          getColorSteps
+        }
+      })();
+
+      let colorStepNumber = 4;                                             // Default values for colors
+      let colors_up = ColorSteps.getColorSteps('white', 'red', colorStepNumber);
+      let colors_down = ColorSteps.getColorSteps('white', 'blue', colorStepNumber);
+      let minColorValueKb = 1e4;                                             
+      let minColorValueKd = 1e-12;
+      let minColorValueDG = -71.25;
+      let minColorValueDH = -71.25;
+      let midColorValueKb = 1e8;
+      let midColorValueKd = 1e-8;
+      let midColorValueDG = -47.50;
+      let midColorValueDH = -47.50;
+      let maxColorValueKb = 1e12;
+      let maxColorValueKd = 1e-4;
+      let maxColorValueDG = -23.75;
+      let maxColorValueDH = -23.75;
+
+      let options = {                                                       // Options for SmilesDrawer
+        width: 272,
+          height: 200,
+          bondThickness: 0.6,
+          bondLength: 15,
+          shortBondLength: 0.85,
+          bondSpacing: 0.18 * 15,
+          atomVisualization: 'default',
+          isomeric: true,
+          debug: false,
+          terminalCarbons: false,
+          explicitHydrogens: false,
+          overlapSensitivity: 0.42,
+          overlapResolutionIterations: 1,
+          compactDrawing: true,
+          fontSizeLarge: 4,
+          fontSizeSmall: 3,
+          padding: 22.0,
+          experimental: false,
+          themes: {
+            dark: {
+                C: '#fff',
+                O: '#e74c3c',
+                N: '#3498db',
+                F: '#27ae60',
+                CL: '#16a085',
+                BR: '#d35400',
+                I: '#8e44ad',
+                P: '#d35400',
+                S: '#f1c40f',
+                B: '#e67e22',
+                SI: '#e67e22',
+                H: '#fff',
+                BACKGROUND: '#141414'
+            },
+            light: {
+                C: '#222',
+                O: '#e74c3c',
+                N: '#3498db',
+                F: '#27ae60',
+                CL: '#16a085',
+                BR: '#d35400',
+                I: '#8e44ad',
+                P: '#d35400',
+                S: '#f1c40f',
+                B: '#e67e22',
+                SI: '#e67e22',
+                H: '#222',
+                BACKGROUND: '#fff'
+            }
+          }
+        };
+      
+      let smilesDrawer = new SmilesDrawer.Drawer(options);
+
+      function getURLParameters() {                             // Check parameters from URL 
+        let queryString = window.location.search;                   // Fill global array - list of compounds from URL
+        let urlParams = new URLSearchParams(queryString); 
+        let cmpnds = urlParams.get("compounds");
+        compoundURLList = JSON.parse(cmpnds);
+        if (compoundURLList) { document.getElementById("filters").setAttribute("class", "element-hidden"); }
+      }  
+
+      function setMinColorValue() {
+        let inValue = document.getElementById("min-color-value").value;
+        switch(table_function) {
+          case "expon":
+            minColorValueKb = parseFloat(inValue);
+            break;
+          case "nano":
+            minColorValueKd = parseFloat(inValue);
+            break;
+          case "kj-g":
+            minColorValueDG = parseFloat(inValue);
+            break;
+          case "kj-h":
+            minColorValueDH = parseFloat(inValue);
+            break;
+        }
+        activateBtn();
+      }
+
+      function setMidColorValue() {
+        let inValue = document.getElementById("mid-color-value").value;
+        switch(table_function) {
+          case "expon":
+            midColorValueKb = parseFloat(inValue);
+            break;
+          case "nano":
+            midColorValueKd = parseFloat(inValue);
+            break;
+          case "kj-g":
+            midColorValueDG = parseFloat(inValue);
+            break;
+          case "kj-h":
+            midColorValueDH = parseFloat(inValue);
+            break;
+        }
+        activateBtn();
+      }
+
+      function setMaxColorValue() {
+        let inValue = document.getElementById("max-color-value").value;
+        switch(table_function) {
+          case "expon":
+            maxColorValueKb = parseFloat(inValue);
+            break;
+          case "nano":
+            maxColorValueKd = parseFloat(inValue);
+            break;
+          case "kj-g":
+            maxColorValueDG = parseFloat(inValue);
+            break;
+          case "kj-h":
+            maxColorValueDH = parseFloat(inValue);
+            break;
+        }
+        activateBtn();
+      }
+
+      function setColorStepNr() {
+        let clrs = document.getElementById("colorNr").value;
+        if (clrs != "") {
+          let clrn = parseInt(clrs);
+          if (clrn > 255) {
+            colorStepNumber = 256;
+          }
+          else if (clrn > 0) {
+            colorStepNumber = clrs;
+          }
+          else {
+            colorStepNumber = 1;
+          };
+          colors_up = ColorSteps.getColorSteps('white', 'red', colorStepNumber);
+          colors_down = ColorSteps.getColorSteps('white', 'blue', colorStepNumber);
+          setColorCard();
+          activateBtn();        
+        }
+        else {
+          clrs.value = "";
+        };  
+      }
+      
+      function setColorCard() {
+        let clnr = document.getElementById("colorNr");
+        clnr.value = colorStepNumber; 
+        let minv = document.getElementById("min-color-value");
+        let midv = document.getElementById("mid-color-value");
+        let maxv = document.getElementById("max-color-value");
+        let cu = document.getElementById("colors-units");
+        switch(table_function) {
+          case "expon":
+            minv.value = minColorValueKb.toExponential(1);
+            midv.value = midColorValueKb.toExponential(1);
+            maxv.value = maxColorValueKb.toExponential(1);   
+            cu.innerHTML = "  <i>K</i><sub>b</sub> [M<sup>-1</sup>], log<sub>10</sub> scale";       
+            break;
+          case "nano":
+            minv.value = minColorValueKd.toExponential(1);
+            midv.value = midColorValueKd.toExponential(1);
+            maxv.value = maxColorValueKd.toExponential(1);
+            cu.innerHTML = "  <i>K</i><sub>d</sub> [M], log<sub>10</sub> scale";
+            break;
+          case "kj-g":
+            minv.value = minColorValueDG.toFixed(1);
+            midv.value = midColorValueDG.toFixed(1);
+            maxv.value = maxColorValueDG.toFixed(1);
+            cu.innerHTML = "  Δ<i>G</i><sub>b</sub> [kJ/mol]";
+            break;
+          case "kj-h":
+            minv.value = minColorValueDH.toFixed(1);
+            midv.value = midColorValueDH.toFixed(1);
+            maxv.value = maxColorValueDH.toFixed(1);
+            cu.innerHTML = "  Δ<i>H</i><sub>b</sub> [kJ/mol]";
+            break;
+        }
+        const cbar = document.getElementById("color-scale-bar");
+        const ctx = cbar.getContext("2d");
+        for (let i = 0; i < colorStepNumber; i++ ) {
+          let ww = Math.ceil((cbar.width / 2) / colorStepNumber);
+          let xu = Math.round((cbar.width / 2) + ((cbar.width / 2) / colorStepNumber * i));
+          let xd = Math.round((cbar.width / 2) - ((cbar.width / 2) / colorStepNumber * (i + 1)));  
+          switch(table_function) {
+            case "expon":
+              ctx.fillStyle = colors_up[i];
+              break;
+            case "nano":    
+            case "kj-g": 
+            case "kj-h":
+              ctx.fillStyle = colors_down[i];
+              break;
+          }
+          ctx.fillRect(xu, 0, ww, 18);        
+          switch(table_function) {
+            case "expon":
+              ctx.fillStyle = colors_down[i];
+              break;
+            case "nano":    
+            case "kj-g": 
+            case "kj-h":
+              ctx.fillStyle = colors_up[i];
+              break;
+          }
+          ctx.fillRect(xd, 0, ww, 18);        
+        }
+        ctx.font = "15px Arial";
+        ctx.fillStyle = "black";
+        ctx.fillText("▲", cbar.width/2-7, 18);
+        ctx.fillStyle = "lime";
+        ctx.fillText("▲", -2, 18);
+        ctx.fillText("▲", cbar.width-12, 18);
+      }
+
+      function clearContainsText() {
+        let textField = document.getElementById("contains");
+        if (textField.value) {
+          textField.value = "";
+          activateBtn();
+        };
+      }
+
+      function setToTable(tableFrag) {                                      // Selecting represented table and function
+        switch(tableFrag) {
+          case "kbint":
+            table = table_base.replace("*****", "kb_int_tsa");
+            table_function = "expon";
+            break;        
+          case "kdobs":
+            table = table_base.replace("*****", "kd_obs_tsa");
+            table_function = "nano";
+            break;        
+          case "kdint":
+            table = table_base.replace("*****", "kd_int_tsa");
+            table_function = "nano";
+            break;        
+          case "dgobs":
+            table = table_base.replace("*****", "dbg_obs_tsa");
+            table_function = "kj-g";
+            break;        
+          case "dgint":
+            table = table_base.replace("*****", "dbg_int_tsa");
+            table_function = "kj-g";
+            break;        
+          case "dhint":
+            table = table_base.replace("*****", "dbh_int_itc");
+            table_function = "kj-h";
+            break;        
+        }
+        activateBtn();
+        setColorCard();
+        setTableLink(table);
+      }
+
+      function setTableLink(lTable) {
+        let info = document.getElementById("curr_table");
+        info.innerHTML = "";
+        info.setAttribute("class", "small-text");
+        info.setAttribute("title", "Open table " + table + " in new RestfulDB tab/page");
+        link = document.createElement("a");
+        link.innerHTML = lTable;
+        link.setAttribute("href", url_const + database + "/" + lTable);
+        link.setAttribute("target", "_blank");
+        info.appendChild(link);
+      }
+
+      function init(tableName) {                                            // Initial actions
+        getURLParameters();
+        setToTable(tableName);                                                  // selecting initial table
+        const init_radio = document.getElementById("si-" + tableName);
+        init_radio.checked = true;
+        selectRow(0);
+        linksDownloadData();
+        setLogoLinks();
+      }
+
+      function showLoading() {                                              // Show text and animated GIF
+        let cText = document.getElementById("cmpd-info-text");
+        let par = document.createElement("p");
+        par.innerHTML = "Loading...";    
+        cText.appendChild(par);
+        let imgEl = new Image();
+        imgEl.src = "site-images/bnzsfa2.gif";
+        cText.appendChild(imgEl);
+      }
+      
+      function showCmpdInfo(cmpd_id) {                                      // Download from database particular compound info
+        let cmpdUrl = "db/main/compound/" + cmpd_id + "?format=json&depth=0";
+        let infoText = "";
+        fetch(cmpdUrl)
+          .then((res) => { return res.text(); })
+            .then((response) => { return JSON.parse(response); })
+              .then((json) => { 
+                Object.entries(json.data[0].attributes).forEach(entry => {
+                  infoText += entry[0];
+                  infoText += " :  ";
+                  switch (entry[0]) {
+                    case "formula_file": 
+                      infoText += "https://plbd.org";
+                      infoText += entry[1].links.self;  
+                      break;
+                    case "revision":
+                      infoText += entry[1].id; 
+                      break;  
+                    default:
+                      infoText += entry[1];  
+                  }
+                  
+                  infoText += "\n";
+                });
+                window.alert("Compound info:\n\n" + infoText);
+              })      
+      }
+
+      function getFormulaImage(link, text) {                                // Load chemical formula image from database and display it in the compound info card
+        let formulaElement = document.getElementById("form-image");
+        formulaElement.setAttribute("src", link);
+        let textElement = document.getElementById("cmpd-info-text");
+        textElement.innerHTML = "<strong>" + text + "</strong>";
+      }
+
+      function showFormula(smilesString, eId, ciText, rName) {              // Show chemical formula when mouse goes on row
+        let row = document.getElementsByName(rName);
+        row.forEach(function(item) {
+          item.setAttribute("class", "row-marked");
+        }) 
+        SmilesDrawer.parse(smilesString, function(tree) {
+          smilesDrawer.draw(tree, "Formula", "light", false);
+        });
+        let cText = document.getElementById("cmpd-info-text");
+        cText.innerHTML = "<strong>" + ciText + "</strong>";
+      }
+
+      function hideFormula(eId, rName) {                                    // Hide formula when mouse goes outside the row
+        let row = document.getElementsByName(rName);
+        row.forEach(function(item) {
+          item.removeAttribute("class");
+        })       
+        let canvas = document.getElementById("Formula");
+        const context = canvas.getContext('2d');
+        context.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.setAttribute("height", "2");
+        let cText = document.getElementById("cmpd-info-text");
+        cText.innerHTML = "<strong>&nbsp</strong>";
+      }
+
+      function url_par_construct(dataFormatString) {                                        // Construct URL parameters string
+        let nameContains = document.getElementById("contains").value;
+        let isFilter = false;
+        let filterItems = [];
+        let rowNumber = document.getElementById("rows").value;
+        let rowOffset = document.getElementById("offset").value;
+        let parameters = "?format=";
+        parameters += dataFormatString;
+        parameters += "&offset="; 
+        parameters += rowOffset; 
+        parameters += "&rows="; 
+        parameters += rowNumber;
+        if (columnsSort.length > 0)  {                                          // `order` parameter (sorting)  
+          let srt = "&order=";
+          columnsSort.forEach(entry => {
+              srt += table;
+              srt += ".";
+              srt += entry.name;
+            if (entry.sort === "asc") {
+              srt += ":a,";
+            }
+            else {
+              srt += ":d,";
+            }
+          });
+          srt = srt.slice(0,-1);
+          parameters += srt;
+        }
+        if (nameContains) {                                                     // "`name` CONTAINS" filter
+          isFilter = true;
+          let fltr =  "(name CONTAINS \"";
+          fltr += nameContains; 
+          fltr += "\")";
+          filterItems.push(fltr);
+        }  
+        if (isFilter) {                                                         // `filter` parameter 
+          let fltr = "&filter=(";
+          for (let i = 0; i < filterItems.length; i++) {
+            if (i > 0) {
+              fltr += " AND ";
+            }
+            fltr += filterItems[i];
+          }
+          fltr += ")";
+          parameters += fltr;
+        }
+        if (compoundURLList) {                                                  // "id =" filter
+          let fltr =  "&filter=(";
+          for (let i = 0; i < compoundURLList.length; i++) {
+            if (i > 0) {
+              fltr += " OR ";
+            }
+            fltr += "( compound_id = \"";
+            fltr += compoundURLList[i];
+            fltr += "\")";
+          }
+          fltr += ")";
+          parameters += fltr;
+        }      
+        return parameters;
+      }
+
+      function load_columns(tableName) {                                    // Load columns names from database
+        fetch(url_col_titles)
+          .then((res) => { return res.text(); })
+            .then((response) => {
+              titlesJson = JSON.parse(response);
+              columns = [];
+              for (let i = 0; i < titlesJson.length; i++) {
+                if (titlesJson[i].table === table) {
+                  let column = {
+                    id: titlesJson[i].id,
+                    name: titlesJson[i].name,
+                    title: titlesJson[i].title,
+                    show: 1,
+                  };
+                  // initial exclude of some columns
+                  if (initOffColumns.includes(column.name)) {
+                    column.show = 0;
+                  };
+                  columns.push(column);
+                }
+              } 
+            });
+      }
+      
+      function loadJSONToTable(dataObject) {                                // Construct table from database JSON object
+        let tableJ = document.getElementById("cmpd_table");
+        let matchesCount = 0;
+        tableJ.innerHTML = "";
+        rowsSelection = [];
+        let infoSpan = document.getElementById("load-info");
+        let loaded;      
+
+        if (dataObject.hasOwnProperty("data") && (dataObject.metadata.data_returned) > 0) {
+          loaded = dataObject.data.length;          
+          for (let j = 0; j < dataObject.data.length; j++) {
+            let currentCompoundID = dataObject.data[j].attributes["compound_id"].attributes["id"];
+            if (!compoundURLList || compoundURLList.includes(currentCompoundID)) { 
+              let tr = tableJ.insertRow();  
+              let sms = dataObject.data[j].attributes["compound_id"].attributes["smiles"];
+              let eId = dataObject.data[j].attributes["compound_id"].id + "-smiles";
+              let cName = dataObject.data[j].attributes["name"];
+              let rName = cName;
+              let tRowID = dataObject.data[j].attributes["id"];
+              let rowSelObj = {
+                rownumber: j + 1,
+                rowid: dataObject.data[j].attributes["id"],
+                cmpndname: cName,
+                cmpndid: dataObject.data[j].attributes["compound_id"].id,
+                selected: 0
+              };
+              rowsSelection.push(rowSelObj);
+              tr.setAttribute("name", rName);
+              tr.setAttribute("onmouseover", "showFormula(\"" + sms + "\", \"" + eId +"\", \"" + cName + "\", \"" + rName + "\")");
+              tr.setAttribute("onmouseout", "hideFormula(\"" + eId + "\", \"" + rName + "\")");
+              if (true) {
+                let rNr = document.createElement("td");
+                rNr.setAttribute("title", "Number of the row");
+                rNr.setAttribute("class", "td-right");
+                let cntrlID = "sel-row-" + tRowID;
+                let setCntrl = document.createElement("input");
+                setCntrl.setAttribute("id", cntrlID);
+                setCntrl.setAttribute("type", "checkbox");
+                setCntrl.setAttribute("class", "set-row");
+                setCntrl.setAttribute("onclick", "selectRow(\"" + tRowID + "\")");
+                setCntrl.setAttribute("title", "Select compound [" + cName + "]");
+                let labelCntrl = document.createElement("label");
+                labelCntrl.setAttribute("for", cntrlID);
+                labelCntrl.innerHTML = j + 1;
+                rNr.appendChild(setCntrl);
+                rNr.appendChild(labelCntrl);
+                tr.appendChild(rNr);
+              }
+              for (let i = 0; i < columns.length; i++) {
+                if (columns[i].show === 1) {
+                  let td = tr.insertCell();   
+                  let name = columns[i].name;  
+                  let title = columns[i].title;         
+                  switch(name) {
+                    case "name":
+                      let nm = dataObject.data[j].attributes[name];
+                      td.setAttribute("onclick", "showCmpdInfo('" + dataObject.data[j].attributes.compound_id.id + "')" );
+                      td.setAttribute("title", "\"" + nm +  "\" :  Click for more compound info");
+                      td.setAttribute("class", "cmpd-name pointer");
+                      td.innerHTML = nm;
+                      break;
+                    case "compound_id":
+                      link = document.createElement("a");
+                      link.innerHTML = dataObject.data[j].attributes.compound_id.id;
+                      link.setAttribute("href", "https://shadow.plbd.org/db/main/compound/" + dataObject.data[j].attributes.compound_id.id);
+                      link.setAttribute("target", "_blank");
+                      td.appendChild(link);
+                      td.setAttribute("title", "Open compound record in the database");
+                      break;                      
+                    case "revision":
+                      link = document.createElement("a");
+                      link.innerHTML = dataObject.data[j].attributes.revision.id;
+                      link.setAttribute("href", "https://shadow.plbd.org/db/main/revision/" + dataObject.data[j].attributes.revision.id);
+                      link.setAttribute("target", "_blank");
+                      td.appendChild(link);
+                      td.setAttribute("title", "Open revision record in the database");
+                      break;                      
+                    case "formula_file":
+                      td.setAttribute("id", eId);
+                      let formulaIcon = document.createElement("img");
+                      formulaIcon.setAttribute("src", "site-images/ch_form_1.gif");
+                      let flink = dataObject.data[j].attributes.formula_file.links.self;
+                      flink = "https://tools.plbd.org" + flink;
+                      let ntext = dataObject.data[j].attributes.name;
+                      td.setAttribute("onclick", "getFormulaImage(\"" + flink + "\",\"" + ntext + "\")");
+                      td.setAttribute("title", "Click to show chemical formula image");
+                      td.appendChild(formulaIcon);
+                      break;    
+                    case "temperature":
+                      td.setAttribute("title", "Temperature: " + dataObject.data[j].attributes[name] + " °C");
+                      td.innerHTML = "<strong>" + dataObject.data[j].attributes[name] + "</strong>";
+                      break  
+                    case "ca01":
+                    case "ca02":
+                    case "ca03":
+                    case "ca04":
+                    case "ca05a":
+                    case "ca05b":
+                    case "ca06":
+                    case "ca07":
+                    case "ca09":
+                    case "ca12":
+                    case "ca13":
+                    case "ca14":
+                      let cellValue =  dataObject.data[j].attributes[name];
+                      let num = Number(cellValue);
+                      let ca_id = "cc-" + name + "-" + j; 
+                      let unitString;
+                      if (cellValue == null) {
+                        td.innerHTML = "";
+                        td.setAttribute("class", "null-value-td");
+                        td.setAttribute("title", name + " : no data");
+                      }
+                      else {
+                        let bg_color;
+                        let numTitle;
+                        if (table_function === "expon") {
+                          unitString = " /M";
+                          let lnum = Math.log10(num / midColorValueKb);
+                          let tomin = Math.log10(minColorValueKb / midColorValueKb);
+                          let tomax = Math.log10(maxColorValueKb / midColorValueKb);
+                          let idx; 
+                          if (lnum > 0) {
+                            idx = Math.floor(colorStepNumber * lnum / tomax);
+                            if (idx < colorStepNumber) { bg_color = colors_up[idx]; }
+                            else {bg_color = colors_up[colorStepNumber - 1]};
+                          }
+                          else if (lnum === 0) {
+                            bg_color = "linear-gradient(60deg, rgba(221,221,255,1) 0%, rgba(255,255,255,1) 50%, rgba(255,221,221,1) 100%);"
+                          }                      
+                          else {
+                            idx = Math.floor(colorStepNumber * lnum / tomin);
+                            if (idx < colorStepNumber) { bg_color = colors_down[idx]; }
+                            else {bg_color = colors_down[colorStepNumber - 1]};
+                          }
+                          numTitle = num.toExponential(2);
+                          td.innerHTML = num.toExponential(1);
+                        }  
+                        else if (table_function === "nano") {
+                          unitString = " M";
+                          let lnum = Math.log10(num / midColorValueKd);
+                          let tomin = Math.log10(minColorValueKd / midColorValueKd);
+                          let tomax = Math.log10(maxColorValueKd / midColorValueKd);
+                          let idx; 
+                          if (lnum > 0) {
+                            idx = Math.floor(colorStepNumber * lnum / tomax);
+                            if (idx < colorStepNumber) { bg_color = colors_down[idx]; }
+                            else {bg_color = colors_down[colorStepNumber - 1]};
+                          }
+                          else if (lnum === 0) {
+                            bg_color = "linear-gradient(60deg, rgba(221,221,255,1) 0%, rgba(255,255,255,1) 50%, rgba(255,221,221,1) 100%);"
+                          }                      
+                          else {
+                            idx = Math.floor(colorStepNumber * lnum / tomin);
+                            if (idx < colorStepNumber) { bg_color = colors_up[idx]; }
+                            else {bg_color = colors_up[colorStepNumber - 1]};
+                          }
+                          numTitle = num.toExponential(2);
+                          td.innerHTML = num.toExponential(1);
+                        }  
+                        else if (table_function === "kj-g") {
+                          unitString = " kJ/mol";
+                          let lnum = (num - midColorValueDG);
+                          let tomin = (minColorValueDG - midColorValueDG);
+                          let tomax = (maxColorValueDG - midColorValueDG);
+                          let idx; 
+                          if (lnum > 0) {
+                            idx = Math.floor(colorStepNumber * lnum / tomax);
+                            if (idx < colorStepNumber) { bg_color = colors_down[idx]; }
+                            else {bg_color = colors_down[colorStepNumber - 1]};
+                          }
+                          else if (lnum === 0) {
+                            bg_color = "linear-gradient(60deg, rgba(221,221,255,1) 0%, rgba(255,255,255,1) 50%, rgba(255,221,221,1) 100%);"
+                          }                      
+                          else {
+                            idx = Math.floor(colorStepNumber * lnum / tomin);
+                            if (idx < colorStepNumber) { bg_color = colors_up[idx]; }
+                            else {bg_color = colors_up[colorStepNumber - 1]};
+                          }
+                          numTitle = num.toFixed(2);
+                          td.innerHTML = num.toFixed(1);
+                        }  
+                        else if (table_function === "kj-h") {
+                          unitString = " kJ/mol";
+                          let lnum = (num - midColorValueDH);
+                          let tomin = (minColorValueDH - midColorValueDH);
+                          let tomax = (maxColorValueDH - midColorValueDH);
+                          let idx; 
+                          if (lnum > 0) {
+                            idx = Math.floor(colorStepNumber * lnum / tomax);
+                            if (idx < colorStepNumber) { bg_color = colors_down[idx]; }
+                            else {bg_color = colors_down[colorStepNumber - 1]};
+                          }
+                          else if (lnum === 0) {
+                            bg_color = "linear-gradient(60deg, rgba(221,221,255,1) 0%, rgba(255,255,255,1) 50%, rgba(255,221,221,1) 100%);"
+                          }                      
+                          else {
+                            idx = Math.floor(colorStepNumber * lnum / tomin);
+                            if (idx < colorStepNumber) { bg_color = colors_up[idx]; }
+                            else {bg_color = colors_up[colorStepNumber - 1]};
+                          }
+                          numTitle = num.toFixed(2);
+                          td.innerHTML = num.toFixed(1);
+                        }  
+                        else {};
+                        td.setAttribute("class", "small-number");
+                        td.setAttribute("title", name + " :  " + numTitle + unitString);
+                        td.setAttribute("style", "background: " + bg_color);
+                      }
+                      td.setAttribute("id", ca_id);
+                      break;     
+                    default: 
+                      td.innerHTML = dataObject.data[j].attributes[name];
+                  }
+                }
+              }
+              document.getElementById("btn-reload").setAttribute("class", "button-normal");
+            };  
+          }
+          infoSpan.innerHTML = "Loaded:  " + loaded;
+          infoSpan.setAttribute("style", "font-family: helvetica; font-size: 12px;");
+        }
+        else {
+          infoSpan.innerHTML = "No matches found";
+          infoSpan.setAttribute("style", "font-family: helvetica; font-size: 12px; font-weight: bold; color: red;");       
+        }
+
+        // Table header
+        let header = tableJ.createTHead();
+        let thr = header.insertRow();
+        let rNrH = document.createElement("th");
+        rNrH.setAttribute("title", "Number of the row");
+        rNrH.innerHTML = "Nr";
+        let divCB = document.createElement("div");
+        let cbAll =document.createElement("img");
+        cbAll.setAttribute("src", "/site-images/cball.png");
+        cbAll.setAttribute("title", "Set/Unset all row check boxes");
+        cbAll.setAttribute("onclick", "rowsCheckAll()");
+        let cbToggle =document.createElement("img");
+        cbToggle.setAttribute("src", "/site-images/cbtog.png");
+        cbToggle.setAttribute("title", "Toggle row checking");
+        cbToggle.setAttribute("onclick", "rowsCheckToggle()");
+        divCB.appendChild(cbAll);
+        divCB.appendChild(cbToggle);
+        rNrH.appendChild(divCB);
+        thr.appendChild(rNrH);
+        for (let i = 0; i < columns.length; i++) {
+          if (columns[i].show === 1) {
+            let name = columns[i].name;
+            let hc_id = "hc-" + name;
+            let headerCell = document.createElement("TH");
+            headerCell.innerHTML = columns[i].title;
+            headerCell.setAttribute("title", "SQL name:  " + name);
+            thr.appendChild(headerCell);    
+            let columnFunctions = document.createElement("div");     
+            columnFunctions.setAttribute("class", "horiz-justify");     
+            switch (name) {
+              case "formula_file":
+                break;
+              default:  
+                let sortGroup = document.createElement("div");
+                let sortImg = document.createElement("img");
+                let sortImage = "/site-images/srtno.png";
+                if (columnsSort.length > 0) {
+                  columnsSort.forEach(entry => {
+                    if (entry.name === name) {
+                      if (entry.sort === "asc") {sortImage = "/site-images/srtup.png";}
+                      else if (entry.sort === "desc") {sortImage = "/site-images/srtdn.png";}
+                      else {};
+                    }  
+                  });
+                } 
+                sortImg.setAttribute("id", "csi-" + name);
+                sortImg.setAttribute("src", sortImage);
+                sortImg.setAttribute("onclick", "sortByColumn(\"" + name + "\")");
+                sortImg.setAttribute("title", "Cycle sort modes by clicking image");
+                sortGroup.appendChild(sortImg);
+                let sortNr = document.createElement("span");
+                sortNr.setAttribute("id", "snr-" + name);
+                sortNr.setAttribute("class", "sort-number");
+                if (columnsSort.length > 0) {
+                  for (let i = 0; i < columnsSort.length; i++) {
+                    if (columnsSort[i].name === name) {
+                      sortNr.innerHTML = i + 1;
+                    }
+                  }
+                }
+                sortGroup.appendChild(sortNr);
+                columnFunctions.appendChild(sortGroup);
+            }    
+            let infoImg = document.createElement("img");
+            infoImg.setAttribute("src", "/site-images/info.png");
+            let infoLink = document.createElement("a"); 
+            let infoURL = url_table_description + "?table=" + table + "&field=" + name;
+            infoLink.setAttribute("href", infoURL);
+            infoLink.setAttribute("target", "_blank");
+            infoLink.setAttribute("title", "`" + name + "` column description in XML document");
+            infoLink.appendChild(infoImg);
+            columnFunctions.appendChild(infoLink);          
+            headerCell.appendChild(columnFunctions);                         
+          }; 
+        }
+      }
+
+      function OpenJsonUrl() {                                              // Open database URL and return parsed JSON object
+        load_columns(table);
+        let url_par = url_par_construct("json");
+        showLoading();
+        fetch(url_const + database + "/" + table + url_par)
+          .then((res) => { return res.text(); })
+            .then((response) => { 
+              return JSON.parse(response);   
+            })
+              .then((json) => { 
+                loadJSONToTable(json);
+                document.getElementById("cmpd-info-text").innerHTML = "";
+              })
+                .then(() => {selectRow(0);})      
+      }
+      
+      function linksDownloadData() {                                        // Create data download links
+        let linksElement = document.getElementById("curr-data-links");
+        linksElement.innerHTML = "<strong>Load data:&nbsp;</strong>";
+        linksElement.setAttribute("title", "Download viewed table data \nin file formats or \nseparate RestfulDB tab (html)")
+        dataDownloadFormatList.forEach( item => {
+          let linkContainer = document.createElement("span");
+          let linkDD = document.createElement("a");
+          let url = url_const + database + "/" + table + url_par_construct(item); 
+          let titleString;
+          switch (item) {
+            case "html":
+              linkDD.setAttribute("title", "Download current data view in RestfulDB tab");
+              linkDD.innerHTML = "HTML";
+              break;
+            default:
+              linkDD.setAttribute("title", "Download current data view in " + item + " format");
+              linkDD.innerHTML = item;
+          }
+          linkDD.setAttribute("href", url);
+          linkDD.setAttribute("target", "_blank");
+          linkContainer.innerHTML = "&nbsp;&nbsp;";
+          linkContainer.appendChild(linkDD);
+          linksElement.appendChild(linkContainer);
+        });
+      }
+
+      function activateBtn() {                                              // Activate "Reload from DB" button
+        linksDownloadData();
+        document.getElementById("btn-reload").setAttribute("class", "button-active");
+      }
+
+      function rowsCheckAll() {                                             // Check or uncheck all check boxes next to row number  
+        if (rowsCBAllChecked) {
+          for (let i = 0; i < rowsSelection.length; i++) { 
+            rowsSelection[i].selected = 0; 
+            let selCB = document.getElementById("sel-row-" + rowsSelection[i].rowid);
+            if (selCB) { selCB.checked = false; };
+          };
+          rowsCBAllChecked = false;
+        }
+        else {
+          for (let i = 0; i < rowsSelection.length; i++) { 
+            rowsSelection[i].selected = 1; 
+            let selCB = document.getElementById("sel-row-" + rowsSelection[i].rowid);
+            if (selCB) { selCB.checked = true; };
+          };
+          rowsCBAllChecked = true;
+        };
+        selectRow(0);
+      }
+
+      function rowsCheckToggle() {                                          // Toggle check boxes next to row number
+        for (let i = 0; i < rowsSelection.length; i++) {
+          let selCB = document.getElementById("sel-row-" + rowsSelection[i].rowid);
+          if (selCB) {
+            if (rowsSelection[i].selected == 1) {
+              rowsSelection[i].selected = 0;
+              selCB.checked = false;
+            }
+            else {
+              rowsSelection[i].selected = 1;
+              selCB.checked = true;
+            };
+          };
+        };
+        selectRow(0);
+      }
+
+      function sortByColumn(sortColumn) {                                   // Click on sort image  
+        let sortImageElement = document.getElementById("csi-" + sortColumn);
+        let currStatus = "nosort";
+        let isSortItem = "no";
+        columnsSort.forEach(entry =>{
+          if (entry.name === sortColumn) {
+            currStatus = entry.sort;
+            isSortItem = "yes";
+          }
+        });
+        let setStatus;
+        let setImageSrc;
+        let sortNr = document.getElementById("snr-" + sortColumn);
+        switch (currStatus) {
+          case "nosort": 
+            setStatus = "asc";
+            setImageSrc = "site-images/srtup.png";
+            break;
+          case "asc": 
+            setStatus = "desc";
+            setImageSrc = "site-images/srtdn.png";
+            break;
+          case "desc": 
+            setStatus = "nosort";
+            setImageSrc = "site-images/srtno.png";
+            sortNr.innerHTML = "";
+            break;
+        }
+        if (isSortItem === "no") {
+          let newSortItem = {
+            name: sortColumn,
+            sort: "asc"
+          };
+          columnsSort.push(newSortItem);
+        }
+        else {
+          columnsSort.forEach(entry => {
+            if (entry.name === sortColumn) {
+              entry.sort = setStatus;
+            }
+          });        
+        }
+        for (let i = 0; i < columnsSort.length; i++) {
+          if (columnsSort[i].sort === "nosort") {
+            columnsSort.splice(i, 1);
+          };
+        }
+        sortImageElement.setAttribute("src", setImageSrc);
+        for (let i = 0; i < columnsSort.length; i++) {
+          sortNr = document.getElementById("snr-" + columnsSort[i].name);
+          sortNr.innerHTML = i + 1;
+        }
+        activateBtn();
+      }
+
+      function markRow(rName) {
+        let row = document.getElementsByName(rName);
+        row.forEach(function(item){
+          item.setAttribute("class", "row-marked");
+        })
+      }
+
+      function unmarkRow(rName) {
+        let row = document.getElementsByName(rName);
+        row.forEach(function(item){
+          item.removeAttribute("class");
+        })
+      }
+      
+      function selectRow(rowID) {
+        let sCmpndID;
+        let sSelected;
+        for (let i = 0; i < rowsSelection.length; i++) {
+          if (rowID == rowsSelection[i].rowid) { 
+            sCmpndID = rowsSelection[i].cmpndid; 
+            sSelected = rowsSelection[i].selected; 
+          };
+        }
+        for (let i = 0; i < rowsSelection.length; i++) {
+          let iCmpndID = rowsSelection[i].cmpndid;    
+          let iSel = rowsSelection[i].selected;   
+          if (sCmpndID == iCmpndID) {
+            let selCB = document.getElementById("sel-row-" + rowsSelection[i].rowid);
+            if (selCB) {
+              if (iSel == 0) { 
+                rowsSelection[i].selected = 1; 
+                selCB.checked = true;
+              }
+              else { 
+                rowsSelection[i].selected = 0; 
+                selCB.checked = false;
+              };            
+            }
+          }
+        }
+        let selList = [];
+        for (let i = 0; i < rowsSelection.length; i++) {
+          let cmpid = rowsSelection[i].cmpndid;
+          if (cmpid) {
+            if (rowsSelection[i].selected == 1) { 
+                if (selList.indexOf(cmpid) < 0) { 
+                  selList.push(cmpid); 
+                } 
+            };
+          }
+        }
+        let links = document.getElementById("out-links");
+        links.innerHTML = "";
+        if (selList.length > 0) {
+          links.appendChild(createDBLink(url_compound_table, selList));
+          links.appendChild(createToolsLink(url_tools_cb, selList, "Tools: Compound browser"));
+          links.appendChild(createToolsLink(url_tools_ia, selList, "Tools: Isozyme Affinities"));
+          if (typeof url_tools_xs !== 'undefined') { links.appendChild(createToolsLink(url_tools_xs, selList, "Tools: Crystal structures")); };
+          if (typeof url_tools_st !== 'undefined') { links.appendChild(createToolsLink(url_tools_st, selList, "Tools: Structure-thermodynamics")); };
+          links.appendChild(createToolsLink(url_tools_tc, selList, "Tools: Technique Comparison"));
+          links.appendChild(createToolsLink(url_tools_eep, selList, "Tools: Enthalpy-entropy Plot"));
+          links.appendChild(createToolsLink(url_tools_eet, selList, "Tools: Enthalpy-entropy Table"));
+        }
+        else {
+          links.innerHTML = "<p>Select compounds on <strong>`Nr`</strong> column</p>";
+        };
+      }
+      
+      function createDBLink(baseURL, cmpdIDArray) {
+        let linkElement = document.createElement("p");
+        linkElement.innerHTML = "";
+        if (cmpdIDArray.length > 0) {
+          if (cmpdIDArray.length < compoundURLLimit) {
+            let link = document.createElement("a");
+            let image = document.createElement("img");
+            let linkText = document.createElement("span");
+            let url = new URL(baseURL);
+            let filterString = "";
+            filterString += "("
+            for (let i = 0; i < cmpdIDArray.length; i++) {
+              if (i > 0) { filterString += "OR" };
+              filterString += "(id=";
+              filterString += cmpdIDArray[i];
+              filterString += ")";
+            }
+            filterString += ")";
+            url.searchParams.set("filter", filterString);
+            link.setAttribute("href", url);
+            link.setAttribute("target", "_blank");
+            link.setAttribute("title", "List compounds in the database table");
+            image.setAttribute("src", "/site-images/icon_db_table_16x16.png");
+            image.setAttribute("class", "link-text");
+            linkText.setAttribute("class", "link-text");
+            linkText.innerHTML += "PLBD: `compound` table";
+            link.appendChild(image);
+            link.appendChild(linkText);
+            linkElement.appendChild(link);          
+          }
+          else {
+            linkElement.innerHTML = "Please check less than " + compoundURLLimit + " compounds";
+          };
+        }
+        else { linkElement.innerHTML = ""; };
+        return linkElement;  
+      }
+
+      function createToolsLink(baseURL, cmpdIDArray, toolTitle) {
+        let linkElement = document.createElement("p");
+        if (cmpdIDArray.length > 0) {
+          if (cmpdIDArray.length < compoundURLLimit) {
+            let link = document.createElement("a");
+            let image = document.createElement("img");
+            let linkText = document.createElement("span");
+            let url = new URL(baseURL);
+            let paramString = JSON.stringify(cmpdIDArray);
+            linkElement.innerHTML = "";
+            url.searchParams.set("compounds", paramString);
+            link.setAttribute("href", url);
+            link.setAttribute("target", "_blank");
+            link.setAttribute("title", "List compounds in the PLBD-tools application");
+            image.setAttribute("src", "/site-images/icon_graph_16x16.png");
+            image.setAttribute("class", "link-text");
+            linkText.setAttribute("class", "link-text");
+            linkText.innerHTML += toolTitle;
+            link.appendChild(image);
+            link.appendChild(linkText);
+            linkElement.appendChild(link);
+          }
+          else {
+            linkElement.innerHTML = "";
+            // linkElement.innerHTML = "Please check less than " + compoundURLLimit + " compounds";
+          };          
+        }
+        else { 
+          linkElement.innerHTML = ""; 
+        };
+        return linkElement;  
+      }
+      
+      function setLogoLinks() {
+        document.getElementById("link-plbd").setAttribute("href", url_plbd);
+        document.getElementById("link-plbd-tools").setAttribute("href", url_plbd_tools);
+      }
+      
+    </script>
+  </head>  
+  <body>
+    <div class="leftcol">
+      <div title="Color visualization of thermodynamic parameters for all carbonic anhydrases. The data is loaded from database tables and the cells are colorized by thermodynamic parameter values. Red color means stronger binding, while blue color means weaker.">
+        <img src="site-images/logo_plbd-tools_ia_1.png" usemap="#workmap">
+        <map name="workmap">
+          <area id="link-plbd" shape="rect" coords="0,0,72,72" alt="plbd.org" target="_blank" title="Go to the main PLBD page">
+          <area id="link-plbd-tools" shape="rect" coords="72,0,210,72" alt="tools.plbd.org" target="_blank" title="Go to the PLBD-Tools index page">
+        </map>
+      </div>
+      <div id="select-table" class="left-card" title="Thermodynamic parameter for all carbonic anhydrases">
+        <p>
+          <strong>Select parameter:</strong>
+        </p>
+        <div class="param-tables">
+          <div class="input-w-label" title="Observed dissociation constants (from FTSA experiments data) for all carbonic anhydrases">    
+            <input class="tight-p2" id="si-kdobs" type="radio" name="ca-selecting" onclick="setToTable('kdobs')">
+            <label class="tight-p2-right-p3" for="si-kdobs"><i>K</i><sub>d,obs</sub></label>
+          </div>
+          <div class="input-w-label" title="Intrinsic dissociation constants (calculated from FTSA and protonation data) for all carbonic anhydrases">  
+            <input class="tight-p2" id="si-kdint" type="radio" name="ca-selecting" onclick="setToTable('kdint')">
+            <label class="tight-p2-right-p3" for="si-kdint"><i>K</i><sub>d,int</sub></label>
+          </div>
+        </div>
+        <div class="param-tables">
+          <div>&nbsp;&nbsp;</div>
+          <div class="input-w-label" title="Intrinsic binding constants (calculated from FTSA and protonation data) for all carbonic anhydrases">
+            <input class="tight-p2" id="si-kbint" type="radio" name="ca-selecting" onclick="setToTable('kbint')">
+            <label class="tight-p2-right-p3" for="si-kbint"><i>K</i><sub>b,int</sub></label>
+          </div>  
+        </div>
+        <div class="param-tables">
+          <div class="input-w-label" title="Observed Gibbs energy changes upon binding (from FTSA experiments) for all carbonic anhydrases">
+            <input class="tight-p2" id="si-dgobs" type="radio" name="ca-selecting" onclick="setToTable('dgobs')">
+            <label class="tight-p2-right-p3" for="si-dgobs">Δ<i>G</i><sub>b,obs</sub></label>
+          </div>  
+          <div class="input-w-label" title="Intrinsic Gibbs energy changes upon binding (calculated from FTSA and protonation data) for all carbonic anhydrases">
+            <input class="tight-p2" id="si-dgint" type="radio" name="ca-selecting" onclick="setToTable('dgint')">
+            <label class="tight-p2-right-p3" for="si-dgint">Δ<i>G</i><sub>b,int</sub></label>
+          </div>
+        </div>
+        <div class="param-tables">  
+          <div>&nbsp;&nbsp;</div>
+          <div class="input-w-label" title="Intrinsic binding enthalpy changes (calculated from ITC and protonation data) for all carbonic anhydrases">
+            <input class="tight-p2" id="si-dhint" type="radio" name="ca-selecting" onclick="setToTable('dhint')">
+            <label class="tight-p2-right-p3" for="si-dhint">Δ<i>H</i><sub>b,int</sub></label>
+          </div>
+        </div>
+        <p>
+          <div id="curr_table" class="info_table"></div>
+        </p>
+      </div>
+      <div id="filters" class="left-card" title="Limited set of filters to load">
+        <p>
+          <strong>Filters:</strong>
+        </p>
+        <p>
+          <span title="Filter compounds by name fragment">Name contains:</span>
+          <input type="text" id="contains" title="Type the name fragment" style="width: 60px;" onkeyup="activateBtn()">
+          <button id="btn-clear-contains" class="clear-button" onclick="clearContainsText()" title="Clear">X</button>
+        </p>
+        <p>
+          <span title="Number of rows to load. Use default big number to load all available records.">Rows:</span>
+          <input type="text" id="rows" title="Number of rows to load. Use default big number to load all available records." style="width: 35px;" onkeyup="activateBtn()">
+          <span title="Offset">Offset:</span>
+          <input type="text" id="offset" title="Offset" style="width: 35px;" onkeyup="activateBtn()">
+        </p>
+      </div>
+      <div id="color-parameters" class="left-card">
+        <div title="Parameters for color scale" class="color-values-container">
+          <p>
+            <strong>Colors:</strong>
+            <input type="text" class="color-number" id="colorNr" onkeyup="setColorStepNr()" title="Set color step number for negative and positive ranges">
+          </p>
+          <p>
+            <span id="colors-units" title="Represented parameter and units"></span> 
+          </p>
+        </div>
+        <div>
+          <canvas id="color-scale-bar" class="color-scale-canvas" width="260" height="18" title="Color scale"></canvas>
+        </div>
+        <div class="color-values-container">
+          <input type="text" class="color-values" id="min-color-value" onkeyup="setMinColorValue()" title="Set minimum value for color representation">
+          <input type="text" class="color-values" id="mid-color-value" onkeyup="setMidColorValue()" title="Set base value for color representation">
+          <input type="text" class="color-values" id="max-color-value" onkeyup="setMaxColorValue()" title="Set maximum value for color representation">
+        </div>
+      </div>
+      <div id="reload-db" class="left-card">
+        <p id="curr-data-links"></p>
+        <div>
+          <button id="btn-reload" onclick="OpenJsonUrl()" title="Load data from database with new parameters">
+            <strong>Reload from DB</strong>
+          </button>
+          <span id="load-info" title="Number of the loaded rows"></span>          
+        </div>
+      </div>
+      <div id="out-links-card" class="left-card" title="Show selected compounds in the database and other tools">
+        <p>
+          <strong>Selection links:</strong>
+        </p>
+        <div id="out-links">
+        </div>
+      </div>  
+      <div id="cmpd-info-container" class="left-card" title="Compound name and formula drawed from SMILES.">
+        <p id="cmpd-info-text"></p>
+        <canvas id="Formula" width="240" height="10"></canvas>
+      </div>
+      <div id="contributions" class="left-card contributions">
+        <p>
+          Tool developed by Darius Lingė &nbsp;&nbsp; <a href="/LICENSE" target="_blank">MIT License</a><br/>
+          Uses&nbsp;&nbsp;
+          <a href="http://dx.doi.org/10.1021/acs.jcim.7b00425" target="_blank">SmilesDrawer</a>&nbsp;&nbsp;
+        </p>
+      </div>
+    </div>
+    <div class="rightcol table-container height_m5">
+      <table id="cmpd_table"></table>
+    </div>
+    <img src="/site-images/icon_help_24x24.png" class="help-button" onclick="showHelp('/site-help/ia-help.html')" title="Open tool help">
+    <div id="help-page" class="help-content"></div>
+    <!-- Initial script -->
+    <script> 
+      document.getElementById("contains").value = "";
+      document.getElementById("rows").value = 5000;
+      document.getElementById("offset").value = 0;
+      init("kdobs");
+      OpenJsonUrl();
+    </script>
+  </body>
+</html>

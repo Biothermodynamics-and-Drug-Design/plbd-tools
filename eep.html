@@ -1,0 +1,1948 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>PLBD-Tools -- Enthalpy-Entropy Compensation</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="PLBD Enthalpy-Entropy Compensation">
+    <meta name="author" content="Darius Lingė">
+    <link rel="icon" type="image/x-icon" href="site-images/plbd_favicon.ico">
+    <link href="/site-css/graph.css" rel="stylesheet">
+
+    <!-- This page JavaScrip scripts group.
+    Tool developed by Darius Lingė 
+    2024-2025  -->
+    <script type="text/javascript" src="/site-js/plbd-tools-common.js"></script>    <!-- Common functions -->
+    <script type="text/javascript" src="site-js/settings-eep-db.js"></script>     <!-- Settings of the database issues -->
+
+    <!--  SmilesDrawer:   https://pubs.acs.org/doi/10.1021/acs.jcim.7b00425 
+          MIT License:   https://github.com/reymond-group/smilesDrawer/blob/master/LICENSE.md  -->
+    <script type="text/javascript" src="/site-js/smiles-drawer.js"></script>
+    
+    <!--  D3 JavaScript library by Observable:   https://d3js.org/
+          ISC License:   https://github.com/d3/d3/blob/main/LICENSE  -->
+    <script type="text/javascript" src="/site-js/d3.v7.js"></script>
+    
+    <!--  FileSaver.js:   https://github.com/eligrey/FileSaver.js 
+          The MIT License:   https://github.com/eligrey/FileSaver.js/blob/master/LICENSE.md  -->
+    <script type="text/javascript" src="/site-js/FileSaver.js"></script>
+    
+    <!--  Simple Statistics:   https://simple-statistics.github.io/ 
+          ISC License:   https://github.com/simple-statistics/simple-statistics/blob/main/LICENSE  -->
+    <script type="text/javascript" src="/site-js/simple-statistics.js"></script>
+    
+    <!--  ExcelJS:   https://github.com/exceljs/exceljs
+          The MIT License:   https://github.com/exceljs/exceljs?tab=MIT-1-ov-file  -->
+    <script type="text/javascript" src="/site-js/exceljs.min.js"></script>    
+
+    <script>
+      let compoundURLList = [];
+      let swOnlyURLCmpds = false;                                  // Switch - show only compounds from URL parameter list
+      let dbTableName = methodsAndParameters[0].db_table;
+      let fixedScale = true;                                      // {Not used} Fixed scale switch
+      let fixedSize = true;                                       // Fixed size switch
+      let showErrBars = false;                                    // Show min-max ranges and STD bars switch
+      let fixedGraphSize = 825;
+      let graphSize = fixedGraphSize;
+      let circleNormalSize = 5;
+      let circleSelectedSize = 7;
+      let transformParameters = {k: 1, x: 0, y: 0};               // Start zoom parameters
+      let selectedDataPoint;                                      // Current selected data point handler
+      let selectedURLDP = [];                                     // Array of data points selected from URL `compounds` parameter
+      const colorDPBinding = [                                    // Colors for data points by binding strength
+        "rgb(255, 0, 0)", "rgb(255, 63, 63)", "rgb(255, 127, 127)", "rgb(255, 191, 191)", "rgb(255, 255, 255)",
+        "rgb(191, 191, 255)", "rgb(127, 127, 255)", "rgb(63, 63, 255)", "rgb(0, 0, 255)",  
+      ]  
+      const colorDPProtein = [                                    // Colors for data points by protein group
+        "rgb(0, 0, 0)",   "rgb(0, 127, 0)", "rgb(127, 0, 0)", 
+        "rgb(0, 127, 127)",   "rgb(74, 0, 127)", "rgb(127, 0, 127)", 
+        "rgb(63, 102, 225)",   "rgb(255, 0, 255)", "rgb(255, 0, 0)", 
+        "rgb(0, 0, 138)",   "rgb(209, 102, 28)", "rgb(127, 127, 0)", 
+        "rgb(255, 255, 255)",   "rgb(127, 127, 255)", "rgb(255, 127, 255)", 
+        "rgb(0, 255, 255)",   "rgb(127, 255, 255)", "rgb(245, 245, 245)"
+      ]  
+      let colorBy = "protein-group";
+      let dgSource = "tsa";                                       // Instrumental method to obtain intrinsic Gibbs free energy
+      let temperatures = [0, 1];
+      let proteinNames = [                                        // Protein names as represented in database table field names
+                          "ca01", "ca02", "ca03", "ca04", 
+                          "ca05a", "ca05b", "ca06", "ca07", 
+                          "ca09", "ca12", "ca13", "ca14", 
+                          "other" ];
+      let proteinGroups = [                                       // Protein group names
+                            "CA I", "CA II", "CA III", "CA IV",
+                          "CA VA", "CA VB", "CA VI", "CA VII",
+                          "CA IX", "CA XII", "CA XIII", "CA XIV",
+                          "other"];                    
+      let proteinSelect = [                                       // Protein select matrix, initial values
+                            1, 1, 1, 1,                                     
+                            1, 1, 1, 1, 
+                            1, 1, 1, 1, 
+                            0 ];
+
+      let startDSDG = [{x: -90, y: -70}, {x: 10, y: 30}];         // Start scale
+      let eqLineObject = [{x: -70, y: -70}, {x: 10, y: 10}];      // '1:1' line points
+      let zTSLineObject = [{x: -90, y: -0}, {x: 20, y: 0}];       // zero -TΔS line points
+      let zHLineObject = [{x: 0, y: -70}, {x: 0, y: 30}];         // zero ΔH line points
+      let microLineObject = [{x: -65.63, y: 30}, {x: 10, y: -45.63}];     // Kd iso-line for 1nM
+      let nanoLineObject =  [{x: -83.44, y: 30}, {x: 10, y: -63.44}];     // Kd iso-line for 1nM
+      let picoLineObject =  [{x: -89, y: 17.75}, {x: -2.25, y: -69}];     // Kd iso-line for 1nM
+      
+      let dynamicScale = startDSDG;
+      let graphData = [];                                         // Array of currently showed data points objects
+      let methodsData = [];                                       // All data loaded from database tables
+      let options = {                                             // Options for SmilesDrawer
+        width: 272,
+        height: 200,
+        bondThickness: 0.6,
+        bondLength: 15,
+        shortBondLength: 0.85,
+        bondSpacing: 0.18 * 15,
+        atomVisualization: 'default',
+        isomeric: true,
+        debug: false,
+        terminalCarbons: false,
+        explicitHydrogens: false,
+        overlapSensitivity: 0.42,
+        overlapResolutionIterations: 1,
+        compactDrawing: true,
+        fontSizeLarge: 4,
+        fontSizeSmall: 3,
+        padding: 22.0,
+        experimental: false,
+        themes: {
+          dark: {
+              C: '#fff',
+              O: '#e74c3c',
+              N: '#3498db',
+              F: '#27ae60',
+              CL: '#16a085',
+              BR: '#d35400',
+              I: '#8e44ad',
+              P: '#d35400',
+              S: '#f1c40f',
+              B: '#e67e22',
+              SI: '#e67e22',
+              H: '#fff',
+              BACKGROUND: '#141414'
+          },
+          light: {
+              C: '#222',
+              O: '#e74c3c',
+              N: '#3498db',
+              F: '#27ae60',
+              CL: '#16a085',
+              BR: '#d35400',
+              I: '#8e44ad',
+              P: '#d35400',
+              S: '#f1c40f',
+              B: '#e67e22',
+              SI: '#e67e22',
+              H: '#222',
+              BACKGROUND: '#fff'
+          }
+        }
+      };
+      let smilesDrawer = new SmilesDrawer.Drawer(options);
+      let svgBlob;  
+      let cmpdFilterText;
+      let cmpdFilterIDsList = []; 
+      let dataDownloadFormatList = ["html", "csv", "ods", "xlsx", "json"];
+      let table = distinctTables[0];
+
+      function graphResize() {                                    
+        if (fixedSize) {
+          graphSize = fixedGraphSize ;        
+          graphRedraw();
+        }  
+        else { 
+          let width = window.innerWidth - document.getElementById("settings-div").offsetWidth;
+          let height = window.innerHeight;
+          let limit = Math.max(fixedGraphSize, (Math.min(width, height) - 60));
+          graphSize = limit;
+          graphRedraw();
+        };
+      }
+
+      function init() {                                         // Initial actions
+        onlyFromURL();
+        getURLParameters();
+        setDGSource(dgSource);
+        setProteinsCBs();
+        setDPColorsRBs(colorBy);
+        setColorLegends();
+        linksDownloadData();
+        document.getElementById("dg-from-tsa").checked = true;
+        // document.getElementById("fixed-scale").checked = true;
+        document.getElementById("fixed-size").checked = fixedSize;
+        document.getElementById("dp-errors").checked = showErrBars;
+        document.getElementById("temp-25").checked = temperatures[0];
+        document.getElementById("temp-37").checked = temperatures[1];
+        cmpdFilterText = ""; 
+        document.getElementById("contains").value = "";
+        loadAllTables();
+        setLogoLinks();
+      }
+
+      function getURLParameters() {                             // Check parameters from URL 
+        let queryString = window.location.search;                   // Fill global array - list of compounds from URL
+        let urlParams = new URLSearchParams(queryString); 
+        let cmpnds = urlParams.get("compounds");
+        compoundURLList = JSON.parse(cmpnds);
+        if (!compoundURLList) {
+          let urlParTags = document.getElementById("selection-url-parameter-compounds");
+          urlParTags.innerHTML = "";
+        }
+      }
+
+      function onlyFromURL() {
+        let cb = document.getElementById("par-show-only");
+        if (swOnlyURLCmpds) {
+          swOnlyURLCmpds = false;
+          cb.checked = false;
+        }
+        else {
+          swOnlyURLCmpds =true;
+          cb.checked = true;
+        };
+        selectChartData();
+        graphRedraw();
+      }
+
+      function listURLCompounds() {                                // List of compounds from URL parameter in settings card
+        function createOptionItem(value, text, title) {
+          let item = document.createElement("option");
+          item.setAttribute("value", value);
+          item.setAttribute("title", title);
+          item.setAttribute("id", "sel-url-" + value);
+          item.setAttribute("onclick", "markCmpd(" + value + ")");
+          item.innerHTML = text;
+          return item;
+        }
+        if (compoundURLList) {  
+          let list = document.getElementById("par-compounds");
+          list.innerHTML = "";
+          if (methodsData.length > 0) {
+            list.appendChild(createOptionItem(0, "-no-sel-", "Deselect data points"));
+            for (let i = 0; i < compoundURLList.length; i++) {
+              let cname = "- -";
+              let ccomment = "Not present in loaded data (compound ID = " + compoundURLList[i] + ")";
+              for (j = 0; j < methodsData.length; j++) {
+                let fromItem = methodsData[j];
+                let cID;        // Use because of unpredictable JSON formatting by RestfulDB
+                if (isObject(fromItem["compound_id"])) {cID = fromItem["compound_id"].attributes["id"] }
+                else { cID = fromItem["compound_id"]};
+                if (compoundURLList[i] == cID) { 
+                  cname = methodsData[j].name; 
+                  ccomment = "compound ID = " + compoundURLList[i] + ")";
+                };
+              }
+              list.appendChild(createOptionItem(compoundURLList[i], cname, ccomment));
+            }
+          }  
+        }  
+      } 
+
+      function setDPColorsRBs(by) {                             // Serves 'colors by' radio buttons
+        if (by === "protein-group") {
+          let cElement = document.getElementById("color-protein-group");
+          cElement.checked = true;
+        }
+        else if (by === "binding") {
+          let cElement = document.getElementById("color-binding");
+          cElement.checked = true;
+        }
+      }
+
+      function setProteinsCBs() {                               // Serves 'set proteins' check buttons 
+        for (let i = 0; i < proteinNames.length; i++) {
+          let cb = document.getElementById("sp-" + proteinNames[i]);
+          if (proteinSelect[i] == 1) {cb.checked = true}
+          else {cb.checked = false};
+        } 
+      }
+
+      function OpenJsonUrl(dbTable) {                           // Open database URL and return parsed JSON object
+        showLoading();
+        fetch(url_proxy + database + "/" + dbTable + url_par)
+          .then((res) => { return res.text(); })
+            .then((response) => { return JSON.parse(response); })
+              .then((jsonObject) => { 
+                jsonObject.data.forEach(element => {
+                  let dataPoint = element.attributes;
+                  methodsData.push(dataPoint);
+                });
+                selectChartData();
+                graphRedraw();
+              })
+                .then((blank) => {
+                  let loadDiv = document.getElementById("loading");
+                  loadDiv.innerHTML = "Loaded: " + methodsData.length;                
+                });    
+      }
+
+      function setProteins(protein) {                           // Sets current represented proteins
+        let cb = document.getElementById("sp-" + protein);
+        for (let i = 0; i < proteinNames.length; i++) {
+          if (proteinNames[i] == protein) {
+            if (cb.checked === true ) {proteinSelect[i] = 1}
+            else {proteinSelect[i] = 0};
+          }
+        }
+        selectChartData();
+        graphRedraw();     
+      }
+
+      function clearProteins(status) {                          // Sets protein select check boxes to the primary state
+        for (let i = 0; i < proteinNames.length; i++) {
+          proteinSelect[i] = status;
+          let cb = document.getElementById("sp-" + proteinNames[i]);
+          if (status == 1) {cb.checked = true}
+          else {cb.checked = false};
+        }
+        selectChartData();
+        graphRedraw();     
+      }
+      
+      function showLoading() {                                  // Show text and animated GIF
+        let cText = document.getElementById("loading");
+        let par = document.createElement("p");
+        par.innerHTML = "Loading binding data from database...";    
+        cText.appendChild(par);
+        let imgEl = new Image();
+        imgEl.src = "/site-images/bnzsfa2.gif";
+        cText.appendChild(imgEl);
+      }
+
+      function showFormula(smilesString, ciText) {              // Show chemical formula when mouse goes on data point
+        SmilesDrawer.parse(smilesString, function(tree) {
+          smilesDrawer.draw(tree, "Formula", "light", false);
+        });
+        let cText = document.getElementById("cmpd-info-text");
+        cText.innerHTML += "</br><strong>" + ciText + "</strong>";
+      }
+
+      function clearDPInfo() {                                  // Clear info text and formula
+        let cText = document.getElementById("cmpd-info-text");
+        cText.innerHTML = "";
+        let cnv = document.getElementById("Formula");
+        cnv.setAttribute("width", 10);
+        cnv.setAttribute("height", 10);
+      }
+
+      function hideDPInfoView() {                               // Mask text and formula views
+        let dpInfoDiv = document.getElementById("cmpd-info-container");
+        dpInfoDiv.classList.add("ghost-view");
+      }
+
+      function restoreDPInfoView() {                            // Restore text and formula views
+        let dpInfoDiv = document.getElementById("cmpd-info-container");
+        dpInfoDiv.classList.remove("ghost-view");
+      }    
+
+      function getParameters(parameter, dgSource) {     // Get object from parameters-methods list
+        let item;
+        for (let i = 0; i < methodsAndParameters.length; i++) {
+          if (methodsAndParameters[i].parameter === parameter) {
+            if (methodsAndParameters[i].dgSource === dgSource) {
+              item = methodsAndParameters[i];
+            }
+          }
+        }
+        return item;
+      }
+
+      function removeHTMLTags(fullString) {                    // Remove HTML tags from input string            
+        return fullString.replace(/<\/?[^>]+(>|$)/g, "");
+      }
+
+      function graph() {                                        // Draw graph using D3.js
+        // Base parameters      
+        const dataset = graphData;       
+        const xAccessor = (d) => d.x;
+        const yAccessor = (d) => d.y;  
+        let dimensions = {
+          width: graphSize,
+          height: graphSize - 10,
+          margin: {
+            top: 50,
+            bottom: 50,
+            left: 60,
+            right: 50,
+          },
+        };
+        dimensions.containerWidth = dimensions.width - dimensions.margin.left - dimensions.margin.right
+        dimensions.containerHeight = dimensions.height - dimensions.margin.top - dimensions.margin.bottom
+        let units = getParameters("dbh", "itc").units;      
+        let xAxisTitle = "Δ<tspan style=\"font-style:italic\">H</tspan><tspan baseline-shift=\"sub\" font-size=\"12\">int</tspan>, kJ/mol";
+        let yAxisTitle = "-<tspan style=\"font-style:italic\">T</tspan>Δ<tspan style=\"font-style:italic\">S</tspan><tspan baseline-shift=\"sub\" font-size=\"12\">int</tspan>, kJ/mol";
+        if (fixedScale === false) {
+          let vMinX = d3.min(graphData, d => d.xMin);
+          let vMaxX = d3.max(graphData, d => d.xMax);
+          let vMinY = d3.min(graphData, d => d.yMin);
+          let vMaxY = d3.max(graphData, d => d.yMax);
+          dynamicScale = [{x: vMinX, y: vMinY}, {x: vMaxX, y: vMaxY}];
+        }
+        else { 
+          if (units === "log10(M)") { dynamicScale = startDSLog10M; }
+          else if (units === "kJ/mol") { dynamicScale = startDSDG; };          
+        }
+
+        const svg = d3
+          .select("#chart")
+          .append("svg")
+          .attr("id", "svg-element")
+          .attr("width", dimensions.width)
+          .attr("height", dimensions.height);
+          
+        // Scales
+        const xScale = d3.scaleLinear()
+          .domain(d3.extent(dynamicScale, xAccessor))
+          .range([0, dimensions.containerWidth])
+          .nice()
+          .clamp(true);
+        const yScale = d3.scaleLinear()
+          .domain(d3.extent(dynamicScale, yAccessor))
+          .range([dimensions.containerHeight, 0])
+          .nice()
+          .clamp(true);
+        
+        // Data points container
+        const container = svg
+          .append("g")
+          .attr("id", "main-container")
+          .attr(
+            "transform",
+            `translate(${dimensions.margin.left}, ${dimensions.margin.bottom})`
+          );
+          
+        // Equality line 
+        let eline = d3.line()
+          .x(d => xScale(xAccessor(d)))
+          .y(d => yScale(yAccessor(d)));
+        const containerEq = container
+          .append("g")
+          .attr("id", "line-equality");
+        containerEq.append("path")
+          .attr("d", eline(eqLineObject))
+          .attr("fill", "none")
+          .attr("stroke", "gray") 
+          .attr("stroke-dasharray", "6 4")
+          .attr("stroke-width", 3)
+          .attr("vector-effect", "non-scaling-stroke")        
+          .style("opacity", 0.3);
+        containerEq.append("svg:title")  
+          .text("-TΔS = ΔH  line");
+        containerEq.append("text")
+          .attr('text-anchor', 'middle')
+          .style("opacity", 0.3)
+          .style("font-size", "25px")
+          .classed('rotation', true)
+          .attr("transform", "translate(" + xScale(-52) + "," + yScale(-50) + ") rotate(-45)")
+          .text("Enthalpy dominated ⟰");   
+        containerEq.append("text")
+          .attr('text-anchor', 'middle')
+          .style("opacity", 0.3)
+          .style("font-size", "25px")
+          .classed('rotation', true)
+          .attr("transform", "translate(" + xScale(-48) + "," + yScale(-53) + ") rotate(-45)")
+          .text("Entropy dominated ⟱");   
+          
+        // -TΔS=0 line 
+        let ztsLine = d3.line()
+          .x(d => xScale(xAccessor(d)))
+          .y(d => yScale(yAccessor(d)));
+        const containerZTS = container
+          .append("g")
+          .attr("id", "line-zero-tds");
+        containerZTS.append("path")
+          .attr("d", eline(zTSLineObject))
+          .attr("fill", "none")
+          .attr("stroke", "gray") 
+          .attr("stroke-dasharray", "6 4")
+          .attr("stroke-width", 3)
+          .attr("vector-effect", "non-scaling-stroke")        
+          .style("opacity", 0.3);
+        containerZTS.append("svg:title")  
+          .text("-TΔS = 0  line");
+        containerZTS.append("text")
+          .attr('text-anchor', 'middle')
+          .style("opacity", 0.3)
+          .style("font-size", "25px")
+          .classed('rotation', true)
+          .attr("transform", "translate(" + xScale(-17) + "," + yScale(2) + ") rotate(0)")
+          .text("Entropy opposed ⟰");     
+
+        // ΔH=0 line 
+        let zhLine = d3.line()
+          .x(d => xScale(xAccessor(d)))
+          .y(d => yScale(yAccessor(d)));
+        const containerZH = container
+          .append("g")
+          .attr("id", "line-zero-dh");
+        containerZH.append("path")
+          .attr("d", eline(zHLineObject))
+          .attr("fill", "none")
+          .attr("stroke", "gray") 
+          .attr("stroke-dasharray", "6 4")
+          .attr("stroke-width", 3)
+          .attr("vector-effect", "non-scaling-stroke")        
+          .style("opacity", 0.3);
+        containerZH.append("svg:title")  
+          .text("ΔH = 0  line");
+        containerZH.append("text")
+          .attr('text-anchor', 'middle')
+          .style("opacity", 0.3)
+          .style("font-size", "25px")
+          .classed('rotation', true)
+          .attr("transform", "translate(" + xScale(4) + "," + yScale(-17) + ") rotate(-90)")
+          .text("Enthalpy opposed ⟱");  
+
+        // ΔG (Kd) iso-line Micro 
+        const containerIsoKdMicro = container
+          .append("g")
+          .attr("id", "iso-binding");
+        let microLine = d3.line()
+          .x(d => xScale(xAccessor(d)))
+          .y(d => yScale(yAccessor(d)));
+        let microLineText = "<tspan style=\"font-style:italic\">K</tspan><tspan style=\"font-size:65%;baseline-shift:sub\">d</tspan> = 1 µM (Δ<tspan style=\"font-style:italic\">G</tspan> = -35.6 kJ/mol)";  
+        containerIsoKdMicro.append("path")
+          .attr("d", microLine(microLineObject))
+          .attr("fill", "none")
+          .attr("stroke", "black") 
+          .attr("stroke-width", 2)
+          .attr("vector-effect", "non-scaling-stroke")        
+          .style("opacity", 0.3);
+        containerIsoKdMicro.append("text")
+          .attr('text-anchor', 'middle')
+          .style("opacity", 0.3)
+          .style("font-size", "15px")
+          .classed('rotation', true)
+          .attr("transform", "translate(" + xScale(-56) + "," + yScale(21) + ") rotate(45)")
+          .html(microLineText);  
+        containerIsoKdMicro.append("svg:title")  
+            .text(removeHTMLTags(microLineText));  
+
+        // ΔG (Kd) iso-line Nano 
+        const containerIsoKdNano = container
+          .append("g")
+          .attr("id", "iso-binding");
+        let nanoLine = d3.line()
+          .x(d => xScale(xAccessor(d)))
+          .y(d => yScale(yAccessor(d)));
+        let nanoLineText = "<tspan style=\"font-style:italic\">K</tspan><tspan style=\"font-size:65%;baseline-shift:sub\">d</tspan> = 1 nM (Δ<tspan style=\"font-style:italic\">G</tspan> = -53.4 kJ/mol)";
+          containerIsoKdNano.append("path")
+          .attr("d", nanoLine(nanoLineObject))
+          .attr("fill", "none")
+          .attr("stroke", "black") 
+          .attr("stroke-width", 2)
+          .attr("vector-effect", "non-scaling-stroke")        
+          .style("opacity", 0.3);
+        containerIsoKdNano.append("text")
+          .attr('text-anchor', 'middle')
+          .style("opacity", 0.3)
+          .style("font-size", "15px")
+          .classed('rotation', true)
+          .attr("transform", "translate(" + xScale(-74) + "," + yScale(21) + ") rotate(45)")
+          .html(nanoLineText);  
+        containerIsoKdNano.append("svg:title")  
+          .text(removeHTMLTags(nanoLineText));          
+
+        // ΔG (Kd) iso-line Pico 
+        const containerIsoKdPico = container
+          .append("g")
+          .attr("id", "iso-binding");
+        let picoLine = d3.line()
+          .x(d => xScale(xAccessor(d)))
+          .y(d => yScale(yAccessor(d)));
+        let picoLineText = "<tspan style=\"font-style:italic\">K</tspan><tspan style=\"font-size:65%;baseline-shift:sub\">d</tspan> = 1 pM (Δ<tspan style=\"font-style:italic\">G</tspan> = -71.3 kJ/mol)";    
+        containerIsoKdPico.append("path")
+          .attr("d", picoLine(picoLineObject))
+          .attr("fill", "none")
+          .attr("stroke", "black") 
+          .attr("stroke-width", 2)
+          .attr("vector-effect", "non-scaling-stroke")        
+          .style("opacity", 0.3);
+        containerIsoKdPico.append("text")
+          .attr('text-anchor', 'middle')
+          .style("opacity", 0.3)
+          .style("font-size", "15px")
+          .classed('rotation', true)
+          .attr("transform", "translate(" + xScale(-79) + "," + yScale(5) + ") rotate(45)")
+          .html(picoLineText); 
+        containerIsoKdPico.append("svg:title")  
+          .text(removeHTMLTags(picoLineText));           
+
+        // ΔG info line  
+        const containerDGIL = container.append("g")
+          .attr("id", "dg-info-arrow");
+        containerDGIL.append("path")
+          .attr("d", d3.line()([[xScale(-80), yScale(-50)], [xScale(-60), yScale(-30)]]))
+          .attr('stroke', 'black')
+          .attr("stroke-width", 2)
+          .style("opacity", 0.3);  
+        containerDGIL.append("path")
+          .attr("d", d3.line()([[xScale(-63), yScale(-31)], [xScale(-60), yScale(-30)], [xScale(-61), yScale(-33)]]))
+          .attr("stroke", "black")
+          .attr("stroke-width", 2)
+          .style("opacity", 0.3)
+          .attr("fill", "none");    
+        containerDGIL.append("text")
+          .attr('text-anchor', 'middle')
+          .style("opacity", 0.3)
+          .style("font-size", "25px")
+          .classed('rotation', true)
+          .attr("transform", "translate(" + xScale(-71) + "," + yScale(-39) + ") rotate(-45)")
+          .html("Δ<tspan style=\"font-style:italic\">G</tspan>");  
+
+        // Min and max values lines 
+        const contMMX = container
+          .append("g")
+          .attr("id", "min-max-x");      
+        const contMMY = container
+          .append("g")
+          .attr("id", "min-max-y");    
+        const contMMZ = container
+          .append("g")
+          .attr("id", "min-max-z");    
+        // Standard deviation bars
+        const contSigX = container
+          .append("g")
+          .attr("id", "sigma-x");
+        const contSigY = container
+          .append("g")
+          .attr("id", "sigma-y");
+        const contSigZ = container
+          .append("g")
+          .attr("id", "sigma-z");
+        if (showErrBars)  {                                           // Switching
+          contMMX
+            .selectAll("line")
+            .data(dataset)
+            .join("line")
+            .attr("stroke", "black") 
+            .attr("stroke-width", 1)
+            .attr("vector-effect", "non-scaling-stroke")
+            .attr("x1", function(d) {return xScale(d.xMax)})
+            .attr("y1", function(d) {return yScale(d.y)})
+            .attr("x2", function(d) {return xScale(d.xMin)})
+            .attr("y2", function(d) {return yScale(d.y)})
+            .style("cursor", "pointer")
+            .attr("onclick", function(d) {return "showDatapointInfo(\"" + d.mdidx + "\")"});
+          contMMY
+            .selectAll("line")
+            .data(dataset)
+            .join("line")
+            .attr("stroke", "black") 
+            .attr("stroke-width", 1)
+            .attr("vector-effect", "non-scaling-stroke")        
+            .attr("x1", function(d) {return xScale(d.x)})
+            .attr("y1", function(d) {return yScale(d.yMax)})
+            .attr("x2", function(d) {return xScale(d.x)})
+            .attr("y2", function(d) {return yScale(d.yMin)})
+            .style("cursor", "pointer")
+            .attr("onclick", function(d) {return "showDatapointInfo(\"" + d.mdidx + "\")"});
+          contMMZ
+            .selectAll("line")
+            .data(dataset)
+            .join("line")
+            .attr("stroke", "black") 
+            .attr("stroke-width", 1)
+            .attr("vector-effect", "non-scaling-stroke")        
+            .attr("x1", function(d) {return xScale(d.x + 0.7071 * (d.zMax - d.z))})
+            .attr("y1", function(d) {return yScale(d.y + 0.7071 * (d.zMax - d.z))})
+            .attr("x2", function(d) {return xScale(d.x - 0.7071 * (d.z - d.zMin))})
+            .attr("y2", function(d) {return yScale(d.y - 0.7071 * (d.z - d.zMin))})
+            .style("cursor", "pointer")
+            .attr("onclick", function(d) {return "showDatapointInfo(\"" + d.mdidx + "\")"});
+          contSigX
+            .selectAll("line")
+            .data(dataset)
+            .join("line")
+            .attr("stroke", "SeaGreen") 
+            .attr("stroke-width", 5)
+            .attr("opacity", 0.3)
+            .attr("vector-effect", "non-scaling-stroke")        
+            .attr("x1", function(d) {return xScale(d.x - d.xSig)})
+            .attr("y1", function(d) {return yScale(d.y)})
+            .attr("x2", function(d) {return xScale(d.x + d.xSig)})
+            .attr("y2", function(d) {return yScale(d.y)})
+            .style("cursor", "pointer")
+            .attr("onclick", function(d) {return "showDatapointInfo(\"" + d.mdidx + "\")"});
+          contSigY
+            .selectAll("line")
+            .data(dataset)
+            .join("line")
+            .attr("stroke", "SeaGreen") 
+            .attr("stroke-width", 5)
+            .attr("opacity", 0.3)
+            .attr("vector-effect", "non-scaling-stroke")        
+            .attr("x1", function(d) {return xScale(d.x)})
+            .attr("y1", function(d) {return yScale(d.y - d.ySig)})
+            .attr("x2", function(d) {return xScale(d.x)})
+            .attr("y2", function(d) {return yScale(d.y + d.ySig)})
+            .style("cursor", "pointer")
+            .attr("onclick", function(d) {return "showDatapointInfo(\"" + d.mdidx + "\")"});
+          contSigZ
+            .selectAll("line")
+            .data(dataset)
+            .join("line")
+            .attr("stroke", "SeaGreen") 
+            .attr("stroke-width", 5)
+            .attr("opacity", 0.3)
+            .attr("vector-effect", "non-scaling-stroke")        
+            .attr("x1", function(d) {return xScale(d.x + 0.7071 * (d.zSig))})
+            .attr("y1", function(d) {return yScale(d.y + 0.7071 * (d.zSig))})
+            .attr("x2", function(d) {return xScale(d.x - 0.7071 * (d.zSig))})
+            .attr("y2", function(d) {return yScale(d.y - 0.7071 * (d.zSig))})
+            .style("cursor", "pointer")
+            .attr("onclick", function(d) {return "showDatapointInfo(\"" + d.mdidx + "\")"});          
+        }
+    
+        // Data points
+        const circlesDP = container
+          .selectAll("circle")
+          .data(dataset)
+          .join("circle")
+          .attr("stroke", "olive")
+          .style("fill", function(d) {return d.color;})
+          .style("fill-opacity", .8)
+          .style("cursor", "pointer")
+          .attr("r", circleNormalSize)
+          .attr("selected", 0)
+          .attr("cx", d => xScale(xAccessor(d)))
+          .attr("cy", d => yScale(yAccessor(d)))
+          .attr("id", function(d) {return ("dp-" + d.mdidx)})
+          .attr("onclick", function(d) {return "showDatapointInfo(\"" + d.mdidx + "\")"});
+        // SVG titles - data points tooltips
+        container.selectAll("circle")
+          .append("svg:title")  
+          .text(function(d) {return d.tooltip});  
+
+        const GraphBorderLeft = container
+          .append("rect")
+          .attr("x", -dimensions.margin.left)
+          .attr("y", -dimensions.margin.top)
+          .attr("width", dimensions.margin.left)
+          .attr("height", dimensions.height)
+          .attr("fill", "White")
+          .attr("opacity", 1);  
+        const GraphBorderTop = container
+          .append("rect")
+          .attr("x", 0)
+          .attr("y", -dimensions.margin.top)
+          .attr("width", dimensions.width - dimensions.margin.left)
+          .attr("height", dimensions.margin.top - 15)
+          .attr("fill", "White")
+          .attr("opacity", 1);  
+        const GraphBorderBottom = container
+          .append("rect")
+          .attr("x", 0)
+          .attr("y", dimensions.height - dimensions.margin.bottom - dimensions.margin.top)
+          .attr("width", dimensions.width - dimensions.margin.left)
+          .attr("height", dimensions.margin.bottom)
+          .attr("fill", "White")
+          .attr("opacity", 1);  
+        const GraphBorderRight = container
+          .append("rect")
+          .attr("x", dimensions.width - dimensions.margin.right - dimensions.margin.right + 10)
+          .attr("y", -dimensions.margin.top)
+          .attr("width", dimensions.margin.right)
+          .attr("height", dimensions.height)
+          .attr("fill", "White")
+          .attr("opacity", 1);  
+
+        const xAxis = d3.axisBottom(xScale)
+        const xAxisGroup = container
+          .append('g')
+          .attr("id", "x-axis-group")
+          .call(xAxis)
+          .classed('axis', true) 
+          .style('transform', `translateY(${dimensions.containerHeight}px)`)
+          .style("font-size", "14px");
+        xAxisGroup.append('text')
+          .attr('x', dimensions.containerWidth / 2)
+          .attr('y', dimensions.margin.bottom -10)
+          .attr('fill', 'black')
+          .html(xAxisTitle) 
+          .style('font-weight', 'bold')
+          .style('text-anchor', 'middle')  
+          .style("font-size", "16px");
+        
+        const yAxis = d3.axisLeft(yScale)
+        const yAxisGroup = container
+          .append('g')
+          .attr("id", "y-axis-group")
+          .call(yAxis)  
+          .classed('axis', true)  
+          .style("font-size", "14px");        
+        yAxisGroup.append('text')
+          .attr('x', -dimensions.containerHeight / 2)
+          .attr('y', -dimensions.margin.left + 15)
+          .attr('fill', 'black')
+          .html(yAxisTitle) 
+          .style('transform', 'rotate(270deg)')
+          .style('font-weight', 'bold')
+          .style('text-anchor', 'middle')  
+          .style("font-size", "16px");
+
+          // Info about graph
+        let infoDP = document.getElementById("count-dp");
+        infoDP.innerHTML = graphData.length;
+
+        // Zoom function group
+        let zoom = d3.zoom()
+          .scaleExtent([1, 200])
+          .extent([[dimensions.margin.left, 0], [dimensions.width - dimensions.margin.right, dimensions.height]])
+          .translateExtent([[dimensions.margin.left, 0 ], [dimensions.width - dimensions.margin.right, dimensions.height]])
+          .on('zoom', handleZoom);
+        function handleZoom(event) {
+          let d3Transform;
+          d3Transform = event.transform;
+          transformParameters = d3Transform;
+          xAxisGroup.call(xAxis.scale(d3Transform.rescaleX(xScale)));
+          yAxisGroup.call(yAxis.scale(d3Transform.rescaleY(yScale)));
+          circlesDP.attr('transform', d3Transform);
+          circlesDP.attr("transform", d3Transform).attr("r", circleNormalSize / transformParameters.k)
+          circlesDP.attr('vector-effect','non-scaling-stroke');
+          contMMX.attr('transform', d3Transform);
+          contMMY.attr('transform', d3Transform);
+          contMMZ.attr('transform', d3Transform);
+          contSigX.attr('transform', d3Transform);
+          contSigY.attr('transform', d3Transform);
+          contSigZ.attr('transform', d3Transform);
+          containerEq.attr('transform', d3Transform);
+          containerZTS.attr('transform', d3Transform);
+          containerZH.attr('transform', d3Transform);
+          containerIsoKdMicro.attr('transform', d3Transform);
+          containerIsoKdNano.attr('transform', d3Transform);
+          containerIsoKdPico.attr('transform', d3Transform);        
+          if (selectedDataPoint) { selectedDataPoint.setAttribute("r", circleSelectedSize / transformParameters.k); };
+          [].forEach.call(selectedURLDP, function setSize(item) { item.setAttribute("r", circleSelectedSize / transformParameters.k); });
+        }
+        svg.call(zoom);
+
+        showDataSetInfo(allDataPointsStatistics(graphData));
+        
+        // Start zoom
+        let initTransform = d3.zoomIdentity
+          .translate(transformParameters.x, transformParameters.y)
+          .scale(transformParameters.k);
+        svg.call(zoom.transform, initTransform);      
+        
+        clearDPInfo();
+
+        // SVG output for save
+        let svgElem = svg.node();
+        svgElem.setAttribute("title", "Comparison of the methods graph");
+        svgElem.setAttribute("version", 1.1); 
+        svgElem.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        let svgB = svgElem.parentNode.innerHTML;
+        return svgB;
+      }
+
+      function allDataPointsStatistics(lrData) {                          // Calculate correlation parameters of the actual data set
+        let arrayX = [];
+        let arrayY = [];
+        let arrayG = [];
+        for (let i = 0; i < lrData.length; i++) {
+          arrayX.push(lrData[i].x);
+          arrayY.push(lrData[i].y);
+          arrayG.push(lrData[i].z);
+        }
+        let minX, minY, minG, maxX, maxY, maxG;
+        if (lrData.length > 1) {
+          minX = min(arrayX);
+          maxX = max(arrayX);
+          minY = min(arrayY);
+          maxY = max(arrayY);
+          minG = min(arrayG);
+          maxG = max(arrayG);
+        }
+        else if (lrData.length === 1) {
+          minX = lrData[0].x;
+          maxX = lrData[0].x;
+          minY = lrData[0].y;
+          maxY = lrData[0].y;
+          minG = lrData[0].z;
+          maxG = lrData[0].z;
+        }
+        else {
+          minX = 0;
+          maxX = 0;
+          minY = 0;
+          maxY = 0;        
+          minG = 0;
+          maxG = 0;        
+        }
+        let adpStats = {
+          minX: minX,
+          minY: minY,
+          minG: minG,
+          maxX: maxX,
+          maxY: maxY,
+          maxG: maxG
+        }
+        return adpStats;
+      }
+
+      function sleep(ms) {                                      // Time delay
+        return new Promise(resolve => setTimeout(resolve, ms));
+      }
+
+      function graphRedraw() {                                  // Redraw main graph
+        document.getElementById("chart").innerHTML = "";
+        svgBlob = graph();
+        listURLCompounds();
+      }
+
+      function graphRescale() {
+        transformParameters = {k: 1, x: 0, y: 0};
+        graphRedraw();
+      }
+
+      function selectChartData() {                  // Select actual data from loaded database table and put it to graphData array
+        graphData = [];
+
+        for (let i = 0; i < methodsData.length; i++) {
+          let fromItem = methodsData[i];
+          let xSuffID = getParameters("dbh", "itc").parameter;
+          let xSourceSuff = getParameters("dbh", "itc").suffix;
+          let ySuffID = getParameters("dbg", dgSource).parameter;
+          let ySourceSuff = getParameters("dbg", dgSource).suffix;
+          let idX = fromItem["ids_" + xSuffID];
+          let idY = fromItem["ids_" + ySuffID];        
+          let color;
+          let isTemperatures = ((temperatures[0] && (fromItem["temperature"] === "25")) 
+                            || (temperatures[1] && (fromItem["temperature"] === "37")));
+          let isInCompoundIDList;
+          if (fromItem[ySourceSuff]) {
+            let cName = fromItem["name"];
+            let cID;        // Use because of unpredictable JSON formatting by RestfulDB
+            if (isObject(fromItem["compound_id"])) { cID = fromItem.compound_id.id }
+            else { cID = fromItem["compound_id"]};
+            let tAvg = fromItem["temperature"];
+            let xVal = fromItem[xSourceSuff];
+            let yVal = fromItem[ySourceSuff] - fromItem[xSourceSuff];
+            let zVal = fromItem[ySourceSuff];
+            let minX = fromItem["min_" + xSourceSuff];
+            let minY = fromItem["min_" + ySourceSuff] - fromItem["max_" + xSourceSuff];
+            let minZ = fromItem["min_" + ySourceSuff];
+            let maxX = fromItem["max_" + xSourceSuff];
+            let maxY = fromItem["max_" + ySourceSuff] - fromItem["min_" + xSourceSuff];
+            let maxZ = fromItem["max_" + ySourceSuff];
+            let sigX = fromItem["sig_" + xSourceSuff];
+            let sigY = Math.sqrt(Math.pow(fromItem["sig_" + xSourceSuff], 2) + Math.pow(fromItem["sig_" + ySourceSuff], 2));
+            let sigZ = fromItem["sig_" + ySourceSuff];
+            let visible = false;
+            let grp; 
+            if (fromItem["protein_group"]) {grp = fromItem["protein_group"]}
+            else {grp = "other"};
+            if (compoundURLList) { isInCompoundIDList = compoundURLList.includes(cID) || !swOnlyURLCmpds; }
+            else { isInCompoundIDList = true };                           
+            for (let i = 0; i < proteinSelect.length; i++) {
+              if (proteinGroups[i] == grp) {
+                if (proteinSelect[i] === 1 ) {visible = true}
+                else {visible = false};
+              }
+            }
+            if (xVal && yVal && visible && isTemperatures && isInCompoundIDList) {  // Filters row  
+              let filterCondition = (cmpdFilterText.length === 0) || (cName.toLowerCase().includes(cmpdFilterText.toLowerCase()));
+              if (filterCondition) {                                      // Filters row by compound name fragment
+                let color; 
+                let xx;
+                xx = Math.round((fromItem[ySourceSuff] + 71) / 6);
+                if (colorBy === "binding") {
+                  if (xx < 0) {color = colorDPBinding[0]}
+                  else if (xx > 8) {color = colorDPBinding[8]}
+                  else {color = colorDPBinding[xx]};
+                }
+                else if (colorBy === "protein-group") {
+                  color = colorDPProtein[17];
+                  for (let i = 0; i < proteinGroups.length; i++) {
+                    if (fromItem.protein_group === proteinGroups[i]) {
+                      color = colorDPProtein[i];
+                    }
+                  } 
+                }
+                let dataPoint = {
+                  id: fromItem.id,
+                  cmpdid: cID,
+                  mdidx: i,
+                  x: xVal,
+                  y: yVal,
+                  z: zVal,
+                  xMin: minX,
+                  yMin: minY,
+                  zMin: minZ,
+                  xMax: maxX,
+                  yMax: maxY,
+                  zMax: maxZ,
+                  xSig: sigX,
+                  ySig: sigY,
+                  zSig: sigZ,
+                  tooltip: "Compound:  " + fromItem.name + "\nProtein group:  " + fromItem.protein_group + 
+                    "\nT:  " + fromItem.temperature + " °C\n  ΔH:  " + xVal.toFixed(2) + " kJ/mol\n  ΔG:  " + 
+                    zVal.toFixed(2) + " kJ/mol\n-TΔS:  " + yVal.toFixed(2) + " kJ/mol\nClick for more info",
+                  color: color  
+                }
+                graphData.push(dataPoint);
+              }
+            }
+          }
+        }
+      }
+    
+      function valueAndUnits(value, units) {
+        let resultString = "";
+        if (units === "M") {
+          resultString += Math.pow(10, value);
+          resultString += units;
+        }
+        else if (units === "kJ/mol") {
+          resultString += "";
+        }
+        
+        return resultString;
+      }
+
+      function isObject(value) {
+        if (value === null) { return false;}
+        return ( (typeof value === 'function') || (typeof value === 'object') );
+      }
+
+      function markCmpd(cmpdID) {                               // Mark all data points of the particular compound
+        if (selectedURLDP.length > 0) {
+          for (let i = 0; i < selectedURLDP.length; i++) {
+            if (selectedURLDP[i] != selectedDataPoint) {
+              selectedURLDP[i].style.stroke = "olive";
+              selectedURLDP[i].style.strokeWidth = 1;
+              selectedURLDP[i].setAttribute("r", circleNormalSize / transformParameters.k);
+              selectedURLDP[i].setAttribute("selected", 0);
+            }  
+          };
+          selectedURLDP = [];
+        }  
+        for (i = 0; i < graphData.length; i++) {
+          if (graphData[i].cmpdid == cmpdID) { 
+            let dpid = "dp-" + graphData[i].mdidx;
+            let seldp = document.getElementById(dpid);
+            if (seldp != selectedDataPoint) {
+              seldp.style.stroke = "lime";
+              seldp.style.strokeWidth = 3;
+              seldp.setAttribute("r", circleSelectedSize / transformParameters.k);
+              seldp.setAttribute("selected", 1);
+            }
+            selectedURLDP.push(seldp);
+          };
+        }
+        let opts = document.getElementsByTagName("option");
+        [].forEach.call(opts, function setClass(item) { item.setAttribute("class", "") });
+        let opt = document.getElementById("sel-url-" + cmpdID);
+        opt.setAttribute("class", "option-selected");
+      }
+
+      function showDatapointInfo(idx) {                         // Show explicit information of the selected data point
+        let md = methodsData[idx];
+        let units = "kJ/mol";
+        function methodStatsString(parameter, dgSource) {
+          let string = "";
+          let paramSuffix = getParameters(parameter, dgSource).suffix;
+          let correction = 0;
+          let minValue;
+          let maxValue;
+          let sigma;
+          if (eval("md." + paramSuffix)) {
+            let experiments = eval("md.ids_" + dgSource).split(" ");
+            let expPathString = url_experiments + dgSource;
+            expPathString += "?filter=(";
+            expPathString += "id="
+            expPathString += experiments[0];
+            if (experiments.length > 1) {
+              for (let i = 1; i < experiments.length; i++) {
+                expPathString += " OR id=";
+                expPathString += experiments[i];
+              }
+            }  
+            expPathString += ")";
+            let parameterTitle = getParameters(parameter, dgSource).title;
+            if (parameter === "tds") { correction = md.dbh_int_itc; }
+              string += "<strong><span style=\"color: purple\">";
+              string += parameterTitle;
+              string += ":&nbsp;&nbsp;</span>"; 
+              string += (eval("md." + paramSuffix) - correction).toFixed(1); 
+              string += " ";
+              string += units;
+              string += " </strong> ";
+              if (parameter === "dbg") {
+                let kd = Math.pow(Math.E, ((eval("md." + paramSuffix) * 1000) / (8.31446 * (eval(md.temperature) + 273.15)))).toExponential(2);
+                string += "(<strong><span style=\"color: purple\">K<sub>d,int</sub>: </span>";
+                string += kd;
+                string += "M </strong>)";
+            }
+            if ((parameter === "tds")) {
+              minValue = (eval("md.min_" + paramSuffix) - md.max_dbh_int_itc).toFixed(1);
+              maxValue = (eval("md.max_" + paramSuffix) - md.min_dbh_int_itc).toFixed(1);
+              sigma = Math.sqrt(Math.pow(eval("md.sig_" + paramSuffix), 2) + Math.pow(md.sig_dbh_int_itc, 2)).toFixed(2);
+            }
+            else {
+              minValue = (eval("md.min_" + paramSuffix) - correction).toFixed(1);
+              maxValue = (eval("md.max_" + paramSuffix) - correction).toFixed(1);
+              sigma = eval("md.sig_" + paramSuffix).toFixed(2);
+            };         
+            string += "</br>";
+            string += "{ ";
+            string += "<a title='List of the ";
+            string += dgSource.toUpperCase();
+            string += " experiments in the database' target='_blank' href='";
+            string += expPathString;
+            string += "'>"; 
+            string += "N:";
+            string += eval("md.n_" + dgSource);
+            string += "</a>";            
+            if (eval("md.n_" + dgSource) > 1) {
+              string += ";  min: ";
+              string += minValue;
+              string += "; ";
+              string += "  max: ";
+              string += maxValue;
+              string += ";  ";
+              string += " σ: ";
+              string += sigma;
+            }  
+            string += " }";       
+            string += "</br>";            
+          }  
+          return string;
+        } 
+
+        let newDP = document.getElementById("dp-" + idx);
+        if (newDP != selectedDataPoint) {
+          newDP.style.stroke = "cyan";
+          newDP.style.strokeWidth = 3;
+          newDP.setAttribute("r", circleSelectedSize / transformParameters.k);
+          newDP.setAttribute("selected", 1);
+          if (selectedDataPoint) {
+            selectedDataPoint.style.stroke = "olive";
+            selectedDataPoint.style.strokeWidth = 1;
+            selectedDataPoint.setAttribute("r", circleNormalSize / transformParameters.k);
+            selectedDataPoint.setAttribute("selected", 0);
+          }
+          selectedDataPoint = newDP;
+
+          let info = document.getElementById("cmpd-info-text");
+          let table = getParameters("dbg", "itc").db_table;
+          let temper = md.temperature;
+          let units = getParameters("dbg", "itc").units;
+          if (units === "log10(M)") { units = "M"; };
+          
+          let cmpdID;             // Use because of unpredictable JSON formatting by RestfulDB
+          if (isObject(md.compound_id)) { cmpdID = md.compound_id.id }
+          else { cmpdID = md.compound_id };
+
+          let infoText = "";      // Construct info text
+          infoText += "DB item ID: <strong>"; 
+          infoText += "<a href=\"";
+          infoText += url_analysis;
+          infoText += "/";
+          infoText += table;
+          infoText += "/";
+          infoText += md.id;
+          infoText += "\" target=\"_blank\">";
+          infoText += md.id; 
+          infoText += "</a>";
+          infoText += "</strong></br>";
+          if ("public" in md) {infoText += "Public: <strong>"; infoText += md.public; infoText += "</strong></br>";} 
+          infoText += "Cmpnd name: <strong>"; 
+          infoText += md.name; 
+          infoText += "</strong>&nbsp;&nbsp;&nbsp;<a href=\""
+          infoText += url_data;
+          infoText += "/compound/";
+          infoText += cmpdID;
+          infoText += "\" target=\"_blank\"";
+          infoText += " title=\"Click to open in database `compound` table (RestfulDB)\">";
+          infoText += "<img src=\"/site-images/icon_db_table_16x16.png\">"
+          infoText += "</a>";
+          infoText += "&nbsp;&nbsp;&nbsp;<a href=\"";
+          infoText += url_plbd_tools;
+          infoText += "/cb.html?compounds=[";
+          infoText += cmpdID;
+          infoText +=  "]\" target=\"_blank\"";
+          infoText += " title=\"Click to open in `Compound browser` tool (PLBD-Tools)\">";
+          infoText += "<img src=\"/site-images/icon_graph_16x16.png\"></a>";
+          infoText += "</br>";
+          infoText += "Protein group: <strong>"; infoText += md.protein_group; infoText += "</strong></br>";
+          infoText += "Protein names: <strong><span title=\"";
+          infoText += md.protein_names;
+          infoText += "\">"; 
+          infoText += md.protein_names; 
+          infoText += "</span></strong></br>";
+          infoText += "Temperature: <strong>"; infoText += temper; infoText += "°C\n</strong></br>";
+          infoText += "<div class=\"text-card\">";  
+          infoText += methodStatsString("dbh", "itc");
+          if (dgSource === "itc") {infoText += "<div class=\"\">";}
+          else if (dgSource === "tsa") {infoText += "<div class=\"ghost-view\">";}
+          infoText += methodStatsString("dbg", "itc");      
+          infoText += methodStatsString("tds", "itc");  
+          infoText += "</div>";
+          infoText += "</div>";
+          infoText += "<div class=\"text-card\">"; 
+          if (dgSource === "itc") {infoText += "<div class=\"ghost-view\">";}
+          else if (dgSource === "tsa") {infoText += "<div class=\"\">";}
+          infoText += methodStatsString("tds", "tsa");
+          infoText += methodStatsString("dbg", "tsa");
+          infoText += "</div>";    
+          infoText += "</div>";            
+          info.innerHTML = infoText; 
+          showFormula(md.smiles, md.name + " - - " + md.protein_group);        
+        }
+
+        else {                              // Actually, mouse click on selected data point 
+          selectedDataPoint.style.stroke = "olive";
+          selectedDataPoint.style.strokeWidth = 1;
+          selectedDataPoint.setAttribute("r", circleNormalSize / transformParameters.k);
+          selectedDataPoint.setAttribute("selected", 0);
+          selectedDataPoint = null;
+          clearDPInfo();
+        }
+
+      }
+
+      function showDataSetInfo(lrObj) {                         // Show explicit information about the current data set in graph 
+        let elemY = document.getElementById("y-axis-range");
+        let elemX = document.getElementById("x-axis-range");
+        let elemG = document.getElementById("g-range");
+        elemY.innerHTML = "";
+        elemX.innerHTML = "";
+        elemG.innerHTML = "";
+        let rangeY = "<strong>Range ";
+        rangeY += "-<i>T</i>Δ<i>S</i><sub>intr</sub>";
+        rangeY += ":</strong> "
+        rangeY += lrObj.minY.toFixed(2);
+        if (graphData.length > 1) {
+          rangeY += " to "; 
+          rangeY += lrObj.maxY.toFixed(2);
+        }          
+        rangeY += " kJ/mol";
+        let rangeX = "<strong>Range ";
+        rangeX += "Δ<i>H</i><sub>intr</sub>";
+        rangeX += ":</strong> "
+        rangeX += lrObj.minX.toFixed(2);
+        if (graphData.length > 1) {
+          rangeX += " to "; 
+          rangeX += lrObj.maxX.toFixed(2);
+        }          
+        rangeX += " kJ/mol";
+        let rangeG = "<strong>Range ";
+        rangeG += "Δ<i>G</i><sub>intr</sub>";
+        rangeG += ":</strong> "
+        rangeG += lrObj.minG.toFixed(2);
+        if (graphData.length > 1) {
+          rangeG += " to "; 
+          rangeG += lrObj.maxG.toFixed(2);
+        }          
+        rangeG += " kJ/mol";
+        if (graphData.length > 0) {
+          elemY.innerHTML = rangeY;
+          elemX.innerHTML = rangeX;
+          elemG.innerHTML = rangeG
+        }
+      }
+    
+      function saveChart() {                                    // Download main graph as SVG file
+        try {
+            let isFileSaverSupported = !!new Blob();
+        } catch (e) {
+            alert("blob not supported");
+        }
+        let blob = new Blob([svgBlob], {type: "image/svg+xml"});
+        let fileName = "chart-enth-entr.svg";
+        saveAs(blob, fileName);
+      }
+
+      function setColorBy(by) {                                 // Sets circle colors in legend card and the graph svg
+        colorBy = by;
+        selectChartData(dgSource);
+        graphRedraw();
+        setColorLegends();
+      } 
+
+      function setColorLegends() {                              // Sets legend circle color by selected manner
+        for (let i = 0; i < proteinNames.length; i++) {
+          let clElement = document.getElementById("clr-legend-" + proteinNames[i]);
+          let cspElement = document.getElementById("spg-" + proteinNames[i]);
+          if (colorBy === "protein-group") {
+            clElement.setAttribute("style", "background: " + colorDPProtein[i] + ";");
+            cspElement.setAttribute("title", "Colorized by protein group");
+          } 
+          else if (colorBy === "binding") {
+            clElement.setAttribute("style", "background-image: linear-gradient(to top right, red, white, blue);");
+            cspElement.setAttribute("title", "Colorized by binding strength\nRed color means strong binding");
+          }
+        }
+      } 
+
+      function setFDScale() {
+        let cbFScale = document.getElementById("fixed-scale");
+        if (cbFScale.checked) {
+          fixedScale = true;
+        }
+        else {
+          fixedScale = false;
+        }
+        graphRedraw();
+      }
+
+      function setFDSize() {
+        let cbFSize = document.getElementById("fixed-size");
+        if (cbFSize.checked) {
+          fixedSize = true;
+        }
+        else {
+          fixedSize = false;
+        }
+        graphResize();
+      }
+
+      function setShowErrors() {
+        let cbShowDPErrors = document.getElementById("dp-errors");
+        if (cbShowDPErrors.checked) {
+          showErrBars = true;
+        }
+        else {
+          showErrBars = false;
+        }
+        graphRedraw();
+      }
+    
+      function loadAllTables() {
+        methodsData = [];
+        distinctTables.forEach(OpenJsonUrl);
+      }
+
+      function filterCmpndText(event) {
+        if (event.key === "Enter") {
+          filterCompound();
+        }
+        else {
+          let element = document.getElementById("contains");
+          cmpdFilterText = element.value;
+        };
+      }
+
+      function clearContainsText() {
+        let element = document.getElementById("contains");
+        element.value = "";
+        cmpdFilterText = "";
+      }
+
+      function filterCompound() {
+        let element = document.getElementById("contains");
+        cmpdFilterText = element.value;
+        selectChartData();
+        graphRedraw();
+      }
+      
+      function setDGSource(method) {
+        dgSource = method;
+        selectChartData();
+        graphRedraw();
+        setColorLegends();
+      }
+
+      function setTemperatures(t) {                           // Sets current represented proteins
+        if (t==="25") {
+          let cb = document.getElementById("temp-25");
+          if (cb.checked === true ) {temperatures[0] = 1}
+          else {temperatures[0] = 0};
+        }
+        else if (t==="37") {
+          let cb = document.getElementById("temp-37");
+          if (cb.checked === true ) {temperatures[1] = 1}
+          else {temperatures[1] = 0};
+        }  
+        selectChartData();
+        graphRedraw();     
+      }
+    
+      function setLogoLinks() {
+        document.getElementById("link-plbd").setAttribute("href", url_plbd);
+        document.getElementById("link-plbd-tools").setAttribute("href", url_plbd_tools);
+      }
+
+      function url_par_construct(dataFormatString) {                        // Construct URL parameters string
+        let nameContains = document.getElementById("contains").value;
+        let isFilter = false;
+        let filterItems = [];
+        let rowNumber = 99999;
+        let rowOffset = 0;              
+        if (dataFormatString === "html") { rowNumber = 100; }
+        let parameters = "?format=";
+        parameters += dataFormatString;
+        parameters += "&offset="; 
+        parameters += rowOffset; 
+        parameters += "&rows="; 
+        parameters += rowNumber;
+        if (nameContains) {                                                     // "`name` CONTAINS" filter
+          isFilter = true;
+          let fltr =  "(name CONTAINS \"";
+          fltr += nameContains; 
+          fltr += "\")";
+          filterItems.push(fltr);
+        }  
+        if (isFilter) {                                                         // `filter` parameter 
+          let fltr = "&filter=(";
+          for (let i = 0; i < filterItems.length; i++) {
+            if (i > 0) {
+              fltr += " AND ";
+            }
+            fltr += filterItems[i];
+          }
+          fltr += ")";
+          parameters += fltr;
+        }
+        if (compoundURLList) {                                                  // "id =" filter
+          let fltr =  "&filter=(";
+          for (let i = 0; i < compoundURLList.length; i++) {
+            if (i > 0) {
+              fltr += " OR ";
+            }
+            fltr += "( compound_id = \"";
+            fltr += compoundURLList[i];
+            fltr += "\")";
+          }
+          fltr += ")";
+          parameters += fltr;
+        }      
+        return parameters;
+      }
+      
+      function linksDownloadData() {                                        // Create data download links
+        let linksElement = document.getElementById("curr-data-links");
+        linksElement.innerHTML = "<strong>Load source:</strong>";
+        linksElement.setAttribute("title", "Download source PLBD table \nin file formats or \nseparate RestfulDB tab (html)")
+        dataDownloadFormatList.forEach( item => {
+          let linkContainer = document.createElement("span");
+          let linkDD = document.createElement("a");
+          let url = url_const + database + "/" + table + url_par_construct(item); 
+          let titleString;
+          switch (item) {
+            case "html":
+              linkDD.setAttribute("title", "Download source PLBD table in RestfulDB tab");
+              linkDD.innerHTML = "HTML";
+              break;
+            default:
+              linkDD.setAttribute("title", "Download source PLBD table in " + item + " format");
+              linkDD.innerHTML = item;
+          }
+          linkDD.setAttribute("href", url);
+          linkDD.setAttribute("target", "_blank");
+          linkContainer.innerHTML = "&nbsp;&nbsp;";
+          linkContainer.appendChild(linkDD);
+          linksElement.appendChild(linkContainer);
+        });
+        let viewLinksElement = document.getElementById("curr-view-download");
+        viewLinksElement.innerHTML = "<strong>Load view:</strong>&nbsp;&nbsp;";
+        viewLinksElement.setAttribute("title", "Download current graph data points");
+        let downCSV = document.createElement("span");
+        downCSV.setAttribute("onclick", "saveView(\"csv\")");
+        downCSV.classList.add("download-view");
+        downCSV.setAttribute("title", "Download current graph data points in CSV format");
+        downCSV.innerHTML = "csv";
+        viewLinksElement.appendChild(downCSV);
+        let downXLSX = document.createElement("span");
+        downXLSX.setAttribute("onclick", "saveView(\"xlsx\")");
+        downXLSX.classList.add("download-view");
+        downXLSX.setAttribute("title", "Download current graph data points in XLSX format");
+        downXLSX.innerHTML = "xlsx";
+        viewLinksElement.appendChild(downXLSX);
+      }
+
+      function saveView(format) {                                           // Save current graph points in defined format  
+
+        function csvString(source) {                                      // formatting CSV output string
+          let byteArray = "";
+          // Header row
+          outColumns.forEach((item, index, array) => { 
+            byteArray += item;
+            if (index < (array.length - 1)) { byteArray += ","; };
+          });
+          byteArray += "\n";
+          // Body rows
+          if (source && source.length > 0) {
+            for (let i = 0; i < source.length; i++) {
+              let graphDataPoint = source[i];
+              for (let j = 0; j < methodsData.length; j++) {
+                let mData = methodsData[j];
+                if (graphDataPoint.id === mData.id) {
+                  for (let k = 0; k < outColumns.length; k++) {
+                    let column = outColumns[k];
+                    let valueObj = getFieldValueFromMethodsData(mData, column);
+                    let value = valueObj ? valueObj.value : "";
+                    // Replace null/undefined with empty string
+                    if (value === null || value === undefined) {
+                      value = "";
+                    };
+                    // Wrap strings in quotes and escape inner quotes
+                    if (typeof value === "string") {
+                      value = '"' + value.replace(/"/g, '""') + '"';
+                    };
+                    byteArray += value;
+                    if (k < outColumns.length - 1) {
+                      byteArray += ",";
+                    };
+                  };
+                  byteArray += "\n";
+                };
+              };
+            };
+          };
+          return byteArray;
+        } 
+
+        function xlsxSave(source, fileName) { // saving XLSX file
+          let tabName = "eep-dgsource-" + dgSource;
+          let workbook = new ExcelJS.Workbook();
+          workbook.creator = "PLBD (https://plbd.org)";
+          workbook.modified = new Date();
+          let sheet = workbook.addWorksheet(tabName, { views: [{ state: 'frozen', ySplit: 1 }] });
+          let csv = csvString(graphData);
+          let rows = csv.split("\n");
+          for (let i = 0; i < rows.length; i++) {
+            let row = rows[i];
+            if (!row) continue;
+            let values = [];
+            let current = "";
+            let inQuotes = false;
+            for (let j = 0; j < row.length; j++) {
+              let char = row[j];
+              if (char === '"') {
+                if (inQuotes && row[j + 1] === '"') {
+                  // Escaped quote ""
+                  current += '"';
+                  j++;
+                } else {
+                  // Toggle quote mode
+                  inQuotes = !inQuotes;
+                }
+              } else if (char === "," && !inQuotes) {
+                // Column separator
+                values.push(current);
+                current = "";
+              } else {
+                current += char;
+              }
+            }
+            // Push last value
+            values.push(current);
+            sheet.addRow(values);
+          }
+          sheet.autoFilter = 'A1:BO1';
+          workbook.xlsx.writeBuffer().then(buffer => {
+            const blob = new Blob([buffer], {
+              type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+            });
+            saveAs(blob, fileName);
+          });
+        }
+
+        let outText = "Format not supported";
+        let fileName = "current-graph-dp-dgsource-" + dgSource;
+        switch (format) {
+          case "csv":
+            outText = csvString(graphData);
+            fileName += ".csv";
+            break;
+          case "xlsx":
+            fileName += ".xlsx";
+            break;
+          default:  
+        };
+        try {
+            let isFileSaverSupported = !!new Blob();
+        } catch (e) {
+            alert("blob not supported");
+        };
+
+        switch (format) {
+          case "csv":
+            let blob = new Blob([outText], {type: "text/plain;charset=utf-8"});
+            saveAs(blob, fileName);
+            break;
+          case "xlsx":
+            xlsxSave(graphData, fileName);
+          default:  
+        }
+
+      }
+
+      function getFieldValueFromMethodsData(source, fieldName) {       // Get field value in both raw or object cases          
+        let fieldValue = null;
+        let item = source[fieldName];
+        let outObject = {}; 
+        if (item != null) {
+          if (typeof item === "object") {
+            fieldValue = item.attributes["id"];
+            outObject = item.attributes;
+          }
+          else {
+            fieldValue = item;
+          }        
+        }
+        outObject.value = fieldValue;
+        return outObject;
+      } 
+
+    </script>
+  </head>
+
+  <body onresize="graphResize()">
+    <div class="content-container">
+      <div id="settings-div" class="leftcol">
+        <div>
+          <div>
+            <img src="site-images/logo_plbd-tools_eep_1.png" usemap="#workmap">
+            <map name="workmap">
+              <area id="link-plbd" shape="rect" coords="0,0,72,72" alt="plbd.org" target="_blank" title="Go to the main PLBD page">
+              <area id="link-plbd-tools" shape="rect" coords="72,0,210,72" alt="tools.plbd.org" target="_blank" title="Go to the PLBD-Tools index page">
+            </map>
+          </div>
+          <div id="settings-1" class="left-card">
+            <p><strong title="Select sources of the ΔG">ΔG<sub>int</sub> from:</strong></p>
+            <p>
+              <span class="input-w-label">
+                <input
+                  id="dg-from-tsa"
+                  class="tight-p2"
+                  type="radio"
+                  name="dg-source"
+                  onclick="setDGSource('tsa')"
+                >
+                <label class="tight-p2-right-p3" for="param-kd-obs" title="Thermal shift assay experiments">TSA</label>
+              </span>
+              <span class="input-w-label">
+                <input
+                  id="dg-from-itc"
+                  class="tight-p2"
+                  type="radio"
+                  name="dg-source"
+                  onclick="setDGSource('itc')"
+                >
+                <label class="tight-p2-right-p3" for="param-kd-int" title="Isothermal titration calorimetry experiments">ITC</label>
+              </span>
+            </p>  
+            <p><strong title="Select temperatures of the experiments">Temperatures:</strong></p>
+            <p>
+              <span class="input-w-label">
+                <input
+                  id="temp-25"
+                  class="tight-p2"
+                  type="checkbox"
+                  onclick="setTemperatures('25')"
+                >
+                <label class="tight-p2-right-p3" for="param-dg-obs" title="Temperature of the experiments">25°C</label>
+              </span>
+              <span class="input-w-label">
+                <input
+                  id="temp-37"
+                  class="tight-p2"
+                  type="checkbox"
+                  onclick="setTemperatures('37')"
+                >
+                <label class="tight-p2-right-p3" for="param-dg-int" title="Temperature of the experiments">37°C</label>
+              </span>
+            </p>  
+          </div>
+        </div>
+        <div id="settings-2" class="left-card">
+          <p>
+            <strong>Select proteins:</strong>
+          </p>
+          <p>
+            <span id="spg-ca01" class="input-w-label">
+              <input
+                id="sp-ca01"
+                type="checkbox"
+                name="ca-selecting"
+                class="tight-p2"
+                onclick="setProteins('ca01')"
+              >
+              <label for="sp-ca01" class="tight-p2-right-p3"><svg id="clr-legend-ca01" class="color-circle" /> CA I</label>
+            </span>
+            <span id="spg-ca02" class="input-w-label">
+              <input
+                id="sp-ca02"
+                type="checkbox"
+                name="ca-selecting"
+                class="tight-p2"
+                onclick="setProteins('ca02')"
+              >
+              <label for="sp-ca02" class="tight-p2-right-p3"><svg id="clr-legend-ca02" class="color-circle" /> CA II</label>
+            </span>
+            <span id="spg-ca03" class="input-w-label">
+              <input
+                id="sp-ca03"
+                type="checkbox"
+                name="ca-selecting"
+                class="tight-p2"
+                onclick="setProteins('ca03')"
+              >
+              <label for="sp-ca03" class="tight-p2-right-p3"><svg id="clr-legend-ca03" class="color-circle" /> CA III</label>
+            </span>
+          </p>
+          <p>
+            <span id="spg-ca04" class="input-w-label">
+              <input
+                id="sp-ca04"
+                type="checkbox"
+                name="ca-selecting"
+                class="tight-p2"
+                onclick="setProteins('ca04')"
+              >
+              <label for="sp-ca04" class="tight-p2-right-p3"><svg id="clr-legend-ca04" class="color-circle" /> CA IV</label>
+            </span>
+            <span id="spg-ca05a" class="input-w-label">
+              <input
+                id="sp-ca05a"
+                type="checkbox"
+                name="ca-selecting"
+                class="tight-p2"
+                onclick="setProteins('ca05a')"
+              >
+              <label for="sp-ca05a" class="tight-p2-right-p3"><svg id="clr-legend-ca05a" class="color-circle" /> CA VA</label>
+            </span>
+            <span id="spg-ca05b" class="input-w-label">
+              <input
+                id="sp-ca05b"
+                type="checkbox"
+                name="ca-selecting"
+                class="tight-p2"
+                onclick="setProteins('ca05b')"
+              >
+              <label for="sp-ca05b" class="tight-p2-right-p3"><svg id="clr-legend-ca05b" class="color-circle" /> CA VB</label>
+            </span>
+          </p>
+          <p>
+            <span id="spg-ca06" class="input-w-label">
+              <input
+                id="sp-ca06"
+                type="checkbox"
+                name="ca-selecting"
+                class="tight-p2"
+                onclick="setProteins('ca06')"
+              >
+              <label for="sp-ca06" class="tight-p2-right-p3"><svg id="clr-legend-ca06" class="color-circle" /> CA VI</label>
+            </span>
+            <span id="spg-ca07" class="input-w-label">
+              <input
+                id="sp-ca07"
+                type="checkbox"
+                name="ca-selecting"
+                class="tight-p2"
+                onclick="setProteins('ca07')"
+              >
+              <label for="sp-ca07" class="tight-p2-right-p3"><svg id="clr-legend-ca07" class="color-circle" /> CA VII</label>
+            </span>
+            <span id="spg-ca09" class="input-w-label">
+              <input
+                id="sp-ca09"
+                type="checkbox"
+                name="ca-selecting"
+                class="tight-p2"
+                onclick="setProteins('ca09')"
+              >
+              <label for="sp-ca09" class="tight-p2-right-p3"><svg id="clr-legend-ca09" class="color-circle" /> CA IX</label>
+            </span>
+          </p>
+          <p>
+            <span id="spg-ca12" class="input-w-label">
+              <input
+                id="sp-ca12"
+                type="checkbox"
+                name="ca-selecting"
+                class="tight-p2"
+                onclick="setProteins('ca12')"
+              >
+              <label for="sp-ca12" class="tight-p2-right-p3"><svg id="clr-legend-ca12" class="color-circle" /> CA XII</label>
+            </span>
+            <span id="spg-ca13" class="input-w-label">
+              <input
+                id="sp-ca13"
+                type="checkbox"
+                name="ca-selecting"
+                class="tight-p2"
+                onclick="setProteins('ca13')"
+              >
+              <label for="sp-ca13" class="tight-p2-right-p3"><svg id="clr-legend-ca13" class="color-circle" /> CA XIII</label>
+            </span>
+            <span id="spg-ca14" class="input-w-label">
+              <input
+                id="sp-ca14"
+                type="checkbox"
+                name="ca-selecting"
+                class="tight-p2"
+                onclick="setProteins('ca14')"
+              >
+              <label for="sp-ca14" class="tight-p2-right-p3"><svg id="clr-legend-ca14" class="color-circle" /> CA XIV</label>
+            </span>
+          </p>
+          <p>
+            <span id="spg-other" class="input-w-label">
+              <input
+                id="sp-other"
+                type="checkbox"
+                name="ca-selecting"
+                class="tight-p2"
+                onclick="setProteins('other')"
+              >
+              <label for="sp-other" class="tight-p2-right-p3"><svg id="clr-legend-other" class="color-circle" /> Other</label>
+            </span>
+            <button id="btn-clear-proteins" class="action-button" onclick="clearProteins(0)" title="Switch off all proteins">
+              <strong>Clear all</strong>
+            </button>
+            <button id="btn-set-all-proteins" class="action-button" onclick="clearProteins(1)" title="Switch on all proteins">
+              <strong>Set all</strong>
+            </button>
+          </p>
+          <hr>
+          <p>
+            <strong title="Data points colors by:">Colors by:</strong>
+            <span class="input-w-label">
+              <input
+                id="color-protein-group"
+                class="tight-p2"
+                type="radio"
+                name="color-by"
+                onclick="setColorBy('protein-group')"
+              >
+              <label class="tight-p2-right-p3" for="color-protein-group" title="Color by protein group">Protein</label>
+            </span>
+            <span class="input-w-label">
+              <input
+                id="color-binding"
+                class="tight-p2"
+                type="radio"
+                name="color-by"
+                onclick="setColorBy('binding')"
+              >
+              <label class="tight-p2-right-p3" for="color-protein-group" title="Color by binding strength; red means stronger binding">Binding</label>
+            </span>
+          </p>  
+          <hr>
+          <div>
+            <p title="Filter compounds by name fragment">
+              <strong>Filter compound:</strong>
+              <input type="text" id="contains" title="Compound name contains:" style="width: 60px;" onkeyup="filterCmpndText(event)">
+              <button id="btn-clear-contains" class="clear-button" onclick="clearContainsText()" title="Clear">X</button>
+              <button id="btn-filter" class="action-button" onclick="filterCompound()" title="Filter"><strong>OK</strong></button>
+            </p>
+          </div>
+          <div id="selection-url-parameter-compounds" title="Compound list from URL parameter">
+            <p>
+              <label for="par-compounds"><strong>From URL: </strong></label>
+              <select name="par-compounds" id="par-compounds"></select>
+              <span class="input-w-label" title="Show only compounds from URL parameter list">
+                <input id="par-show-only" type="checkbox" class="tight-p2" onclick="onlyFromURL()">
+                <label for="par-show-only" class="tight-p2-right-p3">Only</label>
+              </span>
+            </>
+          </div>
+          <hr>
+          <p id="curr-data-links"></p>
+          <p id="curr-view-download"></p>          
+          <p>
+            <button id="btn-reload" class="action-button" onclick="loadAllTables()" title="Load data from the database">
+              <strong>Reload from DB</strong>
+            </button>
+            <span id="loading" title="Number of the rows loaded from database"></span>
+          </p>
+        </div>
+        <div id="cmpd-info-container" class="left-card" title="Click mouse button on data point for more information">
+          <p title="Click on data point in the graph for explicit information">
+            <strong>Data point info:</strong>
+          </p>
+          <div id="cmpd-info-text" class="small-text"></div>
+          <canvas id="Formula" width="10" height="10"></canvas>
+        </div>
+        <div id="chart-info-container" class="left-card" title="Current graphical chart dataset information">
+          <p title="">
+            <strong>Current graph data points info:</strong>
+          </p>
+          <span class="small-text" title="Count of the data points currently represented on the graph">
+            <strong>Data point count:</strong>  
+            <span id="count-dp"></span>
+            <br/>
+          </span>          
+          <span class="small-text" title="Y axis">
+            <span id="y-axis-range"></span><br/>
+          </span>          
+          <span class="small-text" title="X axis">
+            <span id="x-axis-range"></span><br/>
+          </span>
+          <span class="small-text" title="X axis">
+            <span id="g-range"></span><br/>
+          </span>
+        </div>
+        <div id="contributions" class="left-card contributions">
+          <p>
+            Tool developed by Darius Lingė &nbsp;&nbsp; <a href="/LICENSE" target="_blank">MIT License</a><br/>
+            Uses&nbsp;&nbsp;
+            <a href="https://d3js.org/" target="_blank">D3</a>&nbsp;&nbsp;
+            <a href="http://dx.doi.org/10.1021/acs.jcim.7b00425" target="_blank">SmilesDrawer</a>&nbsp;&nbsp;
+            <a href="https://simple-statistics.github.io/" target="_blank">SIMPLE STATISTICS</a>&nbsp;&nbsp;
+            <a href="https://github.com/eligrey/FileSaver.js" target="_blank">FileSaver</a>
+          </p>
+        </div>        
+      </div>
+      <div class="rightcol height_m5">
+        <div class="right-card">
+          <p class="center-text graph-title">
+            Enthalpy-entropy compensation
+          </p>
+          <div id="chart"></div>
+          <div id="chart-control-info">
+            <!-- <span id="fsc" class="input-w-label" title="Switches between fixed (maximal) and dynamic scales">
+              <input
+                id="fixed-scale"
+                type="checkbox"
+                class="tight-p2"
+                onclick="setFDScale()"
+              >
+              <label for="fixed-scale" class="tight-p2-right-p3"><strong>Fixed scale</strong></label>
+            </span> -->
+            <span id="fsz" class="input-w-label" title="Switches between fixed and dynamic graph size in the browser window">
+              <input
+                id="fixed-size"
+                type="checkbox"
+                class="tight-p2"
+                onclick="setFDSize()"
+              >
+              <label for="fixed-size" class="tight-p2-right-p3"><strong>Fixed size</strong></label>
+            </span>
+            <span id="dpe" class="input-w-label" title="Show min-max ranges and standard deviation bars next to data points">
+              <input
+                id="dp-errors"
+                type="checkbox"
+                class="tight-p2"
+                onclick="setShowErrors()"
+              >
+              <label for="dp-errors" class="tight-p2-right-p3"><strong>Show errors</strong></label>
+            </span>
+            <button id="btn-reset-chart" class="action-button" onclick="graphRescale()" title="Reset chart to the start scale">
+              <strong>Reset chart</strong>
+            </button>
+            <button id="btn-save-chart" class="action-button" onclick="saveChart()" title="Download chart (not zoomed) as SVG file">
+              <strong>Save SVG</strong>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <img src="/site-images/icon_help_24x24.png" class="help-button" onclick="showHelp('/site-help/eep-help.html')" title="Open tool help">
+    <div id="help-page" class="help-content"></div>
+    <!-- Initial script -->
+    <script> 
+      init();
+    </script>
+  </body>
+</html>
