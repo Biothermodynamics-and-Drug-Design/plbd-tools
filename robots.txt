@@ -1,0 +1,8 @@
+# PLBD-Tools - Protein-Ligand Binding Database Tools
+# https://tools.plbd.org 
+
+User-agent: *
+Disallow: /site-css/
+Disallow: /site-images/
+Disallow: /site-js/
+Disallow: /site-titles/
