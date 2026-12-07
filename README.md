@@ -14,4 +14,4 @@ The **Protein-Ligand Binding Database (PLBD)** contains curated thermodynamic an
 
 ## Publication
 
-Lingė, D., Matulis, D. (2026). *[Publication title]*. DOI: [10.1016/j.bpr.2026.100296](https://doi.org/10.1016/j.bpr.2026.100296).
+Lingė, D., Matulis, D. (2026). *Protein-ligand binding database tools for selecting, visualizing, and comparing interaction thermodynamics using web applications*. DOI: [10.1016/j.bpr.2026.100296](https://doi.org/10.1016/j.bpr.2026.100296).
