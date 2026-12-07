@@ -1,7 +1,17 @@
-<img src="site-images/logo_plbd-tools_1.png" style="margin-left:100px;" height="45">
+![PLBD-Tools](site-images/logo_plbd-tools_1.png)
 
-<strong>PLBD-Tools</strong> is a collection of web applications for the visualization, exploration, and analysis of data stored in the <strong>Protein-Ligand Binding Database (PLBD)</strong>. The platform provides interactive tools for browsing compounds, investigating protein–ligand interactions, and performing thermodynamic and structural data analysis.
+# PLBD-Tools
 
-<strong>PLBD-Tools</strong> is freely accessible at **https://tools.plbd.org** and complements the main <strong>PLBD</strong> resource available at **https://plbd.org**.
+**PLBD-Tools** is a collection of web applications for the visualization, exploration, and analysis of data from the **Protein-Ligand Binding Database (PLBD)**.
 
-<strong>The Protein-Ligand Binding Database</strong> contains curated thermodynamic and kinetic data describing protein–ligand interactions, enabling studies of molecular recognition, structure–thermodynamics relationships, and drug discovery applications.
+The platform provides interactive tools for browsing compounds, exploring protein–ligand interactions, and analyzing thermodynamic, kinetic, and structural data.
+
+PLBD-Tools is freely accessible at [https://tools.plbd.org](https://tools.plbd.org) and complements the main [Protein-Ligand Binding Database](https://plbd.org).
+
+## About PLBD
+
+The **Protein-Ligand Binding Database (PLBD)** contains curated thermodynamic and kinetic data describing protein–ligand interactions. It provides a resource for studying molecular recognition, structure–thermodynamics relationships, and applications in drug discovery.
+
+## Publication
+
+Lingė, D., Matulis, D. (2026). *[Publication title]*. DOI: [10.1016/j.bpr.2026.100296](https://doi.org/10.1016/j.bpr.2026.100296).
