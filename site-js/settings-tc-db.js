@@ -7,9 +7,6 @@ const url_const = "db/";
 const database = "main";
 const url_proxy = "../db/";
 
-// const database = "DBP";
-// const url_proxy = "../vm/";
-
 const url_par = "?format=json&rows=99999";
 const url_analysis = "https://shadow.plbd.org/db/main";
 const url_data = "https://shadow.plbd.org/db/main";

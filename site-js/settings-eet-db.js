@@ -1,8 +1,5 @@
 // Settings for eet.html
 
-// const url_const = "https://192.168.50.157/db/";
-// const database = "DBP";
-
 const url_plbd = "https://shadow.plbd.org";
 const url_table_description = "https://shadow.plbd.org/doc/db/schemas/main-database-description.xml";
 const url_plbd_tools = "https://tools.plbd.org";
@@ -14,8 +11,6 @@ const url_col_titles = "site-titles/main.json";
 const url_compound_table = "https://shadow.plbd.org/db/main/compound";
 const url_tools_cb = "https://tools.plbd.org/cb.html";
 const url_tools_ia = "https://tools.plbd.org/ia.html";
-// const url_tools_xs = "https://tools.plbd.org/xs.html";
-// const url_tools_st = "https://tools.plbd.org/st.html";
 const url_tools_tc = "https://tools.plbd.org/tc.html";
 const url_tools_eep = "https://tools.plbd.org/eep.html";
 const url_tools_eet = "https://tools.plbd.org/eet.html";
