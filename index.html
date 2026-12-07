@@ -31,24 +31,24 @@
           </td>
           <td class="cell-title" onclick="openPrivate(event)">
             <h3>
-              for selecting and plotting protein-ligand binding data
+              for selecting, visualizing, and comparing interaction thermodynamics using web applications
             </h3>
           </td>
         </tr>
       </table>
     </div>
     <div class="text-card">
-      <p>
-        <a href="cb.html" target="_blank" title="Compound Browser">
-          <img src="site-images/screen_small_cb.png" class="card-image-right">
-        </a>
+      <div class="text-card-header">
         <span>
           <strong>
             <a href="cb.html" target="_blank">Compound Browser</a>
           </strong>
-          <br />
-          <br />
         </span>
+      </div>
+      <p>
+        <a href="cb.html" target="_blank" title="Compound Browser">
+          <img src="site-images/screen_small_cb.png" class="card-image-right">
+        </a>
         <span>
           An alternative Protein-Ligand Binding Database (PLBD) '<strong>compound' table</strong> view. It features a complete row range without pagination and quick access to frequently used functions. The substructure search function employs the RDKit package.
         </span>
@@ -56,17 +56,17 @@
       </p>  
     </div>
     <div class="text-card">
-      <p>
-        <a href="ia.html" target="_blank" title="Compound Affinities for CA Isozymes">
-          <img src="site-images/screen_small_ia.png" class="card-image-right">
-        </a>
+      <div class="text-card-header">
         <span>
           <strong>
             <a href="ia.html" target="_blank">Compound Affinities for CA Isozymes</a>
           </strong>
-          <br />
-          <br />
         </span>
+      </div>
+      <p>
+        <a href="ia.html" target="_blank" title="Compound Affinities for CA Isozymes">
+          <img src="site-images/screen_small_ia.png" class="card-image-right">
+        </a>
         <span>
           The data are loaded from specialized database tables, and the cells are <strong>colored according</strong> to selected thermodynamic parameter <strong>values</strong> Red color means stronger binding, while blue color means weaker.
         </span>
@@ -74,17 +74,17 @@
       </p>  
     </div>
     <div class="text-card">
-      <p>
-        <a href="tc.html" target="_blank" title="Affinities for Carbonic Anhydrase Isozymes by Various Techniques">
-          <img src="site-images/screen_small_tc.png" class="card-image-right">
-        </a>
+      <div class="text-card-header">
         <span>
           <strong>
             <a href="tc.html" target="_blank">Affinities for Carbonic Anhydrase Isozymes by Various Techniques</a>
           </strong>
-          <br />
-          <br />
         </span>
+      </div>
+      <p>
+        <a href="tc.html" target="_blank" title="Affinities for Carbonic Anhydrase Isozymes by Various Techniques">
+          <img src="site-images/screen_small_tc.png" class="card-image-right">
+        </a>
         <span>
           In a two-dimensional scatter plot, the data of thermodynamic parameters obtained by different instrumental
           <strong>methods are compared</strong>. The user can choose between <i>K</i><sub>d</sub> and Δ<i>G</i>, observed or intrinsic, one of the four commonly employed instrumental methods on the axes, and select the protein groups to display.
@@ -93,42 +93,75 @@
       </p>
     </div>
     <div class="text-card">
-      <p>
-        <a href="eep.html" target="_blank" title="Enthalpy - Entropy Compensation Plot">
-          <img src="site-images/screen_small_eep.png" class="card-image-right">
-        </a>
+      <div class="text-card-header">
         <span>
           <strong>
             Enthalpy-Entropy Compensation
           </strong>
-          <br />
-          <br />
         </span>
-        <span>
-          In the <a href="eep.html" target="_blank">Enthalpy-Entropy Compensation <strong>Plot</strong></a>, different colors represent binding data of inhibitors to various CA isoforms. Most compounds are bound to CAs due to favorable <strong>enthalpic and entropic contributions</strong>. However, a few were bound by enthalpy- and entropy-opposed thermodynamics. The user can choose between TSA and ITC experiments to calculate intrinsic Δ<i>G</i>, the experiment temperature, the protein groups to view, and filter compounds by name fragment.
+      </div>
+      <div>
+        <p>
+          <a href="eep.html" target="_blank" title="Enthalpy - Entropy Compensation Plot">
+            <img src="site-images/screen_small_eep.png" class="card-image-right">
+          </a>
+          <span>
+            In the <a href="eep.html" target="_blank">Enthalpy-Entropy Compensation <strong>Plot</strong></a>, different colors represent binding data of inhibitors to various CA isoforms. Most compounds are bound to CAs due to favorable <strong>enthalpic and entropic contributions</strong>. However, a few were bound by enthalpy- and entropy-opposed thermodynamics. The user can choose between TSA and ITC experiments to calculate intrinsic Δ<i>G</i>, the experiment temperature, the protein groups to view, and filter compounds by name fragment.
+          </span>
+          <span>
+            <br />
+            <br />
+            <br />
         </span>
-        <br />
-      </p>  
-      <p>
-        <a href="eet.html" target="_blank" title="Enthalpy - entropy compensation table">
-          <img src="site-images/screen_small_eet.png" class="card-image-right">
-        </a>
-        <span>
+        </p>  
+      </div>
+      <div>
+        <p>
+          <a href="eet.html" target="_blank" title="Enthalpy - entropy compensation table">
+            <img src="site-images/screen_small_eet.png" class="card-image-right">
+          </a>
+          <span>
+            <br />
+            <br />
+          </span>
+          <span>
+            In the <a href="eet.html" target="_blank">Enthalpy-Entropy Compensation <strong>Table</strong></a>, the same data is represented in <strong>table form</strong>. Every point in the plot corresponds to a four-cell block in the table where the background is colored by thermodynamic parameter value.
+          </span>
           <br />
-          <br />
-        </span>
-        <span>
-          In the <a href="eet.html" target="_blank">Enthalpy-Entropy Compensation <strong>Table</strong></a>, the same data is represented in <strong>table form</strong>. Every point in the plot corresponds to a four-cell block in the table where the background is colored by thermodynamic parameter value.
-        </span>
-        <br />
-      </p>  
+          <span>
+            <br />
+            <br />
+          </span>
+        </p>  
+      </div>
     </div>
     <div class="text-card">
-      <a><img src="site-images/icon_help_24x24.png" class="card-image-left" title="Help page icon"></a>
-      <span>
-        For further information, please refer to the hints in the <strong>tooltips</strong> of the elements or use help pages by hitting the <strong>"Help" icon</strong>. 
-      </span>
-      <br />
+      <div class="text-card-header">
+        <span>
+          <strong>
+            Documentation
+          </strong>
+        </span>
+      </div>
+      <div>
+        <p>
+          <hr />
+          <a><img src="site-images/icon_help_24x24.png" class="card-image-left" title="Help page icon"></a>
+          <span>
+            For further information, please refer to the hints in the <strong>tooltips</strong> of the elements or use help pages by hitting the <strong>"Help" icon</strong>. 
+          </span>
+          <br />
+        </p>
+        <hr />
+        <p>
+          <a><img src="site-images/icon_publication_24x24.png" class="card-image-left" title="Publication"></a>
+          <span>
+          <span class="fst-normal"> Lingė D. and Matulis D., 2026. DOI: <a target="_blank" href="https://doi.org/10.1016/j.bpr.2026.100296">10.1016/j.bpr.2026.100296</a> </span> 
+          </span>
+          <br />
+        </p>
+        <hr/>
+      </div>
     </div>
     <div id="contributions" class="contributions">
       PLBD-Tools developed by Darius Lingė &nbsp;&nbsp; <a href="/LICENSE" target="_blank">MIT License</a><br/>

@@ -822,6 +822,14 @@
                   let spacer = document.createElement("span");   
                   spacer.innerHTML = "&nbsp&nbsp";   
                   switch(name) {
+                    case "id":
+                      link = document.createElement("a");
+                      link.innerHTML = dataObject.data[j].id;
+                      link.setAttribute("href", url_cmpd_id + dataObject.data[j].attributes.id);
+                      link.setAttribute("target", "_blank");
+                      td.appendChild(link);
+                      td.setAttribute("title", "Open compound record in the database");
+                      break;                             
                     case "name":
                       let nameEl = document.createElement("span");
                       nameEl.setAttribute("title", getFieldValueFromJSON(dataObject.data[j], "name").value);
@@ -972,6 +980,9 @@
             headerCell.innerHTML = columnTitle;
             headerCell.setAttribute("title", removeTags(columnTitle) + ", SQL name:  " + name);
             switch (name) {
+              case "id":
+                headerCell.setAttribute("class", "td-le-50");
+                break;
               case "name":
                 headerCell.setAttribute("class", "td-le-80");
                 break;
